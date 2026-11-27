@@ -31,11 +31,11 @@ print("Original dataset shape:", df.shape)
 # =========================================================
 
 categorical_cols = df.select_dtypes(
-    include=["object"]
+    include=["object", "string"]
 ).columns
 
 numerical_cols = df.select_dtypes(
-    include=["float64"]
+    include=["number"]
 ).columns
 
 

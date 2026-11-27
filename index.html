@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CreditWise AI • Data-Driven Loan Approval Prediction</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  /* =====================================================
+     LIGHT MODE TOKENS (DEFAULT — CLEAN LAVENDER-INDIGO)
+     ===================================================== */
+  :root {
+    --bg-base: #f4f5fb;
+    --bg-gradient:
+      radial-gradient(ellipse 75% 45% at 12% 0%, rgba(165, 180, 252, 0.22) 0%, transparent 58%),
+      radial-gradient(ellipse 70% 45% at 88% 6%, rgba(196, 181, 253, 0.24) 0%, transparent 56%),
+      linear-gradient(180deg, #f3f4fc 0%, #f7f8fc 100%);
+
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --card-inner: #f8f9fd;
+    --card-border: #e5e7f3;
+    --card-border-hover: #c7d2fe;
+    --card-shadow: 0 8px 28px -6px rgba(30, 27, 75, 0.07), 0 1px 4px rgba(30, 27, 75, 0.03);
+
+    --wave-color-1: #c7d2fe;
+    --wave-color-2: #ddd6fe;
+    --wave-opacity: 0.45;
+
+    --text-title: #111827;
+    --text-body: #1f2937;
+    --text-muted: #6b7280;
+    --text-subtle: #9ca3af;
+
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: #eef2ff;
+    --accent-border: #c7d2fe;
+
+    --logo-bg: #eef2ff;
+    --logo-border: #dbeafe;
+    --logo-color: #4338ca;
+
+    --input-bg: #ffffff;
+    --input-prefix-bg: #f3f4f8;
+    --input-border: #e2e5f0;
+    --input-border-hover: #a5b4fc;
+    --input-text: #111827;
+    --input-option-bg: #ffffff;
+    --input-placeholder: #9ca3af;
+    --input-focus-ring: rgba(79, 70, 229, 0.14);
+
+    --btn-sec-bg: #ffffff;
+    --btn-sec-border: #e2e5f0;
+    --btn-sec-text: #1f2937;
+    --btn-sec-hover: #f3f4fc;
+
+    --toggle-bg: #eef0f8;
+    --toggle-active-bg: #ffffff;
+    --toggle-active-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
+
+    --notice-bg: linear-gradient(90deg, rgba(254, 243, 199, 0.72) 0%, rgba(255, 251, 235, 0.94) 100%);
+    --notice-border: #f59e0b;
+    --notice-text: #78350f;
+    --notice-strong: #451a03;
+    --notice-badge-bg: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --notice-badge-text: #ffffff;
+    --notice-shadow: 0 4px 14px rgba(245, 158, 11, 0.12);
+
+    --cta-bg: linear-gradient(90deg, #4f46e5 0%, #4338ca 100%);
+    --cta-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+    --cta-hover-shadow: 0 12px 26px rgba(79, 70, 229, 0.38);
+
+    --hero-ready-bg: #f8f9fd;
+    --hero-approved-bg: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    --hero-rejected-bg: linear-gradient(135deg, #fef2f2 0%, #ffe4e6 100%);
+    --hero-warn-bg: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+
+    --approved-bg: #dcfce7;
+    --approved-border: #86efac;
+    --approved-text: #15803d;
+
+    --rejected-bg: #fee2e2;
+    --rejected-border: #fca5a5;
+    --rejected-text: #dc2626;
+
+    --warn-bg: #fef3c7;
+    --warn-border: #fcd34d;
+    --warn-text: #b45309;
+
+    --tile-bg: #f8f9fd;
+    --tile-border: #e5e7f3;
+  }
+
+  /* =====================================================
+     DARK MODE TOKENS (ROYAL INDIGO TO MIDNIGHT VIOLET)
+     ===================================================== */
+  [data-theme="dark"] {
+    --bg-base: #0d0f21;
+    --bg-gradient:
+      radial-gradient(ellipse 90% 55% at 50% 0%, rgba(45, 58, 155, 0.42) 0%, transparent 65%),
+      linear-gradient(180deg, #1b2260 0%, #121536 46%, #0c0d1c 100%);
+
+    --card-bg: rgba(24, 26, 52, 0.82);
+    --card-inner: rgba(34, 36, 72, 0.76);
+    --card-border: rgba(124, 110, 230, 0.34);
+    --card-border-hover: rgba(139, 110, 255, 0.68);
+    --card-shadow: 0 16px 38px -8px rgba(4, 5, 18, 0.62), 0 0 24px rgba(84, 72, 200, 0.10);
+
+    --wave-color-1: #4f46e5;
+    --wave-color-2: #8b6eff;
+    --wave-opacity: 0.16;
+
+    --text-title: #ffffff;
+    --text-body: #e8eaff;
+    --text-muted: #a3a8d0;
+    --text-subtle: #787ea8;
+
+    --accent: #8b6eff;
+    --accent-hover: #a48dff;
+    --accent-soft: rgba(139, 110, 255, 0.16);
+    --accent-border: rgba(139, 110, 255, 0.44);
+
+    --logo-bg: rgba(139, 110, 255, 0.18);
+    --logo-border: rgba(139, 110, 255, 0.45);
+    --logo-color: #c4b5fd;
+
+    --input-bg: rgba(255, 255, 255, 0.08);
+    --input-prefix-bg: rgba(255, 255, 255, 0.06);
+    --input-border: rgba(124, 110, 230, 0.36);
+    --input-border-hover: #8b6eff;
+    --input-text: #ffffff;
+    --input-option-bg: #181a34;
+    --input-placeholder: #9096be;
+    --input-focus-ring: rgba(139, 110, 255, 0.28);
+
+    --btn-sec-bg: rgba(255, 255, 255, 0.10);
+    --btn-sec-border: rgba(148, 155, 220, 0.28);
+    --btn-sec-text: #ffffff;
+    --btn-sec-hover: rgba(139, 110, 255, 0.24);
+
+    --toggle-bg: rgba(16, 18, 40, 0.86);
+    --toggle-active-bg: linear-gradient(90deg, #7d5fff 0%, #9b7dff 100%);
+    --toggle-active-shadow: 0 2px 12px rgba(132, 102, 255, 0.42);
+
+    --notice-bg: linear-gradient(90deg, rgba(245, 158, 11, 0.18) 0%, rgba(28, 30, 62, 0.88) 100%);
+    --notice-border: rgba(251, 191, 36, 0.56);
+    --notice-text: #eef0ff;
+    --notice-strong: #fde68a;
+    --notice-badge-bg: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --notice-badge-text: #ffffff;
+    --notice-shadow: 0 6px 18px rgba(4, 5, 18, 0.36);
+
+    --cta-bg: linear-gradient(90deg, #7d5fff 0%, #9b7dff 100%);
+    --cta-shadow: 0 8px 24px rgba(132, 102, 255, 0.38);
+    --cta-hover-shadow: 0 12px 28px rgba(139, 110, 255, 0.52);
+
+    --hero-ready-bg: radial-gradient(circle at 50% 45%, rgba(64, 72, 175, 0.35) 0%, rgba(16, 18, 38, 0.88) 74%);
+    --hero-approved-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.20), rgba(16, 18, 40, 0.88));
+    --hero-rejected-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.20), rgba(16, 18, 40, 0.88));
+    --hero-warn-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.20), rgba(16, 18, 40, 0.88));
+
+    --approved-bg: rgba(34, 197, 94, 0.20);
+    --approved-border: rgba(34, 229, 90, 0.45);
+    --approved-text: #4ade80;
+
+    --rejected-bg: rgba(239, 68, 68, 0.20);
+    --rejected-border: rgba(248, 113, 113, 0.45);
+    --rejected-text: #fca5a5;
+
+    --warn-bg: rgba(245, 158, 11, 0.20);
+    --warn-border: rgba(251, 191, 36, 0.48);
+    --warn-text: #fcd34d;
+
+    --tile-bg: rgba(34, 36, 72, 0.72);
+    --tile-border: rgba(124, 110, 230, 0.34);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-body);
+    position: relative;
+    overflow-x: hidden;
+    padding: 16px 28px 22px;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .wave-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--wave-opacity);
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1640px;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* =====================================================
+     HEADER + CLEAR ALL + THEME SWITCHER
+     ===================================================== */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .logo-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--logo-bg);
+    border: 1.5px solid var(--logo-border);
+    color: var(--logo-color);
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+  }
+  .brand:hover .logo-box { transform: scale(1.05); }
+  .brand-title {
+    font-size: 1.48rem;
+    font-weight: 900;
+    color: var(--text-title);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+  .brand-ai { color: var(--accent); }
+  .brand-sub {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--toggle-bg);
+    border: 1px solid var(--btn-sec-border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .theme-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .theme-btn:hover { color: var(--text-title); }
+  .theme-btn.active {
+    background: var(--toggle-active-bg);
+    color: var(--text-title);
+    box-shadow: var(--toggle-active-shadow);
+  }
+  [data-theme="dark"] .theme-btn.active { color: #ffffff; }
+
+  .reset-btn {
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    border: 1px solid var(--btn-sec-border);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .reset-btn:hover {
+    background: var(--btn-sec-hover);
+    border-color: var(--input-border-hover);
+    transform: translateY(-1px);
+  }
+
+  /* =====================================================
+     IMPORTANT NOTICE / WARNING BANNER
+     ===================================================== */
+  .notice-bar {
+    background: var(--notice-bg);
+    border: 1.5px solid var(--notice-border);
+    border-radius: 12px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.81rem;
+    line-height: 1.45;
+    color: var(--notice-text);
+    box-shadow: var(--notice-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    flex-shrink: 0;
+  }
+  .notice-badge {
+    background: var(--notice-badge-bg);
+    color: var(--notice-badge-text);
+    padding: 4px 11px;
+    border-radius: 7px;
+    font-size: 0.69rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.28);
+    white-space: nowrap;
+  }
+  .notice-text strong {
+    color: var(--notice-strong);
+    font-weight: 700;
+  }
+
+  .info-dot {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* =====================================================
+     MAIN 2-COLUMN LAYOUT
+     ===================================================== */
+  .main-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.25s ease;
+    min-width: 0;
+  }
+  .card:hover { border-color: var(--card-border-hover); }
+
+  .card-body-fill {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-title);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-pill {
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 4px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .form-progress-meta {
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .form-track {
+    width: 100%;
+    height: 4px;
+    background: var(--input-border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .form-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--cta-bg);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .sections-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .sec-group-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-title);
+    padding-left: 9px;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 9px;
+    line-height: 1.15;
+  }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .field-wrap { display: flex; flex-direction: column; min-width: 0; }
+  .lbl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .lbl {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-body);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .micro-alert {
+    font-size: 0.62rem;
+    font-weight: 700;
+    background: var(--rejected-bg);
+    color: var(--rejected-text);
+    border: 1px solid var(--rejected-border);
+    padding: 1px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+    display: none;
+  }
+  .micro-alert.show { display: inline-flex; }
+
+  .input-box {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    height: 41px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .input-box:hover { border-color: var(--input-border-hover); }
+  .input-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--input-focus-ring);
+  }
+  .input-box.invalid {
+    border-color: var(--rejected-border);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+  }
+
+  .prefix-tag {
+    height: 100%;
+    min-width: 36px;
+    padding: 0 9px;
+    background: var(--input-prefix-bg);
+    border-right: 1px solid var(--input-border);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .box-input, .box-select {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: var(--input-text);
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 0 10px;
+    outline: none;
+  }
+  .box-input::placeholder {
+    color: var(--input-placeholder);
+    font-weight: 400;
+    font-size: 0.82rem;
+  }
+  .box-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    padding-right: 4px;
+  }
+  .box-select option {
+    background: var(--input-option-bg);
+    color: var(--input-text);
+  }
+
+  .clr-inline {
+    width: 22px;
+    height: 22px;
+    margin-right: 6px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text-subtle);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0.65;
+    transition: all 0.15s ease;
+  }
+  .clr-inline:hover {
+    opacity: 1;
+    background: var(--rejected-bg);
+    color: var(--rejected-text);
+  }
+
+  .select-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    pointer-events: none;
+    padding-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .accordion {
+    background: var(--card-inner);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .acc-head {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+  }
+  .acc-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .acc-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-title);
+  }
+  .acc-sub {
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .acc-body {
+    display: none;
+    padding: 10px 14px 14px;
+    border-top: 1px dashed var(--card-border);
+    overflow-x: auto;
+  }
+  .accordion.open .acc-body { display: block; }
+  .acc-arrow {
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+  }
+  .accordion.open .acc-arrow { transform: rotate(180deg); }
+
+  .cta-btn {
+    width: 100%;
+    height: 45px;
+    border: none;
+    border-radius: 12px;
+    background: var(--cta-bg);
+    color: #fff;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--cta-shadow);
+    transition: all 0.22s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .cta-btn::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 55%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    transition: left 0.55s ease;
+  }
+  .cta-btn:hover {
+    transform: translateY(-1.5px);
+    box-shadow: var(--cta-hover-shadow);
+    filter: brightness(1.06);
+  }
+  .cta-btn:hover::after { left: 135%; }
+
+  /* =====================================================
+     RIGHT PANEL: PREDICTION OVERVIEW
+     ===================================================== */
+  .status-pill {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .status-ready { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+  .status-approved { background: var(--approved-bg); color: var(--approved-text); border: 1px solid var(--approved-border); }
+  .status-rejected { background: var(--rejected-bg); color: var(--rejected-text); border: 1px solid var(--rejected-border); }
+  .status-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+
+  .hero-box {
+    border-radius: 14px;
+    padding: 22px 16px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    margin: 8px 0 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+  }
+  .hero-box.ready { background: var(--hero-ready-bg); }
+  .hero-box.approved { background: var(--hero-approved-bg); border-color: var(--approved-border); }
+  .hero-box.rejected { background: var(--hero-rejected-bg); border-color: var(--rejected-border); }
+  .hero-box.warn { background: var(--hero-warn-bg); border-color: var(--warn-border); }
+
+  .hero-icon-doc { margin-bottom: 10px; }
+  .hero-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+  }
+  .hero-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-title);
+  }
+  .hero-num {
+    font-size: 2.35rem;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hero-cap {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 5px 0 12px;
+  }
+  .hero-track {
+    width: 82%;
+    height: 6px;
+    background: var(--input-border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 7px;
+  }
+  .hero-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--cta-bg);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .hero-sub-count {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--text-title);
+  }
+
+  .kd-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-title);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .kd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .kd-tile {
+    background: var(--tile-bg);
+    border: 1px solid var(--tile-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s ease;
+    min-width: 0;
+  }
+  .kd-tile:hover { transform: translateY(-1px); }
+  .kd-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .kd-k { font-size: 0.69rem; color: var(--text-muted); }
+  .kd-v {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-title);
+    margin-top: 2px;
+    word-break: break-word;
+  }
+
+  .insight-card {
+    background: var(--card-inner);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+  .insight-card strong { color: var(--text-title); }
+
+  .issue-box {
+    background: var(--card-inner);
+    border: 1px solid var(--warn-border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 0.73rem;
+  }
+  .issue-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    margin: 2px 3px 2px 0;
+  }
+  .sub-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.73rem;
+    min-width: 280px;
+  }
+  .sub-table th, .sub-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--card-border);
+    text-align: left;
+  }
+
+  /* =====================================================
+     RESPONSIVE BREAKPOINTS (ALL DEVICES)
+     ===================================================== */
+  @media (max-width: 1180px) {
+    body { padding: 14px 18px 20px; }
+    .main-grid { grid-template-columns: 1.4fr 1fr; gap: 14px; }
+  }
+
+  @media (max-width: 960px) {
+    body { display: block; padding: 14px 16px 24px; }
+    .container { flex: unset; }
+    .main-grid { flex: unset; grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .hero-box { min-height: 170px; }
+  }
+
+  @media (max-width: 720px) {
+    .notice-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 11px 14px;
+    }
+    .card { padding: 16px; border-radius: 16px; }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px 12px 24px; }
+    .grid-3, .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+    .header { flex-wrap: wrap; gap: 10px; }
+    .header-actions { width: 100%; justify-content: space-between; }
+    .brand-title { font-size: 1.3rem; }
+    .hero-num { font-size: 2rem; }
+    .reset-btn { padding: 7px 14px; }
+  }
+
+  @media (max-width: 420px) {
+    .kd-grid { grid-template-columns: 1fr; }
+    .card-head { flex-wrap: wrap; }
+    .theme-btn { padding: 5px 10px; font-size: 0.73rem; }
+  }
+</style>
+</head>
+<body>
+
+  <svg class="wave-top" viewBox="0 0 1440 180" preserveAspectRatio="none">
+    <path style="fill: var(--wave-color-1);" fill-opacity="0.38" d="M0,96L80,106.7C160,117,320,139,480,128C640,117,800,75,960,64C1120,53,1280,75,1360,85.3L1440,96L1440,0L0,0Z"></path>
+    <path style="fill: var(--wave-color-2);" fill-opacity="0.30" d="M0,48L90,69.3C180,91,360,133,540,144C720,155,900,133,1080,112C1260,91,1350,69,1440,58.7L1440,0L0,0Z"></path>
+  </svg>
+
+  <div class="container">
+    <!-- Header: Clear All on left, Theme Switcher on right -->
+    <div class="header">
+      <div class="brand">
+        <div class="logo-box">🏦</div>
+        <div>
+          <h1 class="brand-title">CreditWise <span class="brand-ai">AI</span></h1>
+          <div class="brand-sub">Data-Driven Loan Approval Prediction</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="reset-btn" onclick="clearAll()">↻ Clear All</button>
+        <div class="theme-switch" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn" id="btnLight" onclick="setTheme('light')">☀️ Light</button>
+          <button type="button" class="theme-btn" id="btnDark" onclick="setTheme('dark')">🌙 Dark</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prominent Warning / Important Notice Banner -->
+    <div class="notice-bar" role="alert">
+      <span class="notice-badge">⚠️ IMPORTANT NOTICE</span>
+      <div class="notice-text">
+        This is a <strong>machine-learning estimate</strong> based on historical data. It is for educational purposes only and <strong>does not guarantee</strong> actual loan approval or rejection. Final decisions are made by the relevant financial institution.
+      </div>
+    </div>
+
+    <!-- Main 2-Column Dashboard -->
+    <div class="main-grid">
+      <!-- LEFT CARD: APPLICANT DETAILS -->
+      <div class="card">
+        <div class="card-body-fill">
+          <div>
+            <div class="card-head">
+              <span class="card-title">👤 Applicant details</span>
+              <span class="badge-pill">8 required fields</span>
+            </div>
+            <div class="form-progress-meta" id="formProgText">0 of 8 completed</div>
+            <div class="form-track"><div class="form-fill" id="formProgFill"></div></div>
+          </div>
+
+          <div class="sections-stack">
+            <!-- Section 1: Income & Savings -->
+            <div>
+              <div class="sec-group-title">Income &amp; savings</div>
+              <div class="grid-3">
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">Applicant income (monthly) (₹)</label>
+                    <span class="micro-alert" id="al_applicant_income">⚠️ ≥ 0</span>
+                  </div>
+                  <div class="input-box" id="box_applicant_income">
+                    <span class="prefix-tag">₹</span>
+                    <input class="box-input" id="applicant_income" type="text" inputmode="decimal" placeholder="Enter amount" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('applicant_income')">✕</button>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">Co-applicant income (monthly) (₹)</label>
+                    <span class="micro-alert" id="al_coapplicant_income">⚠️ ≥ 0</span>
+                  </div>
+                  <div class="input-box" id="box_coapplicant_income">
+                    <span class="prefix-tag">₹</span>
+                    <input class="box-input" id="coapplicant_income" type="text" inputmode="decimal" placeholder="Enter 0 if none" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('coapplicant_income')">✕</button>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">Savings (₹)</label>
+                    <span class="micro-alert" id="al_savings">⚠️ ≥ 0</span>
+                  </div>
+                  <div class="input-box" id="box_savings">
+                    <span class="prefix-tag">₹</span>
+                    <input class="box-input" id="savings" type="text" inputmode="decimal" placeholder="Enter amount" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('savings')">✕</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Loan Details -->
+            <div>
+              <div class="sec-group-title">Loan details</div>
+              <div class="grid-2">
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">Loan amount (₹)</label>
+                    <span class="micro-alert" id="al_loan_amount">⚠️ &gt; 0</span>
+                  </div>
+                  <div class="input-box" id="box_loan_amount">
+                    <span class="prefix-tag">₹</span>
+                    <input class="box-input" id="loan_amount" type="text" inputmode="decimal" placeholder="Enter loan amount" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('loan_amount')">✕</button>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row"><label class="lbl">Loan term (months)</label></div>
+                  <div class="input-box">
+                    <select class="box-select" id="loan_term" onchange="onInputChange()">
+                      <option value="">Select loan term</option>
+                      <option value="12">12 months</option>
+                      <option value="24">24 months</option>
+                      <option value="36">36 months</option>
+                      <option value="48">48 months</option>
+                      <option value="60">60 months</option>
+                      <option value="72">72 months</option>
+                      <option value="84">84 months</option>
+                    </select>
+                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('loan_term')">✕</button>
+                    <span class="select-chevron">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Credit Profile -->
+            <div>
+              <div class="sec-group-title">Credit profile</div>
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">Credit score</label>
+                    <span class="micro-alert" id="al_credit_score">⚠️ 550–799</span>
+                  </div>
+                  <div class="input-box" id="box_credit_score">
+                    <span class="prefix-tag">💳</span>
+                    <input class="box-input" id="credit_score" type="text" inputmode="numeric" placeholder="550 – 799" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('credit_score')">✕</button>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">DTI ratio (Debt-to-Income)</label>
+                    <span class="micro-alert" id="al_dti_ratio">⚠️ 0.00–1.00</span>
+                  </div>
+                  <div class="input-box" id="box_dti_ratio">
+                    <span class="prefix-tag">%</span>
+                    <input class="box-input" id="dti_ratio" type="text" inputmode="decimal" placeholder="e.g. 0.30 (0.00–1.00)" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('dti_ratio')">✕</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field-wrap">
+                  <div class="lbl-row"><label class="lbl">Employment status</label></div>
+                  <div class="input-box">
+                    <span class="prefix-tag">💼</span>
+                    <select class="box-select" id="employment_status" onchange="onInputChange()">
+                      <option value="">Select employment status</option>
+                      <option value="Salaried">Salaried</option>
+                      <option value="Self-employed">Self-employed</option>
+                      <option value="Contract">Contract</option>
+                      <option value="Unemployed">Unemployed</option>
+                    </select>
+                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('employment_status')">✕</button>
+                    <span class="select-chevron">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+                <div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Profile Details -->
+          <div class="accordion" id="optAccordion">
+            <button type="button" class="acc-head" onclick="toggleAccordion('optAccordion')">
+              <div class="acc-left">
+                <span style="font-size:1rem; color:var(--accent);">🎛️</span>
+                <div>
+                  <div class="acc-title">Optional profile details</div>
+                  <div class="acc-sub">Additional information · Dataset defaults used when blank</div>
+                </div>
+              </div>
+              <span class="acc-arrow">▾</span>
+            </button>
+            <div class="acc-body">
+              <div class="grid-3" style="margin-bottom:10px;">
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">Age (years)</label>
+                    <span class="micro-alert" id="al_age">⚠️ 21–59</span>
+                  </div>
+                  <div class="input-box" id="box_age">
+                    <span class="prefix-tag">🎂</span>
+                    <input class="box-input" id="age" type="text" inputmode="numeric" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" onclick="resetDefault('age', 'Age')">✕</button>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">Dependents</label>
+                    <span class="micro-alert" id="al_dependents">⚠️ 0–3</span>
+                  </div>
+                  <div class="input-box" id="box_dependents">
+                    <span class="prefix-tag">👥</span>
+                    <input class="box-input" id="dependents" type="text" inputmode="numeric" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" onclick="resetDefault('dependents', 'Dependents')">✕</button>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">Existing loans</label>
+                    <span class="micro-alert" id="al_existing_loans">⚠️ 0–4</span>
+                  </div>
+                  <div class="input-box" id="box_existing_loans">
+                    <span class="prefix-tag">📄</span>
+                    <input class="box-input" id="existing_loans" type="text" inputmode="numeric" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" onclick="resetDefault('existing_loans', 'Existing_Loans')">✕</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-3" style="margin-bottom:10px;">
+                <div class="field-wrap">
+                  <div class="lbl-row">
+                    <label class="lbl">Collateral value (₹)</label>
+                    <span class="micro-alert" id="al_collateral_value">⚠️ ≥ 0</span>
+                  </div>
+                  <div class="input-box" id="box_collateral_value">
+                    <span class="prefix-tag">₹</span>
+                    <input class="box-input" id="collateral_value" type="text" inputmode="decimal" oninput="onInputChange()" />
+                    <button class="clr-inline" type="button" onclick="resetDefault('collateral_value', 'Collateral_Value')">✕</button>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row"><label class="lbl">Gender</label></div>
+                  <div class="input-box">
+                    <select class="box-select" id="gender">
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                    </select>
+                    <span class="select-chevron">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row"><label class="lbl">Marital status</label></div>
+                  <div class="input-box">
+                    <select class="box-select" id="marital_status">
+                      <option value="Married">Married</option>
+                      <option value="Single">Single</option>
+                    </select>
+                    <span class="select-chevron">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-bottom:10px;">
+                <div class="field-wrap">
+                  <div class="lbl-row"><label class="lbl">Education level</label></div>
+                  <div class="input-box">
+                    <select class="box-select" id="education_level">
+                      <option value="Graduate">Graduate</option>
+                      <option value="Not Graduate">Not Graduate</option>
+                    </select>
+                    <span class="select-chevron">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row"><label class="lbl">Loan purpose</label></div>
+                  <div class="input-box">
+                    <select class="box-select" id="loan_purpose">
+                      <option value="Business">Business</option>
+                      <option value="Car">Car</option>
+                      <option value="Education">Education</option>
+                      <option value="Home">Home</option>
+                      <option value="Personal">Personal</option>
+                    </select>
+                    <span class="select-chevron">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-bottom:0;">
+                <div class="field-wrap">
+                  <div class="lbl-row"><label class="lbl">Property area</label></div>
+                  <div class="input-box">
+                    <select class="box-select" id="property_area">
+                      <option value="Rural">Rural</option>
+                      <option value="Semiurban">Semiurban</option>
+                      <option value="Urban">Urban</option>
+                    </select>
+                    <span class="select-chevron">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="field-wrap">
+                  <div class="lbl-row"><label class="lbl">Employer category</label></div>
+                  <div class="input-box">
+                    <select class="box-select" id="employer_category">
+                      <option value="Business">Business</option>
+                      <option value="Government">Government</option>
+                      <option value="MNC">MNC</option>
+                      <option value="Private">Private</option>
+                      <option value="Unemployed">Unemployed</option>
+                    </select>
+                    <span class="select-chevron">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="cta-btn" type="button" onclick="runPredict()">
+          <span>✨</span> Predict loan approval <span>→</span>
+        </button>
+      </div>
+
+      <!-- RIGHT CARD: PREDICTION OVERVIEW -->
+      <div class="card">
+        <div class="card-body-fill">
+          <div class="card-head">
+            <span class="card-title">📊 Prediction overview</span>
+            <span class="status-pill status-ready" id="statusPill">🕒 Awaiting input</span>
+          </div>
+
+          <div class="hero-box ready" id="heroBox">
+            <div id="heroIconSlot" class="hero-icon-doc">
+              <svg width="54" height="54" viewBox="0 0 56 56" fill="none">
+                <rect x="10" y="6" width="32" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+                <rect x="17" y="25" width="4" height="12" rx="1.5" fill="var(--accent)"/>
+                <rect x="24" y="19" width="4" height="18" rx="1.5" fill="var(--accent)"/>
+                <rect x="31" y="22" width="4" height="15" rx="1.5" fill="var(--accent)"/>
+                <circle cx="40" cy="40" r="10" fill="var(--accent)"/>
+                <path d="M40 35V40.5L43.5 42.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="hero-heading" id="heroHeading">Your result will appear here</div>
+            <div class="hero-num" id="heroNum" style="display:none;"></div>
+            <div class="hero-cap" id="heroCap">Complete the 8 required fields to generate a prediction.</div>
+            <div id="heroRiskBadgeWrap"></div>
+            <div class="hero-track" id="heroTrack">
+              <div class="hero-fill" id="heroFill"></div>
+            </div>
+            <div class="hero-sub-count" id="heroSubCount">0 / 8 completed</div>
+          </div>
+
+          <div id="issuesContainer" style="display:none;"></div>
+
+          <div>
+            <div class="kd-title">🎛️ Key details</div>
+            <div class="kd-grid">
+              <div class="kd-tile">
+                <div class="kd-icon">💰</div>
+                <div>
+                  <div class="kd-k">Total monthly income</div>
+                  <div class="kd-v" id="kdIncome">—</div>
+                </div>
+              </div>
+              <div class="kd-tile" id="kdRiskTile">
+                <div class="kd-icon" id="kdRiskIcon">🛡️</div>
+                <div>
+                  <div class="kd-k">Risk level</div>
+                  <div class="kd-v" id="kdRisk" style="color: var(--accent);">Pending</div>
+                </div>
+              </div>
+              <div class="kd-tile">
+                <div class="kd-icon">%</div>
+                <div>
+                  <div class="kd-k">Loan-to-income</div>
+                  <div class="kd-v" id="kdLti">—</div>
+                </div>
+              </div>
+              <div class="kd-tile">
+                <div class="kd-icon">★</div>
+                <div>
+                  <div class="kd-k">Credit standing</div>
+                  <div class="kd-v" id="kdCs">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion" id="subAccordion" style="display:none; margin-bottom:10px;">
+            <button type="button" class="acc-head" onclick="toggleAccordion('subAccordion')">
+              <span class="acc-title">👁 View submitted information</span>
+              <span class="acc-arrow">▾</span>
+            </button>
+            <div class="acc-body" id="subTableBody"></div>
+          </div>
+        </div>
+
+        <div class="insight-card" id="insightCard">
+          <span class="info-dot">i</span>
+          <div>
+            <strong>Model: Gaussian Naive Bayes</strong> · Precision: <strong>81.13%</strong> · Educational estimate
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Theme Engine: Respects OS preference by default + allows manual switch
+  function initTheme() {
+    const saved = localStorage.getItem('cw_theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const mode = saved || (prefersDark ? 'dark' : 'light');
+    applyTheme(mode, false);
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        if (!localStorage.getItem('cw_theme')) {
+          applyTheme(e.matches ? 'dark' : 'light', false);
+        }
+      });
+    }
+  }
+
+  function setTheme(mode) {
+    applyTheme(mode, true);
+  }
+
+  function applyTheme(mode, save) {
+    document.documentElement.setAttribute('data-theme', mode);
+    document.getElementById('btnLight').classList.toggle('active', mode === 'light');
+    document.getElementById('btnDark').classList.toggle('active', mode === 'dark');
+    if (save) localStorage.setItem('cw_theme', mode);
+  }
+
+  let DEFAULTS = {
+    Age: 40, Dependents: 1, Existing_Loans: 2, Collateral_Value: 24803.0,
+    Marital_Status: "Married", Loan_Purpose: "Business", Property_Area: "Urban",
+    Education_Level: "Graduate", Gender: "Male", Employer_Category: "Private"
+  };
+
+  async function loadDefaults() {
+    try {
+      const res = await fetch('/api/defaults');
+      if (res.ok) DEFAULTS = await res.json();
+    } catch (e) {}
+    applyOptionalDefaults();
+    onInputChange();
+  }
+
+  function applyOptionalDefaults() {
+    document.getElementById('age').value = DEFAULTS.Age;
+    document.getElementById('dependents').value = DEFAULTS.Dependents;
+    document.getElementById('existing_loans').value = DEFAULTS.Existing_Loans;
+    document.getElementById('collateral_value').value = DEFAULTS.Collateral_Value;
+    document.getElementById('gender').value = DEFAULTS.Gender;
+    document.getElementById('marital_status').value = DEFAULTS.Marital_Status;
+    document.getElementById('education_level').value = DEFAULTS.Education_Level;
+    document.getElementById('loan_purpose').value = DEFAULTS.Loan_Purpose;
+    document.getElementById('property_area').value = DEFAULTS.Property_Area;
+    document.getElementById('employer_category').value = DEFAULTS.Employer_Category;
+  }
+
+  function resetDefault(id, defKey) {
+    document.getElementById(id).value = DEFAULTS[defKey];
+    onInputChange();
+  }
+
+  function clearOne(id) {
+    document.getElementById(id).value = '';
+    onInputChange();
+  }
+
+  function clearAll() {
+    ['applicant_income','coapplicant_income','savings','loan_amount','credit_score','dti_ratio','loan_term','employment_status']
+      .forEach(id => document.getElementById(id).value = '');
+    applyOptionalDefaults();
+    document.getElementById('issuesContainer').style.display = 'none';
+    document.getElementById('subAccordion').style.display = 'none';
+    setReadyState();
+    onInputChange();
+  }
+
+  function toggleAccordion(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  function numVal(id) {
+    const raw = document.getElementById(id).value.trim();
+    if (raw === '') return null;
+    const n = Number(raw);
+    return isNaN(n) ? NaN : n;
+  }
+
+  function setFieldAlert(id, isBad) {
+    const box = document.getElementById('box_' + id);
+    const al = document.getElementById('al_' + id);
+    if (box) box.classList.toggle('invalid', isBad);
+    if (al) al.classList.toggle('show', isBad);
+  }
+
+  function setReadyState() {
+    document.getElementById('statusPill').className = 'status-pill status-ready';
+    document.getElementById('statusPill').textContent = '🕒 Awaiting input';
+    document.getElementById('heroBox').className = 'hero-box ready';
+    document.getElementById('heroIconSlot').innerHTML = `
+      <svg width="54" height="54" viewBox="0 0 56 56" fill="none">
+        <rect x="10" y="6" width="32" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <rect x="17" y="25" width="4" height="12" rx="1.5" fill="var(--accent)"/>
+        <rect x="24" y="19" width="4" height="18" rx="1.5" fill="var(--accent)"/>
+        <rect x="31" y="22" width="4" height="15" rx="1.5" fill="var(--accent)"/>
+        <circle cx="40" cy="40" r="10" fill="var(--accent)"/>
+        <path d="M40 35V40.5L43.5 42.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    `;
+    document.getElementById('heroHeading').style.display = 'block';
+    document.getElementById('heroHeading').textContent = 'Your result will appear here';
+    document.getElementById('heroNum').style.display = 'none';
+    document.getElementById('heroCap').textContent = 'Complete the 8 required fields to generate a prediction.';
+    document.getElementById('heroRiskBadgeWrap').innerHTML = '';
+    document.getElementById('heroTrack').style.display = 'block';
+    document.getElementById('heroSubCount').style.display = 'block';
+    document.getElementById('kdRisk').style.color = 'var(--accent)';
+    document.getElementById('kdRisk').textContent = 'Pending';
+    document.getElementById('insightCard').innerHTML = `
+      <span class="info-dot">i</span>
+      <div><strong>Model: Gaussian Naive Bayes</strong> · Precision: <strong>81.13%</strong> · Educational estimate</div>
+    `;
+  }
+
+  function onInputChange() {
+    const inc1 = numVal('applicant_income');
+    const inc2 = numVal('coapplicant_income');
+    const sav = numVal('savings');
+    const loan = numVal('loan_amount');
+    const cs = numVal('credit_score');
+    const dti = numVal('dti_ratio');
+    const term = document.getElementById('loan_term').value;
+    const emp = document.getElementById('employment_status').value;
+
+    const age = numVal('age');
+    const dep = numVal('dependents');
+    const exl = numVal('existing_loans');
+    const col = numVal('collateral_value');
+
+    setFieldAlert('applicant_income', inc1 !== null && (isNaN(inc1) || inc1 < 0));
+    setFieldAlert('coapplicant_income', inc2 !== null && (isNaN(inc2) || inc2 < 0));
+    setFieldAlert('savings', sav !== null && (isNaN(sav) || sav < 0));
+    setFieldAlert('loan_amount', loan !== null && (isNaN(loan) || loan <= 0));
+    setFieldAlert('credit_score', cs !== null && (isNaN(cs) || cs < 550 || cs > 799));
+    setFieldAlert('dti_ratio', dti !== null && (isNaN(dti) || dti < 0 || dti > 1));
+    setFieldAlert('age', age !== null && (isNaN(age) || age < 21 || age > 59));
+    setFieldAlert('dependents', dep !== null && (isNaN(dep) || dep < 0 || dep > 3));
+    setFieldAlert('existing_loans', exl !== null && (isNaN(exl) || exl < 0 || exl > 4));
+    setFieldAlert('collateral_value', col !== null && (isNaN(col) || col < 0));
+
+    const coreFilled = [inc1, inc2, sav, loan, cs, dti].filter(v => v !== null && !isNaN(v)).length
+      + (term !== '' ? 1 : 0) + (emp !== '' ? 1 : 0);
+    const pct = (coreFilled / 8) * 100;
+
+    document.getElementById('formProgText').textContent = `${coreFilled} of 8 completed`;
+    document.getElementById('formProgFill').style.width = `${pct}%`;
+
+    if (document.getElementById('statusPill').textContent.includes('Awaiting')) {
+      document.getElementById('heroSubCount').textContent = `${coreFilled} / 8 completed`;
+      document.getElementById('heroFill').style.width = `${pct}%`;
+    }
+
+    const totalInc = ((inc1 !== null && !isNaN(inc1) && inc1 > 0) ? inc1 : 0)
+      + ((inc2 !== null && !isNaN(inc2) && inc2 > 0) ? inc2 : 0);
+    document.getElementById('kdIncome').textContent = (inc1 !== null || inc2 !== null) ? '₹' + Math.round(totalInc).toLocaleString('en-IN') : '—';
+    document.getElementById('kdLti').textContent = (loan && loan > 0 && totalInc > 0) ? (loan / totalInc).toFixed(2) + 'x' : '—';
+
+    if (cs !== null && !isNaN(cs) && cs >= 550 && cs <= 799) {
+      const tier = cs >= 720 ? 'Prime' : (cs >= 650 ? 'Fair' : 'Low');
+      document.getElementById('kdCs').textContent = `${Math.round(cs)} • ${tier}`;
+    } else {
+      document.getElementById('kdCs').textContent = '—';
+    }
+  }
+
+  async function runPredict() {
+    const inc1 = numVal('applicant_income');
+    const inc2 = numVal('coapplicant_income');
+    const sav = numVal('savings');
+    const loan = numVal('loan_amount');
+    const cs = numVal('credit_score');
+    const dti = numVal('dti_ratio');
+    const term = document.getElementById('loan_term').value;
+    const emp = document.getElementById('employment_status').value;
+
+    const age = numVal('age');
+    const dep = numVal('dependents');
+    const exl = numVal('existing_loans');
+    const col = numVal('collateral_value');
+
+    const missing = [];
+    if (inc1 === null) missing.push('Applicant Income');
+    if (inc2 === null) missing.push('Co-applicant Income');
+    if (sav === null) missing.push('Savings');
+    if (loan === null) missing.push('Loan Amount');
+    if (cs === null) missing.push('Credit Score');
+    if (dti === null) missing.push('DTI Ratio');
+    if (term === '') missing.push('Loan Term');
+    if (emp === '') missing.push('Employment Status');
+
+    const bad = [];
+    if (inc1 !== null && (isNaN(inc1) || inc1 < 0)) bad.push('Applicant Income (≥ ₹0)');
+    if (inc2 !== null && (isNaN(inc2) || inc2 < 0)) bad.push('Co-applicant Income (≥ ₹0)');
+    if (sav !== null && (isNaN(sav) || sav < 0)) bad.push('Savings (≥ ₹0)');
+    if (loan !== null && (isNaN(loan) || loan <= 0)) bad.push('Loan Amount (> ₹0)');
+    if (cs !== null && (isNaN(cs) || cs < 550 || cs > 799)) bad.push('Credit Score (550–799)');
+    if (dti !== null && (isNaN(dti) || dti < 0 || dti > 1)) bad.push('DTI Ratio (0.00–1.00)');
+    if (age === null || isNaN(age) || age < 21 || age > 59) bad.push('Age (21–59)');
+    if (dep === null || isNaN(dep) || dep < 0 || dep > 3) bad.push('Dependents (0–3)');
+    if (exl === null || isNaN(exl) || exl < 0 || exl > 4) bad.push('Existing Loans (0–4)');
+    if (col === null || isNaN(col) || col < 0) bad.push('Collateral Value (≥ ₹0)');
+
+    const issuesEl = document.getElementById('issuesContainer');
+    if (missing.length || bad.length) {
+      const count = missing.length + bad.length;
+      document.getElementById('statusPill').className = 'status-pill status-warn';
+      document.getElementById('statusPill').textContent = '⚠️ Check inputs';
+      document.getElementById('heroBox').className = 'hero-box warn';
+      document.getElementById('heroIconSlot').innerHTML = `<div class="hero-circle" style="background:#f59e0b;">!</div>`;
+      document.getElementById('heroHeading').style.display = 'none';
+      document.getElementById('heroNum').style.display = 'block';
+      document.getElementById('heroNum').style.color = 'var(--warn-text)';
+      document.getElementById('heroNum').textContent = `${count} Issue${count > 1 ? 's' : ''}`;
+      document.getElementById('heroCap').textContent = 'Complete or fix the fields below to predict.';
+      document.getElementById('heroRiskBadgeWrap').innerHTML = '';
+      document.getElementById('heroTrack').style.display = 'none';
+      document.getElementById('heroSubCount').style.display = 'none';
+      document.getElementById('subAccordion').style.display = 'none';
+
+      let html = '<div class="issue-box">';
+      if (missing.length) {
+        html += `<div style="font-weight:700; color:var(--warn-text); margin-bottom:4px;">Missing (${missing.length}):</div>`;
+        html += missing.map(f => `<span class="issue-pill" style="background:var(--warn-bg); color:var(--warn-text); border:1px solid var(--warn-border);">${f}</span>`).join('');
+      }
+      if (bad.length) {
+        html += `<div style="font-weight:700; color:var(--rejected-text); margin:6px 0 4px;">Out of Range (${bad.length}):</div>`;
+        html += bad.map(f => `<span class="issue-pill" style="background:var(--rejected-bg); color:var(--rejected-text); border:1px solid var(--rejected-border);">${f}</span>`).join('');
+      }
+      html += '</div>';
+      issuesEl.innerHTML = html;
+      issuesEl.style.display = 'block';
+      return;
+    }
+
+    issuesEl.style.display = 'none';
+    const payload = {
+      applicant_income: inc1, coapplicant_income: inc2, savings: sav,
+      loan_amount: loan, credit_score: cs, dti_ratio: dti,
+      loan_term: Number(term), employment_status: emp,
+      age, dependents: dep, existing_loans: exl, collateral_value: col,
+      gender: document.getElementById('gender').value,
+      marital_status: document.getElementById('marital_status').value,
+      education_level: document.getElementById('education_level').value,
+      loan_purpose: document.getElementById('loan_purpose').value,
+      property_area: document.getElementById('property_area').value,
+      employer_category: document.getElementById('employer_category').value
+    };
+
+    const res = await fetch('/api/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json();
+    if (!res.ok) {
+      alert('Prediction Error: ' + (out.error || 'Unknown error'));
+      return;
+    }
+
+    const sp = document.getElementById('statusPill');
+    const hb = document.getElementById('heroBox');
+    const his = document.getElementById('heroIconSlot');
+    const hn = document.getElementById('heroNum');
+    const hcap = document.getElementById('heroCap');
+    const hbadge = document.getElementById('heroRiskBadgeWrap');
+    const kr = document.getElementById('kdRisk');
+
+    document.getElementById('heroHeading').style.display = 'none';
+    document.getElementById('heroTrack').style.display = 'none';
+    document.getElementById('heroSubCount').style.display = 'none';
+    hn.style.display = 'block';
+    hn.textContent = out.probability.toFixed(2) + '%';
+
+    if (out.approved) {
+      sp.className = 'status-pill status-approved'; sp.textContent = '✓ Approved';
+      hb.className = 'hero-box approved';
+      his.innerHTML = `<div class="hero-circle" style="background:linear-gradient(135deg,#22c55e,#16a34a);">✓</div>`;
+      hn.style.color = 'var(--approved-text)';
+      hcap.textContent = 'Estimated Approval Probability';
+      hbadge.innerHTML = `<span class="status-pill status-approved">✓ ${out.risk_label}</span>`;
+      document.getElementById('insightCard').innerHTML = `
+        <span class="info-dot">i</span>
+        <div><strong>Model insight:</strong> Strong financial profile supports approval · <strong>GaussianNB (81.13% Precision)</strong></div>
+      `;
+    } else {
+      sp.className = 'status-pill status-rejected'; sp.textContent = '✕ Not approved';
+      hb.className = 'hero-box rejected';
+      his.innerHTML = `<div class="hero-circle" style="background:linear-gradient(135deg,#f87171,#dc2626);">✕</div>`;
+      hn.style.color = 'var(--rejected-text)';
+      hcap.textContent = 'Estimated Non-Approval Probability';
+      hbadge.innerHTML = `<span class="status-pill status-rejected">⚠️ ${out.risk_label}</span>`;
+      document.getElementById('insightCard').innerHTML = `
+        <span class="info-dot">i</span>
+        <div><strong>Risk insight:</strong> Higher DTI, loan burden, or credit profile increases risk · <strong>GaussianNB (81.13% Precision)</strong></div>
+      `;
+    }
+
+    kr.style.color = out.risk_tier === 'low' ? 'var(--approved-text)' : (out.risk_tier === 'mod' ? 'var(--warn-text)' : 'var(--rejected-text)');
+    kr.textContent = out.risk_label;
+
+    const rows = [
+      ['Applicant Income (Monthly)', `₹${inc1.toLocaleString('en-IN', {minimumFractionDigits:2})}`],
+      ['Coapplicant Income (Monthly)', `₹${inc2.toLocaleString('en-IN', {minimumFractionDigits:2})}`],
+      ['Savings', `₹${sav.toLocaleString('en-IN', {minimumFractionDigits:2})}`],
+      ['Loan Amount', `₹${loan.toLocaleString('en-IN', {minimumFractionDigits:2})}`],
+      ['Credit Score', `${Math.round(cs)}`],
+      ['DTI Ratio', `${(dti*100).toFixed(1)}% (${dti.toFixed(2)})`],
+      ['Loan Term', `${term} Months`],
+      ['Employment Status', emp],
+      ['Age / Dependents / Loans', `${age} yrs / ${dep} / ${exl}`],
+      ['Collateral Value', `₹${col.toLocaleString('en-IN', {minimumFractionDigits:2})}`],
+      ['Gender / Marital', `${payload.gender} / ${payload.marital_status}`],
+      ['Education / Purpose', `${payload.education_level} / ${payload.loan_purpose}`],
+      ['Property Area / Employer', `${payload.property_area} / ${payload.employer_category}`]
+    ];
+    document.getElementById('subTableBody').innerHTML = `
+      <table class="sub-table">
+        <thead><tr><th>Field</th><th>Submitted Value</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td></tr>`).join('')}</tbody>
+      </table>
+    `;
+    document.getElementById('subAccordion').style.display = 'block';
+  }
+
+  initTheme();
+  loadDefaults();
+</script>
+</body>
+</html>

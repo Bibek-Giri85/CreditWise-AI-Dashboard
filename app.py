@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import numpy as np
 import joblib
 import textwrap
 
@@ -13,7 +14,7 @@ def render_html(html_str):
 # =========================================================
 
 st.set_page_config(
-    page_title="CreditWise AI • Smart Loan Approval Prediction",
+    page_title="CreditWise AI • Data-Driven Loan Approval Prediction",
     page_icon="🏦",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -21,370 +22,476 @@ st.set_page_config(
 
 
 # =========================================================
-# MODERN SAAS THEME ENGINE: DUAL LIGHT & DARK MODE
+# LAVENDER-INDIGO FINTECH UI • ROBOTO • AUTO LIGHT/DARK
 # =========================================================
 
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
 
     /* =====================================================
-       CSS DESIGN TOKENS (LIGHT DEFAULT & SAAS DARK MODE)
+       DESIGN TOKENS: LIGHT MODE (DEFAULT)
        ===================================================== */
     :root {
-        /* Light Mode Tokens - Crisp, high-contrast, perfectly visible boxes */
-        --app-bg: #f1f5f9;
-        --app-bg-mesh: radial-gradient(at 10% 10%, #e2e8f0 0px, transparent 50%), radial-gradient(at 90% 90%, #e0f2fe 0px, transparent 50%);
-        --app-card-bg: #ffffff;
-        --app-card-border: #cbd5e1;
-        --app-card-border-hover: #94a3b8;
-        --app-card-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
-        
-        --app-text-title: #0f172a;
-        --app-text-body: #1e293b;
-        --app-text-muted: #475569;
-        --app-text-subtle: #64748b;
-        
-        --input-bg: #ffffff;
-        --input-border: #cbd5e1;
-        --input-border-hover: #64748b;
-        --input-text: #0f172a;
-        --input-placeholder: #64748b;
-        --input-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        --input-focus-ring: rgba(37, 99, 235, 0.22);
-        
-        --stepper-bg: #f8fafc;
-        --stepper-border: #cbd5e1;
-        --stepper-text: #334155;
-        --stepper-hover-bg: #e2e8f0;
-        --stepper-group-bg: #f1f5f9;
-        
-        --btn-primary-bg: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
-        --btn-primary-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-        --btn-primary-hover-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
-        
-        --btn-secondary-bg: #ffffff;
-        --btn-secondary-border: #cbd5e1;
-        --btn-secondary-text: #1e293b;
-        --btn-secondary-hover-bg: #f8fafc;
-        --btn-secondary-hover-border: #2563eb;
-        --btn-secondary-hover-text: #1d4ed8;
-        
-        --range-tag-bg: #e0f2fe;
-        --range-tag-border: #bae6fd;
-        --range-tag-text: #0369a1;
-        
-        --notice-bg: #fffbeb;
-        --notice-border: #fcd34d;
-        --notice-accent: #f59e0b;
-        --notice-text: #78350f;
-        --notice-strong: #92400e;
-        
-        --sub-box-bg: #f8fafc;
-        --sub-box-border: #cbd5e1;
-        
-        --metric-card-bg: #f8fafc;
-        --metric-card-border: #cbd5e1;
-        
-        --table-th-bg: #f1f5f9;
-        --table-th-text: #1e293b;
+        --bg-base: #f4f5ff;
+        --bg-mesh:
+            radial-gradient(ellipse 75% 45% at 15% 0%, rgba(165, 180, 252, 0.34) 0%, transparent 60%),
+            radial-gradient(ellipse 70% 45% at 88% 8%, rgba(196, 181, 253, 0.36) 0%, transparent 58%),
+            radial-gradient(ellipse 80% 45% at 50% 100%, rgba(199, 210, 254, 0.40) 0%, transparent 60%);
+        --card-bg: rgba(255, 255, 255, 0.94);
+        --card-inner: #f8f9ff;
+        --card-border: rgba(199, 210, 254, 0.85);
+        --card-border-hover: rgba(124, 58, 237, 0.45);
+        --card-shadow: 0 12px 34px -8px rgba(67, 56, 202, 0.10), 0 2px 8px -2px rgba(67, 56, 202, 0.05);
+        --card-hover-shadow: 0 18px 40px -8px rgba(99, 102, 241, 0.18);
+
+        --text-title: #1e1b4b;
+        --text-body: #312e81;
+        --text-muted: #5b5f87;
+        --text-subtle: #6b7280;
+
+        --logo-bg: linear-gradient(135deg, #eef2ff 0%, #f3e8ff 100%);
+        --logo-border: rgba(129, 140, 248, 0.45);
+        --logo-shadow: 0 4px 14px rgba(99, 102, 241, 0.16);
+        --brand-ai: linear-gradient(90deg, #4f46e5 0%, #9333ea 100%);
+
+        --input-bg: #f8f9ff;
+        --input-border: #dce1f9;
+        --input-border-hover: #7c3aed;
+        --input-text: #1e1b4b;
+        --input-placeholder: #818cf8;
+        --input-focus-ring: rgba(124, 58, 237, 0.18);
+        --pill-shadow: 0 2px 6px rgba(67, 56, 202, 0.04);
+
+        --stepper-bg: #eef2ff;
+        --stepper-border: #d8defa;
+        --stepper-text: #312e81;
+        --stepper-hover-bg: #e0e7ff;
+        --clear-x-bg: #eef2ff;
+        --clear-x-text: #6366f1;
+
+        --cta-bg: linear-gradient(90deg, #3b82f6 0%, #6366f1 50%, #9333ea 100%);
+        --cta-text: #ffffff;
+        --cta-shadow: 0 10px 24px rgba(99, 102, 241, 0.34);
+        --cta-hover-shadow: 0 14px 30px rgba(147, 51, 234, 0.42);
+
+        --sec-btn-bg: rgba(255, 255, 255, 0.92);
+        --sec-btn-border: #c7d2fe;
+        --sec-btn-text: #4338ca;
+        --sec-btn-hover-bg: #eef2ff;
+        --sec-btn-hover-border: #6366f1;
+        --sec-btn-hover-text: #312e81;
+
+        --notice-bg: linear-gradient(90deg, rgba(238, 242, 255, 0.94) 0%, rgba(243, 232, 255, 0.90) 100%);
+        --notice-border: rgba(165, 180, 252, 0.65);
+        --notice-text: #3730a3;
+        --notice-strong: #1e1b4b;
+        --notice-icon-bg: #4f46e5;
+
+        --range-bg: #eef0ff;
+        --range-border: #dde2fc;
+        --range-text: #4f46e5;
+
+        --tag-bg: #ecfdf5;
+        --tag-border: #a7f3d0;
+        --tag-text: #047857;
+
+        --hero-ready-bg: linear-gradient(135deg, #eef2ff 0%, #f3e8ff 100%);
+        --hero-approved-bg: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        --hero-rejected-bg: linear-gradient(135deg, #fef2f2 0%, #ffe4e6 100%);
+        --hero-warn-bg: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+
+        --tile-income-bg: #eef2ff;
+        --tile-income-border: #dce1f9;
+        --tile-risk-low-bg: #ecfdf5;
+        --tile-risk-low-border: #a7f3d0;
+        --tile-risk-mod-bg: #fffbeb;
+        --tile-risk-mod-border: #fde68a;
+        --tile-risk-high-bg: #fef2f2;
+        --tile-risk-high-border: #fecaca;
+        --tile-lti-bg: #fff5f2;
+        --tile-lti-border: #fed7cd;
+        --tile-cs-bg: #f3f0ff;
+        --tile-cs-border: #ddd6fe;
+
+        --insight-bg: #f4f5ff;
+        --insight-border: #dce1f9;
+
+        --approved-bg: #dcfce7;
+        --approved-border: #86efac;
+        --approved-text: #15803d;
+
+        --rejected-bg: #fee2e2;
+        --rejected-border: #fca5a5;
+        --rejected-text: #dc2626;
+
+        --ready-bg: #eef2ff;
+        --ready-border: #c7d2fe;
+        --ready-text: #4f46e5;
+
+        --warn-bg: #fef3c7;
+        --warn-border: #fcd34d;
+        --warn-text: #b45309;
+
+        --table-th-bg: #eef2ff;
         --table-td-bg: #ffffff;
-        --table-td-alt: #f8fafc;
-        --table-border: #cbd5e1;
-        
-        --badge-approved-bg: #dcfce7;
-        --badge-approved-border: #86efac;
-        --badge-approved-text: #15803d;
-        
-        --badge-rejected-bg: #fee2e2;
-        --badge-rejected-border: #fca5a5;
-        --badge-rejected-text: #b91c1c;
-        
-        --badge-ready-bg: #e2e8f0;
-        --badge-ready-border: #cbd5e1;
-        --badge-ready-text: #334155;
+        --table-td-alt: #f8f9ff;
     }
 
-    /* Modern SaaS Dark Mode Palette */
+    /* =====================================================
+       DESIGN TOKENS: DARK MODE (DEVICE SETTING OR STREAMLIT)
+       ===================================================== */
     @media (prefers-color-scheme: dark) {
-        :root {
-            --app-bg: #090d16;
-            --app-bg-mesh: radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%), radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.5) 0px, transparent 60%);
-            --app-card-bg: #0f172a;
-            --app-card-border: #1e293b;
-            --app-card-border-hover: #334155;
-            --app-card-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
-            
-            --app-text-title: #f8fafc;
-            --app-text-body: #e2e8f0;
-            --app-text-muted: #94a3b8;
-            --app-text-subtle: #64748b;
-            
-            --input-bg: #090d16;
-            --input-border: #1e293b;
-            --input-border-hover: #3b82f6;
+        :root:not([data-theme="light"]) {
+            --bg-base: #0c1021;
+            --bg-mesh:
+                radial-gradient(ellipse 75% 45% at 15% 0%, rgba(99, 102, 241, 0.20) 0%, transparent 58%),
+                radial-gradient(ellipse 70% 45% at 88% 8%, rgba(147, 51, 234, 0.18) 0%, transparent 56%),
+                radial-gradient(ellipse 80% 45% at 50% 100%, rgba(59, 130, 246, 0.14) 0%, transparent 60%);
+            --card-bg: rgba(19, 25, 48, 0.92);
+            --card-inner: #18203c;
+            --card-border: #2a3458;
+            --card-border-hover: rgba(139, 92, 246, 0.55);
+            --card-shadow: 0 16px 38px -6px rgba(0, 0, 0, 0.52);
+            --card-hover-shadow: 0 20px 44px -6px rgba(0, 0, 0, 0.65), 0 0 24px rgba(124, 58, 237, 0.14);
+
+            --text-title: #f8fafc;
+            --text-body: #e2e8f0;
+            --text-muted: #a5b4fc;
+            --text-subtle: #94a3b8;
+
+            --logo-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.28), rgba(147, 51, 234, 0.24));
+            --logo-border: rgba(139, 92, 246, 0.45);
+            --logo-shadow: 0 4px 18px rgba(99, 102, 241, 0.26);
+            --brand-ai: linear-gradient(90deg, #818cf8 0%, #c084fc 100%);
+
+            --input-bg: #11172d;
+            --input-border: #2e3a62;
+            --input-border-hover: #8b5cf6;
             --input-text: #f8fafc;
             --input-placeholder: #64748b;
-            --input-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-            --input-focus-ring: rgba(59, 130, 246, 0.35);
-            
-            --stepper-bg: #141e33;
-            --stepper-border: #22324e;
-            --stepper-text: #cbd5e1;
-            --stepper-hover-bg: #1e2d4a;
-            --stepper-group-bg: #0b1120;
-            
-            --btn-primary-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%);
-            --btn-primary-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
-            --btn-primary-hover-shadow: 0 6px 22px rgba(59, 130, 246, 0.55);
-            
-            --btn-secondary-bg: #131d31;
-            --btn-secondary-border: #22324e;
-            --btn-secondary-text: #93c5fd;
-            --btn-secondary-hover-bg: #1a2742;
-            --btn-secondary-hover-border: #3b82f6;
-            --btn-secondary-hover-text: #bfdbfe;
-            
-            --range-tag-bg: #111d33;
-            --range-tag-border: #1e355b;
-            --range-tag-text: #93c5fd;
-            
-            --notice-bg: #1f1404;
-            --notice-border: #78350f;
-            --notice-accent: #f59e0b;
-            --notice-text: #fef08a;
-            --notice-strong: #fde047;
-            
-            --sub-box-bg: #0b1120;
-            --sub-box-border: #1e293b;
-            
-            --metric-card-bg: #131d31;
-            --metric-card-border: #1e293b;
-            
-            --table-th-bg: #0b1120;
-            --table-th-text: #cbd5e1;
-            --table-td-bg: #0f172a;
-            --table-td-alt: #0b1120;
-            --table-border: #1e293b;
-            
-            --badge-approved-bg: #052e16;
-            --badge-approved-border: #15803d;
-            --badge-approved-text: #86efac;
-            
-            --badge-rejected-bg: #450a0a;
-            --badge-rejected-border: #991b1b;
-            --badge-rejected-text: #fca5a5;
-            
-            --badge-ready-bg: #131d31;
-            --badge-ready-border: #22324e;
-            --badge-ready-text: #94a3b8;
+            --input-focus-ring: rgba(139, 92, 246, 0.28);
+            --pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+
+            --stepper-bg: #1e284a;
+            --stepper-border: #364575;
+            --stepper-text: #e0e7ff;
+            --stepper-hover-bg: #312e81;
+            --clear-x-bg: #1e284a;
+            --clear-x-text: #a5b4fc;
+
+            --cta-bg: linear-gradient(90deg, #3b82f6 0%, #6366f1 50%, #9333ea 100%);
+            --cta-text: #ffffff;
+            --cta-shadow: 0 10px 24px rgba(99, 102, 241, 0.36);
+            --cta-hover-shadow: 0 14px 30px rgba(147, 51, 234, 0.46);
+
+            --sec-btn-bg: #18203c;
+            --sec-btn-border: #2e3a62;
+            --sec-btn-text: #c7d2fe;
+            --sec-btn-hover-bg: #232e54;
+            --sec-btn-hover-border: #818cf8;
+            --sec-btn-hover-text: #ffffff;
+
+            --notice-bg: linear-gradient(90deg, rgba(49, 46, 129, 0.45), rgba(88, 28, 135, 0.32));
+            --notice-border: rgba(129, 140, 248, 0.35);
+            --notice-text: #c7d2fe;
+            --notice-strong: #f8fafc;
+            --notice-icon-bg: #6366f1;
+
+            --range-bg: #1b2447;
+            --range-border: #2e3b6e;
+            --range-text: #a5b4fc;
+
+            --tag-bg: rgba(16, 185, 129, 0.15);
+            --tag-border: rgba(52, 211, 153, 0.35);
+            --tag-text: #34d399;
+
+            --hero-ready-bg: linear-gradient(135deg, rgba(49, 46, 129, 0.42), rgba(88, 28, 135, 0.30));
+            --hero-approved-bg: linear-gradient(135deg, rgba(6, 78, 59, 0.55), rgba(16, 185, 129, 0.22));
+            --hero-rejected-bg: linear-gradient(135deg, rgba(127, 29, 29, 0.55), rgba(225, 29, 72, 0.22));
+            --hero-warn-bg: linear-gradient(135deg, rgba(120, 53, 15, 0.55), rgba(217, 119, 6, 0.22));
+
+            --tile-income-bg: #17213e;
+            --tile-income-border: #2b3863;
+            --tile-risk-low-bg: rgba(6, 78, 59, 0.35);
+            --tile-risk-low-border: rgba(52, 211, 153, 0.35);
+            --tile-risk-mod-bg: rgba(120, 53, 15, 0.35);
+            --tile-risk-mod-border: rgba(251, 191, 36, 0.35);
+            --tile-risk-high-bg: rgba(127, 29, 29, 0.35);
+            --tile-risk-high-border: rgba(248, 113, 113, 0.35);
+            --tile-lti-bg: rgba(124, 45, 18, 0.30);
+            --tile-lti-border: rgba(251, 146, 60, 0.32);
+            --tile-cs-bg: rgba(76, 29, 149, 0.32);
+            --tile-cs-border: rgba(167, 139, 250, 0.34);
+
+            --insight-bg: #17203d;
+            --insight-border: #2b3761;
+
+            --approved-bg: rgba(16, 185, 129, 0.18);
+            --approved-border: #10b981;
+            --approved-text: #34d399;
+
+            --rejected-bg: rgba(239, 68, 68, 0.18);
+            --rejected-border: #ef4444;
+            --rejected-text: #fca5a5;
+
+            --ready-bg: rgba(99, 102, 241, 0.20);
+            --ready-border: #6366f1;
+            --ready-text: #a5b4fc;
+
+            --warn-bg: rgba(245, 158, 11, 0.18);
+            --warn-border: #f59e0b;
+            --warn-text: #fde047;
+
+            --table-th-bg: #141a33;
+            --table-td-bg: #11172d;
+            --table-td-alt: #18203c;
         }
     }
 
     [data-theme="dark"] {
-        --app-bg: #090d16 !important;
-        --app-bg-mesh: radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%), radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.5) 0px, transparent 60%) !important;
-        --app-card-bg: #0f172a !important;
-        --app-card-border: #1e293b !important;
-        --app-card-border-hover: #334155 !important;
-        --app-card-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4) !important;
-        
-        --app-text-title: #f8fafc !important;
-        --app-text-body: #e2e8f0 !important;
-        --app-text-muted: #94a3b8 !important;
-        --app-text-subtle: #64748b !important;
-        
-        --input-bg: #090d16 !important;
-        --input-border: #1e293b !important;
-        --input-border-hover: #3b82f6 !important;
+        --bg-base: #0c1021 !important;
+        --bg-mesh:
+            radial-gradient(ellipse 75% 45% at 15% 0%, rgba(99, 102, 241, 0.20) 0%, transparent 58%),
+            radial-gradient(ellipse 70% 45% at 88% 8%, rgba(147, 51, 234, 0.18) 0%, transparent 56%),
+            radial-gradient(ellipse 80% 45% at 50% 100%, rgba(59, 130, 246, 0.14) 0%, transparent 60%) !important;
+        --card-bg: rgba(19, 25, 48, 0.92) !important;
+        --card-inner: #18203c !important;
+        --card-border: #2a3458 !important;
+        --card-border-hover: rgba(139, 92, 246, 0.55) !important;
+        --card-shadow: 0 16px 38px -6px rgba(0, 0, 0, 0.52) !important;
+        --card-hover-shadow: 0 20px 44px -6px rgba(0, 0, 0, 0.65), 0 0 24px rgba(124, 58, 237, 0.14) !important;
+
+        --text-title: #f8fafc !important;
+        --text-body: #e2e8f0 !important;
+        --text-muted: #a5b4fc !important;
+        --text-subtle: #94a3b8 !important;
+
+        --logo-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.28), rgba(147, 51, 234, 0.24)) !important;
+        --logo-border: rgba(139, 92, 246, 0.45) !important;
+        --logo-shadow: 0 4px 18px rgba(99, 102, 241, 0.26) !important;
+        --brand-ai: linear-gradient(90deg, #818cf8 0%, #c084fc 100%) !important;
+
+        --input-bg: #11172d !important;
+        --input-border: #2e3a62 !important;
+        --input-border-hover: #8b5cf6 !important;
         --input-text: #f8fafc !important;
         --input-placeholder: #64748b !important;
-        --input-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
-        --input-focus-ring: rgba(59, 130, 246, 0.35) !important;
-        
-        --stepper-bg: #141e33 !important;
-        --stepper-border: #22324e !important;
-        --stepper-text: #cbd5e1 !important;
-        --stepper-hover-bg: #1e2d4a !important;
-        --stepper-group-bg: #0b1120 !important;
-        
-        --btn-primary-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%) !important;
-        --btn-primary-shadow: 0 4px 16px rgba(37, 99, 235, 0.4) !important;
-        --btn-primary-hover-shadow: 0 6px 22px rgba(59, 130, 246, 0.55) !important;
-        
-        --btn-secondary-bg: #131d31 !important;
-        --btn-secondary-border: #22324e !important;
-        --btn-secondary-text: #93c5fd !important;
-        --btn-secondary-hover-bg: #1a2742 !important;
-        --btn-secondary-hover-border: #3b82f6 !important;
-        --btn-secondary-hover-text: #bfdbfe !important;
-        
-        --range-tag-bg: #111d33 !important;
-        --range-tag-border: #1e355b !important;
-        --range-tag-text: #93c5fd !important;
-        
-        --notice-bg: #1f1404 !important;
-        --notice-border: #78350f !important;
-        --notice-accent: #f59e0b !important;
-        --notice-text: #fef08a !important;
-        --notice-strong: #fde047 !important;
-        
-        --sub-box-bg: #0b1120 !important;
-        --sub-box-border: #1e293b !important;
-        
-        --metric-card-bg: #131d31 !important;
-        --metric-card-border: #1e293b !important;
-        
-        --table-th-bg: #0b1120 !important;
-        --table-th-text: #cbd5e1 !important;
-        --table-td-bg: #0f172a !important;
-        --table-td-alt: #0b1120 !important;
-        --table-border: #1e293b !important;
-        
-        --badge-approved-bg: #052e16 !important;
-        --badge-approved-border: #15803d !important;
-        --badge-approved-text: #86efac !important;
-        
-        --badge-rejected-bg: #450a0a !important;
-        --badge-rejected-border: #991b1b !important;
-        --badge-rejected-text: #fca5a5 !important;
-        
-        --badge-ready-bg: #131d31 !important;
-        --badge-ready-border: #22324e !important;
-        --badge-ready-text: #94a3b8 !important;
+        --input-focus-ring: rgba(139, 92, 246, 0.28) !important;
+        --pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+
+        --stepper-bg: #1e284a !important;
+        --stepper-border: #364575 !important;
+        --stepper-text: #e0e7ff !important;
+        --stepper-hover-bg: #312e81 !important;
+        --clear-x-bg: #1e284a !important;
+        --clear-x-text: #a5b4fc !important;
+
+        --cta-bg: linear-gradient(90deg, #3b82f6 0%, #6366f1 50%, #9333ea 100%) !important;
+        --cta-text: #ffffff !important;
+        --cta-shadow: 0 10px 24px rgba(99, 102, 241, 0.36) !important;
+        --cta-hover-shadow: 0 14px 30px rgba(147, 51, 234, 0.46) !important;
+
+        --sec-btn-bg: #18203c !important;
+        --sec-btn-border: #2e3a62 !important;
+        --sec-btn-text: #c7d2fe !important;
+        --sec-btn-hover-bg: #232e54 !important;
+        --sec-btn-hover-border: #818cf8 !important;
+        --sec-btn-hover-text: #ffffff !important;
+
+        --notice-bg: linear-gradient(90deg, rgba(49, 46, 129, 0.45), rgba(88, 28, 135, 0.32)) !important;
+        --notice-border: rgba(129, 140, 248, 0.35) !important;
+        --notice-text: #c7d2fe !important;
+        --notice-strong: #f8fafc !important;
+        --notice-icon-bg: #6366f1 !important;
+
+        --range-bg: #1b2447 !important;
+        --range-border: #2e3b6e !important;
+        --range-text: #a5b4fc !important;
+
+        --tag-bg: rgba(16, 185, 129, 0.15) !important;
+        --tag-border: rgba(52, 211, 153, 0.35) !important;
+        --tag-text: #34d399 !important;
+
+        --hero-ready-bg: linear-gradient(135deg, rgba(49, 46, 129, 0.42), rgba(88, 28, 135, 0.30)) !important;
+        --hero-approved-bg: linear-gradient(135deg, rgba(6, 78, 59, 0.55), rgba(16, 185, 129, 0.22)) !important;
+        --hero-rejected-bg: linear-gradient(135deg, rgba(127, 29, 29, 0.55), rgba(225, 29, 72, 0.22)) !important;
+        --hero-warn-bg: linear-gradient(135deg, rgba(120, 53, 15, 0.55), rgba(217, 119, 6, 0.22)) !important;
+
+        --tile-income-bg: #17213e !important;
+        --tile-income-border: #2b3863 !important;
+        --tile-risk-low-bg: rgba(6, 78, 59, 0.35) !important;
+        --tile-risk-low-border: rgba(52, 211, 153, 0.35) !important;
+        --tile-risk-mod-bg: rgba(120, 53, 15, 0.35) !important;
+        --tile-risk-mod-border: rgba(251, 191, 36, 0.35) !important;
+        --tile-risk-high-bg: rgba(127, 29, 29, 0.35) !important;
+        --tile-risk-high-border: rgba(248, 113, 113, 0.35) !important;
+        --tile-lti-bg: rgba(124, 45, 18, 0.30) !important;
+        --tile-lti-border: rgba(251, 146, 60, 0.32) !important;
+        --tile-cs-bg: rgba(76, 29, 149, 0.32) !important;
+        --tile-cs-border: rgba(167, 139, 250, 0.34) !important;
+
+        --insight-bg: #17203d !important;
+        --insight-border: #2b3761 !important;
+
+        --approved-bg: rgba(16, 185, 129, 0.18) !important;
+        --approved-border: #10b981 !important;
+        --approved-text: #34d399 !important;
+
+        --rejected-bg: rgba(239, 68, 68, 0.18) !important;
+        --rejected-border: #ef4444 !important;
+        --rejected-text: #fca5a5 !important;
+
+        --ready-bg: rgba(99, 102, 241, 0.20) !important;
+        --ready-border: #6366f1 !important;
+        --ready-text: #a5b4fc !important;
+
+        --warn-bg: rgba(245, 158, 11, 0.18) !important;
+        --warn-border: #f59e0b !important;
+        --warn-text: #fde047 !important;
+
+        --table-th-bg: #141a33 !important;
+        --table-td-bg: #11172d !important;
+        --table-td-alt: #18203c !important;
     }
 
-    /* Global Body Canvas with Mesh Background */
+    /* Global Font: Roboto */
+    html,
+    body,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stApp"],
+    .stApp,
+    button,
+    input,
+    select,
+    span,
+    div {
+        font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    }
+
     html,
     body,
     [data-testid="stAppViewContainer"],
     [data-testid="stApp"],
     .stApp {
-        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-        background-color: var(--app-bg) !important;
-        background-image: var(--app-bg-mesh) !important;
+        background-color: var(--bg-base) !important;
+        background-image: var(--bg-mesh) !important;
         background-attachment: fixed !important;
-        color: var(--app-text-body) !important;
+        color: var(--text-body) !important;
         transition: background-color 0.25s ease, color 0.25s ease !important;
     }
 
-    /* Streamlit Default Resets */
     header[data-testid="stHeader"] {
         background: transparent !important;
-        height: 1.5rem !important;
+        height: 1.1rem !important;
     }
-    [data-testid="stToolbar"] {
-        display: none !important;
-    }
+    [data-testid="stToolbar"],
     section[data-testid="stSidebar"] {
         display: none !important;
     }
 
-    /* Main Container Padding */
     .block-container {
-        max-width: 1450px !important;
-        padding-top: 0.6rem !important;
-        padding-bottom: 1.5rem !important;
-        padding-left: 1.25rem !important;
-        padding-right: 1.25rem !important;
+        max-width: 1380px !important;
+        padding: 0.7rem 1.25rem 1.5rem !important;
         margin: 0 auto !important;
     }
 
     /* =====================================================
-       APP BRANDING & HEADER
+       HEADER & ORIGINAL LOGO
        ===================================================== */
-    .top-header-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 0.45rem;
-    }
     .app-brand-container {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        gap: 0.8rem;
     }
     .app-logo-badge {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 42px;
-        height: 42px;
-        background: var(--btn-secondary-bg);
-        border: 1.5px solid var(--btn-secondary-border);
-        border-radius: 12px;
-        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.12);
-        font-size: 1.35rem;
+        width: 46px;
+        height: 46px;
+        background: var(--logo-bg);
+        border: 1.5px solid var(--logo-border);
+        border-radius: 14px;
+        box-shadow: var(--logo-shadow);
+        font-size: 1.45rem;
         flex-shrink: 0;
+        transition: transform 0.25s ease;
     }
-    .app-brand-text-col {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        margin: 0 !important;
-        padding: 0 !important;
+    .app-brand-container:hover .app-logo-badge {
+        transform: rotate(-4deg) scale(1.05);
     }
     .app-brand-title {
-        font-size: 1.5rem;
-        font-weight: 800;
-        letter-spacing: -0.03em;
+        font-size: 1.58rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
         margin: 0 !important;
-        padding: 0 !important;
-        line-height: 1.05 !important;
-        color: var(--app-text-title) !important;
-        -webkit-text-fill-color: initial !important;
+        line-height: 1.08 !important;
+        color: var(--text-title) !important;
+        -webkit-text-fill-color: var(--text-title) !important;
+    }
+    .app-brand-ai {
+        background: var(--brand-ai);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
     }
     .app-brand-subtitle {
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: var(--app-text-muted) !important;
-        letter-spacing: 0.01em;
-        margin: 0 !important;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--text-muted) !important;
         margin-top: 2px !important;
-        padding: 0 !important;
-        line-height: 1.1 !important;
+        line-height: 1.2 !important;
     }
 
     /* =====================================================
-       IMPORTANT NOTICE BANNER
+       IMPORTANT NOTICE PILL BAR
        ===================================================== */
     .highlighted-notice-bar {
         background: var(--notice-bg);
-        border: 1.5px solid var(--notice-border);
-        border-left: 5px solid var(--notice-accent);
-        border-radius: 10px;
-        padding: 0.65rem 1.1rem;
+        border: 1px solid var(--notice-border);
+        border-radius: 16px;
+        padding: 0.65rem 1.15rem;
         font-size: 0.78rem;
         color: var(--notice-text) !important;
         line-height: 1.45;
-        margin-bottom: 0.95rem;
+        margin: 0.45rem 0 0.9rem;
         display: flex;
         align-items: center;
-        gap: 0.85rem;
-        box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
+        gap: 0.75rem;
+        box-shadow: var(--pill-shadow);
+        transition: all 0.22s ease;
+    }
+    .highlighted-notice-bar:hover {
+        box-shadow: var(--card-hover-shadow);
     }
     .notice-badge-pill {
         display: inline-flex;
         align-items: center;
-        gap: 0.3rem;
-        background: #f59e0b;
+        gap: 0.4rem;
+        color: var(--notice-strong) !important;
+        font-size: 0.73rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-right: 0.75rem;
+        border-right: 1.5px solid var(--notice-border);
+    }
+    .notice-icon-dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--notice-icon-bg);
         color: #ffffff;
         -webkit-text-fill-color: #ffffff;
-        font-size: 0.68rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        padding: 0.24rem 0.65rem;
-        border-radius: 6px;
-        white-space: nowrap;
-        box-shadow: 0 1px 3px rgba(180, 83, 9, 0.25);
-        flex-shrink: 0;
-    }
-    .notice-text-content {
-        flex: 1;
-        font-weight: 500;
-        color: var(--notice-text) !important;
+        font-size: 0.72rem;
+        font-weight: 900;
     }
     .notice-text-content strong {
         color: var(--notice-strong) !important;
@@ -392,859 +499,674 @@ st.markdown(
     }
 
     /* =====================================================
-       MAIN CARDS / CONTAINERS (CLEARLY VISIBLE BOXES)
+       MAIN CARDS & EQUAL-HEIGHT DESKTOP GRID
        ===================================================== */
     div[data-testid="stVerticalBlockBorderWrapper"] {
-        background: var(--app-card-bg) !important;
-        border: 1.5px solid var(--app-card-border) !important;
-        border-radius: 14px !important;
-        box-shadow: var(--app-card-shadow) !important;
-        padding: 1.15rem 1.25rem !important;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+        background: var(--card-bg) !important;
+        backdrop-filter: blur(18px) !important;
+        -webkit-backdrop-filter: blur(18px) !important;
+        border: 1.5px solid var(--card-border) !important;
+        border-radius: 20px !important;
+        box-shadow: var(--card-shadow) !important;
+        padding: 1.2rem 1.3rem !important;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+    }
+    div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+        border-color: var(--card-border-hover) !important;
+        box-shadow: var(--card-hover-shadow) !important;
     }
 
-    /* Section Headlines */
-    .section-headline {
-        font-size: 0.88rem;
-        font-weight: 800;
-        color: var(--app-text-title) !important;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        margin-top: 0;
-        margin-bottom: 0.85rem;
+    @media (min-width: 769px) {
+        div[data-testid="stHorizontalBlock"]:has(.result-header-box) {
+            align-items: stretch !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(.result-header-box) > div[data-testid="stColumn"] {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(.result-header-box) > div[data-testid="stColumn"] > div[data-testid="stVerticalBlock"] {
+            flex: 1 !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(.result-header-box) > div[data-testid="stColumn"] div[data-testid="stVerticalBlockBorderWrapper"] {
+            flex: 1 !important;
+            height: 100% !important;
+        }
+    }
+
+    /* Section Header */
+    .sec-head {
         display: flex;
+        justify-content: space-between;
         align-items: center;
-        gap: 0.4rem;
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.65rem;
+        border-bottom: 1px dashed var(--card-border);
     }
-    .section-headline.loan-info {
-        margin-top: 1.05rem;
-        padding-top: 0.85rem;
-        border-top: 1px dashed var(--app-card-border);
+    .sec-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-title);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+    .sec-tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--tag-text);
+        background: var(--tag-bg);
+        border: 1px solid var(--tag-border);
+        padding: 4px 11px;
+        border-radius: 999px;
+        white-space: nowrap;
     }
 
-    /* Field Labels & Range Indicators */
+    /* Field Labels & Centered Range Badges */
     .field-label-row {
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
-        margin-bottom: 3px !important;
+        gap: 6px;
+        margin-bottom: 5px !important;
         width: 100% !important;
     }
-
     .field-label-text {
-        color: var(--app-text-title) !important;
-        -webkit-text-fill-color: var(--app-text-title) !important;
-        font-size: 0.79rem;
+        color: var(--text-title) !important;
+        -webkit-text-fill-color: var(--text-title) !important;
+        font-size: 0.77rem;
         font-weight: 700;
-        letter-spacing: -0.01em;
         line-height: 1.2;
-        margin-bottom: 0px !important;
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
     }
-
-    /* Modern SaaS Micro-Alert beside entering value */
     .saas-micro-alert {
         display: inline-flex !important;
         align-items: center !important;
         gap: 3px !important;
-        font-size: 0.67rem !important;
-        font-weight: 800 !important;
+        font-size: 0.64rem !important;
+        font-weight: 700 !important;
         padding: 1.5px 6px !important;
-        border-radius: 5px !important;
-        background: #fef2f2 !important;
-        color: #dc2626 !important;
-        border: 1px solid #fca5a5 !important;
-        box-shadow: 0 1px 3px rgba(220, 38, 38, 0.12) !important;
-        line-height: 1.15 !important;
+        border-radius: 999px !important;
+        background: var(--rejected-bg) !important;
+        color: var(--rejected-text) !important;
+        border: 1px solid var(--rejected-border) !important;
         white-space: nowrap !important;
-        animation: saasAlertPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
     }
-
-    @keyframes saasAlertPop {
-        0% { transform: scale(0.92); opacity: 0; }
-        100% { transform: scale(1); opacity: 1; }
-    }
-
-    @media (prefers-color-scheme: dark) {
-        .saas-micro-alert {
-            background: #450a0a !important;
-            color: #fca5a5 !important;
-            border: 1px solid #991b1b !important;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-        }
-    }
-    [data-theme="dark"] .saas-micro-alert {
-        background: #450a0a !important;
-        color: #fca5a5 !important;
-        border: 1px solid #991b1b !important;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-    }
-
     .field-range-below {
-        font-size: 0.68rem;
-        font-weight: 600;
-        color: var(--app-text-muted) !important;
-        margin-top: -8px !important;
-        margin-bottom: 0.25rem !important;
         display: flex !important;
         align-items: center !important;
-        justify-content: flex-end !important;
-        text-align: right !important;
-        gap: 0.25rem;
-        line-height: 1.1;
+        justify-content: center !important;
+        margin-top: 2px !important;
+        margin-bottom: 0.6rem !important;
         width: 100% !important;
     }
-    .field-range-below .range-badge-tag {
-        background: var(--range-tag-bg);
-        color: var(--range-tag-text);
-        border: 1px solid var(--range-tag-border);
-        font-weight: 700;
-        padding: 0.03rem 0.35rem;
-        border-radius: 4px;
-        font-size: 0.60rem;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-        flex-shrink: 0;
+    .range-pill-center {
+        background: var(--range-bg);
+        color: var(--range-text);
+        border: 1px solid var(--range-border);
+        font-weight: 600;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 0.64rem;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
-    .field-range-below .range-badge-tag.error-tag {
-        background: #fee2e2 !important;
-        color: #b91c1c !important;
-        border: 1px solid #fca5a5 !important;
-        font-weight: 800 !important;
-    }
-    .field-range-below .range-error-text {
-        color: #dc2626 !important;
+    .range-pill-center.error-tag {
+        background: var(--rejected-bg) !important;
+        color: var(--rejected-text) !important;
+        border: 1px solid var(--rejected-border) !important;
         font-weight: 700 !important;
     }
 
-    @media (prefers-color-scheme: dark) {
-        .field-range-below .range-badge-tag.error-tag {
-            background: #450a0a !important;
-            color: #fca5a5 !important;
-            border: 1px solid #991b1b !important;
-        }
-        .field-range-below .range-error-text {
-            color: #f87171 !important;
-        }
-    }
-    [data-theme="dark"] .field-range-below .range-badge-tag.error-tag {
-        background: #450a0a !important;
-        color: #fca5a5 !important;
-        border: 1px solid #991b1b !important;
-    }
-    [data-theme="dark"] .field-range-below .range-error-text {
-        color: #f87171 !important;
-    }
-
-    /* Tighten widget spacing without breaking layout or causing overlaps */
-    div[data-testid="element-container"]:has(.field-label-text),
-    div[data-testid="element-container"]:has(.field-label-row) {
-        margin-bottom: 2px !important;
-        padding-bottom: 0px !important;
-    }
-    div[data-testid="element-container"]:has(div[data-testid="stNumberInput"]),
-    div[data-testid="element-container"]:has(div[data-testid="stTextInput"]),
-    div[data-testid="element-container"]:has(div[data-testid="stSelectbox"]) {
-        margin-top: 0px !important;
-        margin-bottom: 2px !important;
-        padding-top: 0px !important;
-        padding-bottom: 0px !important;
-    }
-    div[data-testid="element-container"]:has(.field-range-below) {
-        margin-top: -2px !important;
-        margin-bottom: 0.25rem !important;
-        padding-top: 0px !important;
-        padding-bottom: 0px !important;
-    }
-
-    /* Completely hide any internal/collapsed Streamlit widget labels to prevent overlapping */
+    /* Hide native Streamlit labels */
     label[data-testid="stWidgetLabel"],
     div[data-testid="stWidgetLabel"],
     div[data-testid="stSelectbox"] label,
     div[data-testid="stNumberInput"] label,
-    div[data-testid="stTextInput"] label {
+    div[data-testid="stInputInstructions"] {
         display: none !important;
-        visibility: hidden !important;
-        height: 0px !important;
-        min-height: 0px !important;
-        max-height: 0px !important;
-        width: 0px !important;
-        min-width: 0px !important;
-        max-width: 0px !important;
-        margin: 0px !important;
-        padding: 0px !important;
-        position: absolute !important;
-        pointer-events: none !important;
-        clip: rect(0, 0, 0, 0) !important;
-        opacity: 0 !important;
-        overflow: hidden !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    div[data-testid="element-container"]:has(.field-label-row) {
+        margin-bottom: 2px !important;
+    }
+    div[data-testid="element-container"]:has(div[data-testid="stNumberInput"]),
+    div[data-testid="element-container"]:has(div[data-testid="stSelectbox"]) {
+        margin-top: 0 !important;
+        margin-bottom: 2px !important;
+    }
+    div[data-testid="element-container"]:has(.field-range-below) {
+        margin-top: 0 !important;
+        margin-bottom: 0.25rem !important;
     }
 
     /* =====================================================
-       INPUTS & CONTROLS (NUMBER INPUTS)
+       NUMBER INPUT PILLS + INLINE CROSS (✕) BESIDE (-) (+)
        ===================================================== */
-    div[data-testid="stNumberInput"],
-    div[data-testid="stTextInput"] {
-        margin-top: 0px !important;
-        margin-bottom: 0px !important;
-        padding-top: 0px !important;
-        padding-bottom: 0px !important;
-        background: transparent !important;
-        background-color: transparent !important;
-        border: none !important;
+    div[class*="st-key-pill_"] {
+        position: relative !important;
+        margin-bottom: 3px !important;
     }
-
-    div[data-testid="stNumberInputContainer"],
-    div[data-testid="stNumberInput"] div[data-baseweb="input"],
-    div[data-testid="stTextInput"] div[data-baseweb="input"] {
-        background: var(--input-bg) !important;
-        background-color: var(--input-bg) !important;
-        border: 1.5px solid var(--input-border) !important;
-        border-radius: 8px !important;
-        min-height: 40px !important;
-        height: 40px !important;
-        color: var(--input-text) !important;
-        -webkit-text-fill-color: var(--input-text) !important;
-        box-shadow: var(--input-shadow) !important;
-        transition: all 0.15s ease-in-out !important;
-        overflow: hidden !important;
+    div[class*="st-key-pill_"] > div[data-testid="stVerticalBlock"] {
+        position: relative !important;
+        gap: 0 !important;
     }
-
-    div[data-testid="stNumberInputContainer"]:hover,
-    div[data-testid="stNumberInput"] div[data-baseweb="input"]:hover,
-    div[data-testid="stTextInput"] div[data-baseweb="input"]:hover {
-        border-color: var(--input-border-hover) !important;
+    /* Position the ✕ button cleanly inside the input pill, right beside (-) */
+    div[class*="st-key-pill_"] div[data-testid="stVerticalBlock"] > div:last-child {
+        position: absolute !important;
+        right: 68px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        width: 24px !important;
+        height: 24px !important;
+        min-width: 24px !important;
+        max-width: 24px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 10 !important;
     }
-
-    div[data-testid="stNumberInputContainer"]:focus-within,
-    div[data-testid="stNumberInput"] div[data-baseweb="input"]:focus-within,
-    div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
-        border-color: #2563eb !important;
-        box-shadow: 0 0 0 3px var(--input-focus-ring) !important;
-    }
-
-    input,
-    input[type="number"],
-    input[type="text"],
-    div[data-testid="stNumberInput"] input,
-    div[data-testid="stTextInput"] input {
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-        font-size: 0.85rem !important;
-        color: var(--input-text) !important;
-        -webkit-text-fill-color: var(--input-text) !important;
-        font-weight: 600 !important;
-        padding: 4px 10px !important;
-        border: none !important;
-        background: transparent !important;
-    }
-
-    input::placeholder,
-    input::-webkit-input-placeholder {
-        color: var(--input-placeholder) !important;
-        -webkit-text-fill-color: var(--input-placeholder) !important;
-        font-size: 0.82rem !important;
-        font-weight: 500 !important;
-        opacity: 1 !important;
-    }
-
-    /* STEPPER (+ / -) CONTROLS */
-    div[data-testid="stNumberInputContainer"] [role="group"],
-    div[data-testid="stNumberInput"] [role="group"],
-    div[data-testid="stNumberInputStepDown"],
-    div[data-testid="stNumberInputStepUp"] {
-        background: var(--stepper-group-bg) !important;
-        background-color: var(--stepper-group-bg) !important;
-        border-left: 1.5px solid var(--input-border) !important;
+    div[class*="st-key-pill_"] div[data-testid="stVerticalBlock"] > div:last-child button {
+        width: 24px !important;
+        height: 24px !important;
+        min-width: 24px !important;
+        min-height: 24px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 50% !important;
+        border: 1px solid var(--stepper-border) !important;
+        background: var(--clear-x-bg) !important;
+        color: var(--clear-x-text) !important;
+        -webkit-text-fill-color: var(--clear-x-text) !important;
+        font-size: 0.68rem !important;
+        font-weight: 700 !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        padding: 0 4px !important;
-        gap: 3px !important;
+        box-shadow: none !important;
+        line-height: 1 !important;
+        cursor: pointer !important;
+        transition: all 0.15s ease !important;
+    }
+    div[class*="st-key-pill_"] div[data-testid="stVerticalBlock"] > div:last-child button:hover {
+        background: var(--rejected-bg) !important;
+        border-color: var(--rejected-border) !important;
+        color: var(--rejected-text) !important;
+        -webkit-text-fill-color: var(--rejected-text) !important;
+        transform: scale(1.08) !important;
+    }
+
+    div[data-testid="stNumberInputContainer"] {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        background: var(--input-bg) !important;
+        background-color: var(--input-bg) !important;
+        border: 1.5px solid var(--input-border) !important;
+        border-radius: 14px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        box-shadow: var(--pill-shadow) !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
+    }
+    div[data-testid="stNumberInputContainer"]:hover {
+        border-color: var(--input-border-hover) !important;
+        transform: translateY(-1px);
+    }
+    div[data-testid="stNumberInputContainer"]:focus-within {
+        border-color: var(--input-border-hover) !important;
+        box-shadow: 0 0 0 3px var(--input-focus-ring) !important;
+    }
+
+    div[data-testid="stNumberInput"] div[data-baseweb="input"],
+    div[data-testid="stNumberInput"] div[data-baseweb="input"] > div {
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
         height: 100% !important;
+        min-height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        flex: 1 !important;
+    }
+
+    div[data-testid="stNumberInput"] input {
+        font-family: 'Roboto', sans-serif !important;
+        font-size: 0.87rem !important;
+        font-weight: 700 !important;
+        color: var(--input-text) !important;
+        -webkit-text-fill-color: var(--input-text) !important;
+        background: transparent !important;
+        padding: 0 34px 0 12px !important;
+        height: 100% !important;
+        line-height: normal !important;
+    }
+    div[data-testid="stNumberInput"] input::placeholder {
+        color: var(--input-placeholder) !important;
+        -webkit-text-fill-color: var(--input-placeholder) !important;
+        font-weight: 400 !important;
+        font-size: 0.82rem !important;
+    }
+
+    /* Centered Modern Circular (-) and (+) Steppers */
+    div[data-testid="stNumberInputContainer"] > div:not([data-baseweb="input"]),
+    div[data-testid="stNumberInputContainer"] [role="group"],
+    div[data-testid="stNumberInput"] div:has(> button[data-testid="stNumberInputStepDown"]) {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        align-self: stretch !important;
+        height: 100% !important;
+        background: transparent !important;
+        border-left: none !important;
+        padding: 0 8px 0 2px !important;
+        gap: 4px !important;
+        margin: 0 !important;
+        flex-shrink: 0 !important;
     }
 
     button[data-testid="stNumberInputStepDown"],
     button[data-testid="stNumberInputStepUp"],
-    div[data-testid="stNumberInputStepDown"] button,
-    div[data-testid="stNumberInputStepUp"] button,
     div[data-testid="stNumberInputContainer"] button {
         background: var(--stepper-bg) !important;
-        background-color: var(--stepper-bg) !important;
         border: 1px solid var(--stepper-border) !important;
         color: var(--stepper-text) !important;
         -webkit-text-fill-color: var(--stepper-text) !important;
-        border-radius: 4px !important;
+        border-radius: 50% !important;
+        height: 26px !important;
+        width: 26px !important;
+        min-height: 26px !important;
+        min-width: 26px !important;
         margin: 0 !important;
         padding: 0 !important;
-        height: 22px !important;
-        width: 22px !important;
-        min-height: 22px !important;
-        min-width: 22px !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
+        align-self: center !important;
+        line-height: 1 !important;
         cursor: pointer !important;
         transition: all 0.15s ease !important;
     }
-
     button[data-testid="stNumberInputStepDown"]:hover,
     button[data-testid="stNumberInputStepUp"]:hover,
     div[data-testid="stNumberInputContainer"] button:hover {
         background: var(--stepper-hover-bg) !important;
         border-color: var(--input-border-hover) !important;
-        color: var(--input-text) !important;
+        transform: scale(1.06);
+    }
+    div[data-testid="stNumberInputContainer"] button svg {
+        width: 11px !important;
+        height: 11px !important;
+        fill: var(--stepper-text) !important;
+        color: var(--stepper-text) !important;
     }
 
     /* =====================================================
-       SELECTBOX & BULLETPROOF CRISP SEPARATE BOXES
-       (Gender, Marital Status, Employment Status,
-        Education Level, Loan Purpose, Property Area, Employer Category)
+       SELECTBOXES (MATCHING PILL DESIGN)
        ===================================================== */
-    div[data-testid="stSelectbox"] {
-        margin-top: 0px !important;
-        margin-bottom: 0px !important;
-        padding-top: 0px !important;
-        padding-bottom: 0px !important;
-        width: 100% !important;
-        background: transparent !important;
-        border: none !important;
-    }
-
-    div[data-testid="stSelectbox"] > div {
-        background: transparent !important;
-        border: none !important;
-        width: 100% !important;
-    }
-
-    /* Main outer box container for selectbox - identical background (#ffffff in light, #090d16 in dark) & border as Age / Loan Term */
-    div[data-testid="stSelectbox"] [data-baseweb="select"],
-    div[data-testid="stSelectbox"] div[data-baseweb="select"],
-    div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-    div[data-testid="stSelectbox"] [data-baseweb="select"] div[role="combobox"],
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] div[role="combobox"],
-    div[data-testid="stSelectbox"] [aria-haspopup="listbox"] {
+    div[data-testid="stSelectbox"] [data-baseweb="select"] {
         background: var(--input-bg) !important;
         background-color: var(--input-bg) !important;
         border: 1.5px solid var(--input-border) !important;
-        border-radius: 8px !important;
-        min-height: 40px !important;
-        height: 40px !important;
-        color: var(--input-text) !important;
-        -webkit-text-fill-color: var(--input-text) !important;
-        box-shadow: var(--input-shadow) !important;
-        transition: all 0.15s ease-in-out !important;
-        box-sizing: border-box !important;
-        cursor: pointer !important;
-        padding-left: 10px !important;
-        padding-right: 10px !important;
+        border-radius: 14px !important;
+        height: 44px !important;
+        min-height: 44px !important;
         display: flex !important;
         align-items: center !important;
-        justify-content: space-between !important;
-        overflow: hidden !important;
-        outline: none !important;
+        padding: 0 12px !important;
+        box-shadow: var(--pill-shadow) !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
     }
-
-    /* Prevent double borders and transparent inner layers on nested child divs */
     div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-    div[data-testid="stSelectbox"] [data-baseweb="select"] div[role="combobox"] {
-        background: var(--input-bg) !important;
-        background-color: var(--input-bg) !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    div[data-testid="stSelectbox"] [data-baseweb="select"]:hover,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"]:hover,
-    div[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
-    div[data-testid="stSelectbox"] [data-baseweb="select"] div[role="combobox"]:hover,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] div[role="combobox"]:hover {
-        border-color: var(--input-border-hover) !important;
-    }
-
-    div[data-testid="stSelectbox"] [data-baseweb="select"]:focus,
-    div[data-testid="stSelectbox"] [data-baseweb="select"]:focus-visible,
-    div[data-testid="stSelectbox"] [data-baseweb="select"]:focus-within,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"]:focus-within,
-    div[data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
-    div[data-testid="stSelectbox"] [data-baseweb="select"][aria-expanded="true"],
-    div[data-testid="stSelectbox"] div[data-baseweb="select"][aria-expanded="true"],
-    div[data-testid="stSelectbox"] [data-baseweb="select"] div[aria-expanded="true"],
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] div[aria-expanded="true"],
-    div[data-testid="stSelectbox"] [data-baseweb="select"] div[role="combobox"]:focus-within,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] div[role="combobox"]:focus-within {
-        border-color: #2563eb !important;
-        box-shadow: 0 0 0 3px var(--input-focus-ring) !important;
-        outline: none !important;
-    }
-
-    /* Inner value container */
-    div[data-testid="stSelectbox"] [data-baseweb="select"] > div > div:first-child,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div:first-child,
-    div[data-testid="stSelectbox"] [data-baseweb="select"] div[role="combobox"] > div:first-child {
+    div[data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
+    div[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] {
         background: transparent !important;
         background-color: transparent !important;
         border: none !important;
         box-shadow: none !important;
+        height: 100% !important;
+        min-height: 100% !important;
         display: flex !important;
         align-items: center !important;
-        flex: 1 !important;
-        overflow: hidden !important;
         padding: 0 !important;
-        margin: 0 !important;
+    }
+    div[data-testid="stSelectbox"] [data-baseweb="select"]:hover {
+        border-color: var(--input-border-hover) !important;
+        transform: translateY(-1px);
+    }
+    div[data-testid="stSelectbox"] [data-baseweb="select"]:focus-within,
+    div[data-testid="stSelectbox"] [data-baseweb="select"][aria-expanded="true"] {
+        border-color: var(--input-border-hover) !important;
+        box-shadow: 0 0 0 3px var(--input-focus-ring) !important;
     }
 
-    /* Typography inside Selectbox */
-    div[data-testid="stSelectbox"] [data-baseweb="select"] span,
-    div[data-testid="stSelectbox"] [role="combobox"] span,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] span {
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-        font-size: 0.85rem !important;
+    div[data-testid="stSelectbox"] [data-baseweb="select"] span {
+        font-family: 'Roboto', sans-serif !important;
+        font-size: 0.86rem !important;
         font-weight: 600 !important;
         color: var(--input-text) !important;
         -webkit-text-fill-color: var(--input-text) !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
     }
-
     div[data-testid="stSelectbox"] [data-testid="stSelectboxPlaceholder"],
     div[data-testid="stSelectbox"] [data-baseweb="placeholder"] {
         color: var(--input-placeholder) !important;
         -webkit-text-fill-color: var(--input-placeholder) !important;
         font-size: 0.82rem !important;
-        font-weight: 500 !important;
-        white-space: nowrap !important;
+        font-weight: 400 !important;
     }
-
-    /* Guaranteed Dropdown Chevron Symbol Styling (Clean target on icon container and SVG only) */
-    div[data-testid="stSelectbox"] [data-baseweb="icon"],
-    div[data-baseweb="select"] [data-baseweb="icon"] {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 18px !important;
-        height: 18px !important;
-        min-width: 18px !important;
-        min-height: 18px !important;
-        flex-shrink: 0 !important;
-        pointer-events: none !important;
-        background: transparent !important;
-    }
-
-    div[data-testid="stSelectbox"] [data-baseweb="icon"] svg,
-    div[data-baseweb="select"] svg,
     div[data-testid="stSelectbox"] svg {
-        width: 16px !important;
-        height: 16px !important;
-        min-width: 16px !important;
-        min-height: 16px !important;
-        display: block !important;
-        fill: var(--app-text-muted) !important;
-        stroke: var(--app-text-muted) !important;
-        color: var(--app-text-muted) !important;
-        opacity: 0.9 !important;
-        visibility: visible !important;
-        transition: transform 0.15s ease, fill 0.15s ease !important;
+        fill: var(--text-muted) !important;
+        color: var(--text-muted) !important;
     }
 
-    div[data-testid="stSelectbox"] div[data-baseweb="select"]:hover svg,
-    div[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover svg {
-        fill: var(--input-text) !important;
-        stroke: var(--input-text) !important;
-        color: var(--input-text) !important;
-        opacity: 1 !important;
-    }
-
-    /* Dropdown Options Popup Menu */
-    body > div[data-baseweb="popover"],
+    /* Selectbox Dropdown Popup */
     div[data-baseweb="popover"],
-    div[data-baseweb="popover"] > div,
     div[data-baseweb="menu"],
-    div[data-testid="stSelectboxVirtualDropdown"],
     ul[role="listbox"] {
-        background-color: var(--app-card-bg) !important;
-        background: var(--app-card-bg) !important;
-        border: 1.5px solid var(--app-card-border) !important;
-        border-radius: 10px !important;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
-        padding: 6px !important;
-        z-index: 999999 !important;
+        background-color: var(--card-bg) !important;
+        backdrop-filter: blur(18px) !important;
+        border: 1.5px solid var(--card-border) !important;
+        border-radius: 14px !important;
     }
-
     li[role="option"],
     div[role="option"] {
-        background-color: transparent !important;
-        background: transparent !important;
         color: var(--input-text) !important;
         -webkit-text-fill-color: var(--input-text) !important;
-        font-weight: 600 !important;
+        font-weight: 500 !important;
         font-size: 0.84rem !important;
-        border-radius: 6px !important;
-        padding: 8px 12px !important;
-        margin: 2px 0 !important;
-        cursor: pointer !important;
-        transition: all 0.12s ease !important;
+        border-radius: 8px !important;
     }
     li[role="option"]:hover,
-    li[role="option"][aria-selected="true"],
-    div[role="option"]:hover,
-    div[role="option"][aria-selected="true"] {
-        background-color: var(--btn-secondary-bg) !important;
-        background: var(--btn-secondary-bg) !important;
-        color: var(--btn-secondary-hover-text) !important;
-        -webkit-text-fill-color: var(--btn-secondary-hover-text) !important;
+    li[role="option"][aria-selected="true"] {
+        background: var(--range-bg) !important;
+        color: var(--range-text) !important;
+        -webkit-text-fill-color: var(--range-text) !important;
         font-weight: 700 !important;
     }
 
-    div[data-testid="stInputInstructions"],
-    div[data-testid="stInputInstructions"] > span {
-        display: none !important;
-    }
-
     /* =====================================================
-       BUTTONS (PRIMARY PREDICT & SECONDARY CLEAR ALL)
+       BUTTONS (PILL GRADIENT CTA & TOP CLEAR PILL)
        ===================================================== */
     div.stButton > button[kind="primary"],
     button[data-testid="baseButton-primary"],
     button[data-testid="stBaseButton-primary"] {
-        background: var(--btn-primary-bg) !important;
-        background-color: #2563eb !important;
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff !important;
+        background: var(--cta-bg) !important;
+        color: var(--cta-text) !important;
+        -webkit-text-fill-color: var(--cta-text) !important;
         border: none !important;
-        border-radius: 10px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-        font-size: 0.94rem !important;
+        border-radius: 999px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        font-size: 0.96rem !important;
         font-weight: 700 !important;
         letter-spacing: 0.01em !important;
-        box-shadow: var(--btn-primary-shadow) !important;
-        transition: all 0.18s ease-in-out !important;
-        margin-top: 0.75rem !important;
-        cursor: pointer !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
+        position: relative !important;
+        overflow: hidden !important;
+        box-shadow: var(--cta-shadow) !important;
+        transition: all 0.24s ease !important;
+        margin-top: 0.65rem !important;
+    }
+    div.stButton > button[kind="primary"]::after,
+    button[data-testid="baseButton-primary"]::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 55%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.30), transparent);
+        transition: left 0.55s ease;
     }
     div.stButton > button[kind="primary"]:hover,
     button[data-testid="baseButton-primary"]:hover {
-        box-shadow: var(--btn-primary-hover-shadow) !important;
-        transform: translateY(-1.5px) !important;
-        filter: brightness(1.08) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: var(--cta-hover-shadow) !important;
+        filter: brightness(1.06) !important;
+    }
+    div.stButton > button[kind="primary"]:hover::after,
+    button[data-testid="baseButton-primary"]:hover::after {
+        left: 135%;
     }
 
-    button[data-testid="baseButton-secondary"],
-    button[data-testid="stBaseButton-secondary"],
-    button[kind="secondary"],
-    .clear-btn-wrap button,
-    .clear-btn-wrap div.stButton > button,
-    div[data-testid="stButton"] > button:not([kind="primary"]) {
-        background: var(--btn-secondary-bg) !important;
-        background-color: var(--btn-secondary-bg) !important;
-        color: var(--btn-secondary-text) !important;
-        -webkit-text-fill-color: var(--btn-secondary-text) !important;
-        border: 1.5px solid var(--btn-secondary-border) !important;
-        border-radius: 8px !important;
-        height: 38px !important;
-        min-height: 38px !important;
+    .clear-btn-wrap button {
+        background: var(--sec-btn-bg) !important;
+        color: var(--sec-btn-text) !important;
+        -webkit-text-fill-color: var(--sec-btn-text) !important;
+        border: 1.5px solid var(--sec-btn-border) !important;
+        border-radius: 999px !important;
+        height: 40px !important;
         font-size: 0.82rem !important;
         font-weight: 700 !important;
-        padding: 0 1.15rem !important;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
-        transition: all 0.18s ease-in-out !important;
-        cursor: pointer !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
+        box-shadow: var(--pill-shadow) !important;
+        transition: all 0.2s ease !important;
     }
-    button[data-testid="baseButton-secondary"]:hover,
-    button[data-testid="stBaseButton-secondary"]:hover,
-    button[kind="secondary"]:hover,
-    .clear-btn-wrap button:hover,
-    div[data-testid="stButton"] > button:not([kind="primary"]):hover {
-        background: var(--btn-secondary-hover-bg) !important;
-        border-color: var(--btn-secondary-hover-border) !important;
-        color: var(--btn-secondary-hover-text) !important;
-        -webkit-text-fill-color: var(--btn-secondary-hover-text) !important;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18) !important;
+    .clear-btn-wrap button:hover {
+        background: var(--sec-btn-hover-bg) !important;
+        border-color: var(--sec-btn-hover-border) !important;
+        color: var(--sec-btn-hover-text) !important;
+        -webkit-text-fill-color: var(--sec-btn-hover-text) !important;
         transform: translateY(-1px) !important;
     }
 
     /* =====================================================
-       RESULT PANEL & METRICS (SHARP, HIGH CONTRAST BOXES)
+       RIGHT COLUMN: HERO SCORECARD + KEY DETAILS TILES
        ===================================================== */
     .result-header-box {
-        background: var(--metric-card-bg);
-        border: 1.5px solid var(--metric-card-border);
-        border-radius: 10px;
-        padding: 0.8rem 1.05rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
-        margin-bottom: 0.75rem;
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.85rem;
+        border-bottom: 1px dashed var(--card-border);
     }
     .result-title-text {
-        font-size: 0.94rem;
-        font-weight: 800;
-        color: var(--app-text-title);
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        margin: 0;
-    }
-
-    .badge-status {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-title);
         display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
-        padding: 0.28rem 0.75rem;
-        border-radius: 20px;
-        font-size: 0.74rem;
-        font-weight: 800;
+        gap: 0.45rem;
+    }
+    .status-pill {
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
         letter-spacing: 0.03em;
         text-transform: uppercase;
     }
-    .badge-status.approved {
-        background: var(--badge-approved-bg);
-        color: var(--badge-approved-text);
-        border: 1.5px solid var(--badge-approved-border);
-    }
-    .badge-status.rejected {
-        background: var(--badge-rejected-bg);
-        color: var(--badge-rejected-text);
-        border: 1.5px solid var(--badge-rejected-border);
-    }
-    .badge-status.ready {
-        background: var(--badge-ready-bg);
-        color: var(--badge-ready-text);
-        border: 1.5px solid var(--badge-ready-border);
-    }
+    .status-approved { background: var(--approved-bg); color: var(--approved-text); border: 1px solid var(--approved-border); }
+    .status-rejected { background: var(--rejected-bg); color: var(--rejected-text); border: 1px solid var(--rejected-border); }
+    .status-ready { background: var(--ready-bg); color: var(--ready-text); border: 1px solid var(--ready-border); }
+    .status-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
 
-    .prob-metric-card {
-        background: var(--metric-card-bg);
-        border: 1.5px solid var(--metric-card-border);
-        border-radius: 12px;
-        padding: 1.25rem 1rem;
+    .hero-score-box {
+        border-radius: 16px;
+        padding: 1.15rem 1rem;
         text-align: center;
-        margin-bottom: 0.75rem;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        margin-bottom: 0.9rem;
+        border: 1.5px solid var(--card-border);
+        transition: all 0.22s ease;
     }
-    .prob-metric-number {
-        font-size: 2.6rem;
-        font-weight: 800;
-        line-height: 1;
-        letter-spacing: -0.03em;
-    }
-    .prob-metric-number.approved {
-        color: #10b981;
-    }
-    .prob-metric-number.rejected {
-        color: #ef4444;
-    }
-    .prob-metric-label {
-        font-size: 0.74rem;
-        font-weight: 700;
-        color: var(--app-text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-top: 0.5rem;
-    }
+    .hero-score-box.ready { background: var(--hero-ready-bg); }
+    .hero-score-box.approved { background: var(--hero-approved-bg); border-color: var(--approved-border); }
+    .hero-score-box.rejected { background: var(--hero-rejected-bg); border-color: var(--rejected-border); }
+    .hero-score-box.warn { background: var(--hero-warn-bg); border-color: var(--warn-border); }
+    .hero-score-box:hover { transform: scale(1.01); }
 
-    .prob-track {
-        width: 100%;
-        height: 9px;
-        background: var(--app-bg);
-        border-radius: 999px;
-        overflow: hidden;
-        margin-top: 0.75rem;
-        border: 1px solid var(--metric-card-border);
-    }
-    .prob-fill {
-        height: 100%;
-        border-radius: 999px;
-        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .prob-fill.approved {
-        background: linear-gradient(90deg, #34d399 0%, #059669 100%);
-    }
-    .prob-fill.rejected {
-        background: linear-gradient(90deg, #f87171 0%, #dc2626 100%);
-    }
-
-    .mini-metrics-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
-        margin-bottom: 0.75rem;
-    }
-    .mini-metric-box {
-        background: var(--metric-card-bg);
-        border: 1.5px solid var(--metric-card-border);
-        border-radius: 10px;
-        padding: 0.8rem 0.9rem;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
-    }
-    .mini-metric-tag {
-        font-size: 0.68rem;
-        font-weight: 800;
-        color: var(--app-text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-    }
-    .mini-metric-value {
-        font-size: 1rem;
-        font-weight: 800;
-        margin-top: 0.25rem;
-        color: var(--app-text-title);
-    }
-
-    .risk-pill {
-        display: inline-block;
-        padding: 0.15rem 0.55rem;
-        border-radius: 5px;
-        font-size: 0.76rem;
-        font-weight: 800;
-    }
-    .risk-low { 
-        background: var(--badge-approved-bg); 
-        color: var(--badge-approved-text); 
-        border: 1px solid var(--badge-approved-border); 
-    }
-    .risk-moderate { 
-        background: #fef3c7; 
-        color: #b45309; 
-        border: 1px solid #fcd34d; 
-    }
-    .risk-high { 
-        background: var(--badge-rejected-bg); 
-        color: var(--badge-rejected-text); 
-        border: 1px solid var(--badge-rejected-border); 
-    }
-
-    @media (prefers-color-scheme: dark) {
-        .risk-moderate {
-            background: #382006;
-            color: #fde047;
-            border: 1px solid #78350f;
-        }
-    }
-    [data-theme="dark"] .risk-moderate {
-        background: #382006 !important;
-        color: #fde047 !important;
-        border: 1px solid #78350f !important;
-    }
-
-    .summary-note-card {
-        background: var(--sub-box-bg);
-        border: 1.5px solid var(--sub-box-border);
-        border-radius: 10px;
-        padding: 0.85rem 1rem;
-        font-size: 0.76rem;
-        color: var(--app-text-muted);
-        line-height: 1.45;
-        margin-bottom: 0.75rem;
-    }
-    .summary-note-card strong {
-        color: var(--app-text-title);
-    }
-
-    .empty-state-card {
-        background: var(--sub-box-bg);
-        border: 1.5px dashed var(--app-card-border);
-        border-radius: 10px;
-        text-align: center;
-        padding: 2rem 1.2rem;
-        color: var(--app-text-muted);
-        display: flex;
-        flex-direction: column;
+    .hero-badge-circle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 0.75rem;
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: #ffffff;
+        margin-bottom: 0.45rem;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
     }
-    .empty-icon {
-        font-size: 2.5rem;
+    .big-pct {
+        font-size: 2.45rem;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+    }
+    .pct-caption {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-top: 0.35rem;
         margin-bottom: 0.65rem;
     }
+    .track {
+        height: 8px;
+        background: rgba(148, 163, 184, 0.24);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 0.65rem;
+    }
+    .fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-    /* Expander styling */
+    .key-details-heading {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-title);
+        margin-bottom: 0.55rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+    .mini-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+        margin-bottom: 0.85rem;
+    }
+    .mini-tile {
+        border-radius: 14px;
+        padding: 0.72rem 0.85rem;
+        border: 1px solid var(--card-border);
+        transition: all 0.2s ease;
+    }
+    .mini-tile:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--pill-shadow);
+    }
+    .mini-tile.income { background: var(--tile-income-bg); border-color: var(--tile-income-border); }
+    .mini-tile.risk-low { background: var(--tile-risk-low-bg); border-color: var(--tile-risk-low-border); }
+    .mini-tile.risk-mod { background: var(--tile-risk-mod-bg); border-color: var(--tile-risk-mod-border); }
+    .mini-tile.risk-high { background: var(--tile-risk-high-bg); border-color: var(--tile-risk-high-border); }
+    .mini-tile.lti { background: var(--tile-lti-bg); border-color: var(--tile-lti-border); }
+    .mini-tile.cs { background: var(--tile-cs-bg); border-color: var(--tile-cs-border); }
+
+    .mini-k {
+        font-size: 0.67rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+    .mini-v {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--text-title);
+        margin-top: 0.25rem;
+    }
+
+    .model-footer {
+        background: var(--insight-bg);
+        border: 1px solid var(--insight-border);
+        border-radius: 14px;
+        padding: 0.8rem 0.95rem;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.48;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+    .insight-icon {
+        font-size: 1.05rem;
+        line-height: 1.2;
+        flex-shrink: 0;
+    }
+    .model-footer strong {
+        color: var(--text-title);
+        font-weight: 700;
+    }
+
+    /* Expander & Table */
     div[data-testid="stExpander"] {
-        border: 1.5px solid var(--app-card-border) !important;
-        border-radius: 10px !important;
-        background: var(--app-card-bg) !important;
-        margin-top: 0.75rem !important;
+        border: 1px solid var(--card-border) !important;
+        border-radius: 14px !important;
+        background: var(--card-inner) !important;
+        margin-top: 0.45rem !important;
     }
     div[data-testid="stExpander"] summary {
-        font-size: 0.78rem !important;
+        font-size: 0.79rem !important;
         font-weight: 700 !important;
-        color: var(--app-text-title) !important;
-        padding: 0.5rem 0.75rem !important;
+        color: var(--text-title) !important;
+        padding: 0.45rem 0.75rem !important;
     }
 
-    /* Responsive Table */
     .table-responsive-box {
         overflow-x: auto;
-        border-radius: 8px;
-        border: 1.5px solid var(--table-border);
+        border-radius: 10px;
+        border: 1px solid var(--card-border);
         margin-top: 0.4rem;
-        -webkit-overflow-scrolling: touch;
     }
     .adaptive-custom-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.76rem;
+        font-size: 0.75rem;
         text-align: left;
     }
     .adaptive-custom-table th {
         background: var(--table-th-bg);
-        color: var(--table-th-text);
-        font-weight: 800;
-        padding: 0.5rem 0.75rem;
-        border-bottom: 1.5px solid var(--table-border);
-        border-right: 1px solid var(--table-border);
+        color: var(--text-title);
+        font-weight: 700;
+        padding: 0.48rem 0.7rem;
+        border-bottom: 1px solid var(--card-border);
     }
     .adaptive-custom-table td {
         background: var(--table-td-bg);
-        color: var(--app-text-body);
-        padding: 0.5rem 0.75rem;
-        border-bottom: 1px solid var(--table-border);
-        border-right: 1px solid var(--table-border);
-        font-weight: 600;
+        color: var(--text-body);
+        padding: 0.45rem 0.7rem;
+        border-bottom: 1px solid var(--card-border);
+        font-weight: 500;
     }
     .adaptive-custom-table tr:nth-child(even) td {
         background: var(--table-td-alt);
     }
 
     /* =====================================================
-       MOBILE RESPONSIVENESS
+       MOBILE & TABLET RESPONSIVENESS
        ===================================================== */
     @media (max-width: 768px) {
         .block-container {
-            padding-top: 0.4rem !important;
-            padding-left: 0.75rem !important;
-            padding-right: 0.75rem !important;
-            padding-bottom: 1.75rem !important;
-        }
-        .top-header-row {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 0.55rem;
-            margin-bottom: 0.55rem;
-        }
-        .app-brand-container {
-            gap: 0.6rem;
-        }
-        .app-logo-badge {
-            width: 38px;
-            height: 38px;
-            font-size: 1.2rem;
+            padding: 0.45rem 0.75rem 1.5rem !important;
         }
         .app-brand-title {
-            font-size: 1.3rem !important;
+            font-size: 1.32rem !important;
         }
         .app-brand-subtitle {
             font-size: 0.72rem !important;
@@ -1253,90 +1175,27 @@ st.markdown(
             flex-direction: column;
             align-items: flex-start;
             gap: 0.4rem;
-            padding: 0.6rem 0.85rem;
-            font-size: 0.74rem;
-            margin-bottom: 0.75rem;
+            font-size: 0.73rem;
+            padding: 0.65rem 0.9rem;
         }
-        .clear-btn-wrap {
-            width: 100%;
-        }
-        .clear-btn-wrap button,
-        .clear-btn-wrap div.stButton > button,
-        button[data-testid="baseButton-secondary"],
-        button[data-testid="stBaseButton-secondary"] {
-            width: 100% !important;
-            height: 40px !important;
+        .notice-badge-pill {
+            border-right: none;
+            padding-right: 0;
         }
         div[data-testid="stVerticalBlockBorderWrapper"] {
             padding: 0.95rem 0.85rem !important;
-            border-radius: 12px !important;
+            border-radius: 16px !important;
             margin-bottom: 0.75rem !important;
         }
-        div.stButton > button[kind="primary"],
-        button[data-testid="baseButton-primary"],
-        button[data-testid="stBaseButton-primary"] {
+        .clear-btn-wrap button,
+        div[data-testid="stButton"] > button[kind="primary"] {
             width: 100% !important;
-            height: 46px !important;
-            font-size: 0.95rem !important;
-            margin-top: 0.55rem !important;
         }
-        div[data-testid="stNumberInput"] div[data-baseweb="input"],
-        div[data-testid="stTextInput"] div[data-baseweb="input"],
-        div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-        div[data-testid="stSelectbox"] [data-baseweb="select"] > div {
-            min-height: 42px !important;
-            height: 42px !important;
+        .big-pct {
+            font-size: 2.1rem !important;
         }
-        .field-label-text {
-            font-size: 0.80rem !important;
-            margin-bottom: 3px !important;
-        }
-        .field-range-below {
-            font-size: 0.68rem !important;
-            margin-top: -2px !important;
-            margin-bottom: 0.4rem !important;
-        }
-        .section-headline {
-            font-size: 0.84rem !important;
-            margin-bottom: 0.75rem !important;
-        }
-        .prob-metric-card {
-            padding: 1rem 0.85rem !important;
-            margin-bottom: 0.65rem !important;
-        }
-        .prob-metric-number {
-            font-size: 2.25rem !important;
-        }
-        .mini-metrics-row {
-            gap: 0.55rem !important;
-            margin-bottom: 0.65rem !important;
-        }
-        .mini-metric-box {
-            padding: 0.65rem 0.75rem !important;
-        }
-        .mini-metric-value {
-            font-size: 0.94rem !important;
-        }
-        .summary-note-card {
-            padding: 0.75rem 0.85rem !important;
-            font-size: 0.74rem !important;
-            margin-bottom: 0.65rem !important;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .block-container {
-            padding-left: 0.5rem !important;
-            padding-right: 0.5rem !important;
-        }
-        .app-brand-title {
-            font-size: 1.2rem !important;
-        }
-        .app-brand-subtitle {
-            font-size: 0.68rem !important;
-        }
-        .prob-metric-number {
-            font-size: 2rem !important;
+        .mini-grid {
+            gap: 0.5rem !important;
         }
     }
     </style>
@@ -1346,7 +1205,7 @@ st.markdown(
 
 
 # =========================================================
-# LOAD MODEL & ARTIFACTS
+# LOAD MODEL, SCALER, ENCODERS & IMPUTERS
 # =========================================================
 
 @st.cache_resource
@@ -1355,61 +1214,115 @@ def load_artifacts():
     scaler = joblib.load("scaler.pkl")
     ohe = joblib.load("encoder.pkl")
     education_encoder = joblib.load("education_encoder.pkl")
-    return model, scaler, ohe, education_encoder
+    try:
+        num_imp = joblib.load("num_imputer.pkl")
+    except Exception:
+        num_imp = None
+    try:
+        cat_imp = joblib.load("cat_imputer.pkl")
+    except Exception:
+        cat_imp = None
+    return model, scaler, ohe, education_encoder, num_imp, cat_imp
 
 
 try:
-    model, scaler, ohe, education_encoder = load_artifacts()
+    model, scaler, ohe, education_encoder, num_imp, cat_imp = load_artifacts()
 except Exception as e:
     st.error(f"Error loading model artifacts: {e}")
     st.stop()
 
 
+def get_imputer_defaults(_num_imp, _cat_imp):
+    defaults = {
+        "Age": 40,
+        "Dependents": 1,
+        "Existing_Loans": 2,
+        "Collateral_Value": 24803.0,
+        "Marital_Status": "Married",
+        "Loan_Purpose": "Business",
+        "Property_Area": "Urban",
+        "Education_Level": "Graduate",
+        "Gender": "Male",
+        "Employer_Category": "Private",
+    }
+    if _num_imp is not None and hasattr(_num_imp, "feature_names_in_"):
+        num_map = dict(zip(_num_imp.feature_names_in_, _num_imp.statistics_))
+        if "Age" in num_map:
+            defaults["Age"] = int(round(float(num_map["Age"])))
+        if "Dependents" in num_map:
+            defaults["Dependents"] = int(round(float(num_map["Dependents"])))
+        if "Existing_Loans" in num_map:
+            defaults["Existing_Loans"] = int(round(float(num_map["Existing_Loans"])))
+        if "Collateral_Value" in num_map:
+            defaults["Collateral_Value"] = round(float(num_map["Collateral_Value"]), 2)
+    if _cat_imp is not None and hasattr(_cat_imp, "feature_names_in_"):
+        cat_map = dict(zip(_cat_imp.feature_names_in_, _cat_imp.statistics_))
+        for col in [
+            "Marital_Status",
+            "Loan_Purpose",
+            "Property_Area",
+            "Education_Level",
+            "Gender",
+            "Employer_Category",
+        ]:
+            if col in cat_map:
+                defaults[col] = str(cat_map[col])
+    return defaults
+
+
+DEFAULTS = get_imputer_defaults(num_imp, cat_imp)
+
+
 # =========================================================
-# CLEAR ALL CALLBACK
+# CLEAR CALLBACKS (INDIVIDUAL FIELD & CLEAR ALL)
 # =========================================================
+
+def clear_single_field(field_key):
+    st.session_state[field_key] = None
+
 
 def clear_all():
-    st.session_state["applicant_income"] = None
-    st.session_state["coapplicant_income"] = None
-    st.session_state["dti_ratio"] = None
-    st.session_state["age"] = None
-    st.session_state["credit_score"] = None
-    st.session_state["savings"] = None
-    st.session_state["dependents"] = None
-    st.session_state["existing_loans"] = None
-    st.session_state["collateral_value"] = None
-    st.session_state["loan_amount"] = None
-    st.session_state["loan_term"] = None
-    st.session_state["gender"] = None
-    st.session_state["marital_status"] = None
-    st.session_state["employment_status"] = None
-    st.session_state["education_level"] = None
-    st.session_state["loan_purpose"] = None
-    st.session_state["property_area"] = None
-    st.session_state["employer_category"] = None
+    for key in [
+        "applicant_income",
+        "coapplicant_income",
+        "savings",
+        "loan_amount",
+        "credit_score",
+        "dti_ratio",
+        "loan_term",
+        "employment_status",
+    ]:
+        st.session_state[key] = None
+
+    st.session_state["age"] = DEFAULTS["Age"]
+    st.session_state["dependents"] = DEFAULTS["Dependents"]
+    st.session_state["existing_loans"] = DEFAULTS["Existing_Loans"]
+    st.session_state["collateral_value"] = DEFAULTS["Collateral_Value"]
+    st.session_state["gender"] = DEFAULTS["Gender"]
+    st.session_state["marital_status"] = DEFAULTS["Marital_Status"]
+    st.session_state["education_level"] = DEFAULTS["Education_Level"]
+    st.session_state["loan_purpose"] = DEFAULTS["Loan_Purpose"]
+    st.session_state["property_area"] = DEFAULTS["Property_Area"]
+    st.session_state["employer_category"] = DEFAULTS["Employer_Category"]
 
 
 # =========================================================
-# HEADER & IMPORTANT NOTICE
+# HEADER (ORIGINAL LOGO + SUBHEADING) & IMPORTANT NOTICE
 # =========================================================
 
 head_col1, head_col2 = st.columns([5.8, 1.4], vertical_alignment="center")
 
 with head_col1:
-    st.markdown(
+    render_html(
         """
-        <div class="top-header-row">
-            <div class="app-brand-container">
-                <div class="app-logo-badge">🏦</div>
-                <div class="app-brand-text-col">
-                    <h1 class="app-brand-title">CreditWise AI</h1>
-                    <div class="app-brand-subtitle">Data-Driven Loan Approval Prediction</div>
-                </div>
+        <div class="app-brand-container">
+            <div class="app-logo-badge">🏦</div>
+            <div>
+                <h1 class="app-brand-title">CreditWise <span class="app-brand-ai">AI</span></h1>
+                <div class="app-brand-subtitle">Data-Driven Loan Approval Prediction</div>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True
+        """
     )
 
 with head_col2:
@@ -1422,539 +1335,582 @@ with head_col2:
     )
     st.markdown('</div>', unsafe_allow_html=True)
 
-st.markdown(
+render_html(
     """
     <div class="highlighted-notice-bar">
-        <span class="notice-badge-pill">⚠️ IMPORTANT NOTICE</span>
+        <span class="notice-badge-pill">
+            <span class="notice-icon-dot">i</span> IMPORTANT NOTICE
+        </span>
         <div class="notice-text-content">
             This is a <strong>machine-learning estimate</strong> based on historical data. It is for educational purposes only and <strong>does not guarantee</strong> actual loan approval or rejection. Final decisions are made by the relevant financial institution.
         </div>
     </div>
-    """,
-    unsafe_allow_html=True
+    """
 )
 
 
 # =========================================================
-# HELPER FUNCTIONS FOR FORM HEADERS & SAAS ALERTS
+# HELPER FUNCTIONS FOR FORM LABELS, RANGE PILLS & CLEARABLE INPUT
 # =========================================================
 
-def render_field_header(label_text, is_invalid=False, alert_msg=""):
-    alert_html = f'<span class="saas-micro-alert">⚠️ {alert_msg}</span>' if (is_invalid and alert_msg) else ""
-    st.markdown(
+def render_field_header(icon, label_text, is_invalid=False, alert_msg=""):
+    alert_html = (
+        f'<span class="saas-micro-alert">⚠️ {alert_msg}</span>'
+        if (is_invalid and alert_msg)
+        else ""
+    )
+    render_html(
         f"""
         <div class="field-label-row">
-            <span class="field-label-text">{label_text}</span>
+            <span class="field-label-text">{icon} {label_text}</span>
             {alert_html}
         </div>
-        """,
-        unsafe_allow_html=True
+        """
     )
+
 
 def render_range_footer(range_text, is_invalid=False, error_text=""):
     if is_invalid and error_text:
-        st.markdown(
-            f'<div class="field-range-below"><span class="range-badge-tag error-tag">⚠️ Invalid</span> <span class="range-error-text">{error_text}</span></div>',
-            unsafe_allow_html=True
+        render_html(
+            f'<div class="field-range-below"><span class="range-pill-center error-tag">⚠️ {error_text}</span></div>'
         )
     else:
-        st.markdown(
-            f'<div class="field-range-below"><span class="range-badge-tag">Range</span> {range_text}</div>',
-            unsafe_allow_html=True
+        render_html(
+            f'<div class="field-range-below"><span class="range-pill-center">RANGE : {range_text}</span></div>'
         )
 
+
 def render_options_footer(options_text):
-    st.markdown(
-        f'<div class="field-range-below"><span class="range-badge-tag">Options</span> {options_text}</div>',
-        unsafe_allow_html=True
+    render_html(
+        f'<div class="field-range-below"><span class="range-pill-center">OPTIONS : {options_text}</span></div>'
     )
 
 
+def clearable_number_input(label, key, step, placeholder, fmt=None):
+    with st.container(key=f"pill_{key}"):
+        kwargs = {
+            "label": label,
+            "value": None,
+            "step": step,
+            "placeholder": placeholder,
+            "key": key,
+            "label_visibility": "collapsed",
+        }
+        if fmt is not None:
+            kwargs["format"] = fmt
+        val = st.number_input(**kwargs)
+        st.button(
+            "✕",
+            key=f"clr_{key}",
+            on_click=clear_single_field,
+            args=(key,),
+            help=f"Clear {label}",
+        )
+    return val
+
+
 # =========================================================
-# MAIN 2-COLUMN DASHBOARD (INPUT LEFT, RESULT BESIDE ON RIGHT)
+# MAIN 2-COLUMN DASHBOARD
 # =========================================================
 
-form_col, result_col = st.columns([1.95, 1.05], gap="medium")
-
-
-# =========================================================
-# LEFT COLUMN: COMPACT FORM GRID
-# =========================================================
+form_col, result_col = st.columns([1.75, 1.05], gap="medium")
 
 with form_col:
     with st.container(border=True):
-        st.markdown(
-            '<div class="section-headline">👤 Applicant & Financial Information</div>',
-            unsafe_allow_html=True
+        render_html(
+            """
+            <div class="sec-head">
+                <span class="sec-title">👤 Core Financial &amp; Loan Inputs</span>
+                <span class="sec-tag">🌿 8 Essential Fields</span>
+            </div>
+            """
         )
 
-        # Row 1: Applicant Income | Coapplicant Income | DTI Ratio
+        # Row 1: Applicant Income | Coapplicant Income | Savings
         r1c1, r1c2, r1c3 = st.columns(3)
         with r1c1:
             curr_val = st.session_state.get("applicant_income")
             is_inv = curr_val is not None and curr_val < 0
-            render_field_header("Applicant Income (Monthly) (₹)", is_inv, "Must be ≥ 0")
-            applicant_income = st.number_input(
+            render_field_header("🪙", "Applicant Income (Monthly) (₹)", is_inv, "Must be ≥ 0")
+            applicant_income = clearable_number_input(
                 "Applicant Income (Monthly) (₹)",
-                value=None,
+                key="applicant_income",
                 step=500.0,
                 placeholder="Enter monthly income",
-                key="applicant_income",
-                label_visibility="collapsed"
+                fmt="%.2f",
             )
             render_range_footer("≥ ₹0", is_inv, "Must be ≥ ₹0")
 
         with r1c2:
             curr_val = st.session_state.get("coapplicant_income")
             is_inv = curr_val is not None and curr_val < 0
-            render_field_header("Coapplicant Income (Monthly) (₹)", is_inv, "Must be ≥ 0")
-            coapplicant_income = st.number_input(
+            render_field_header("👥", "Coapplicant Income (Monthly) (₹)", is_inv, "Must be ≥ 0")
+            coapplicant_income = clearable_number_input(
                 "Coapplicant Income (Monthly) (₹)",
-                value=None,
-                step=500.0,
-                placeholder="Enter monthly income",
                 key="coapplicant_income",
-                label_visibility="collapsed"
+                step=500.0,
+                placeholder="0 if none",
+                fmt="%.2f",
             )
             render_range_footer("≥ ₹0 (0 if none)", is_inv, "Must be ≥ ₹0")
 
         with r1c3:
-            curr_val = st.session_state.get("dti_ratio")
-            is_inv = curr_val is not None and (curr_val < 0.0 or curr_val > 1.0)
-            render_field_header("DTI Ratio (Debt-to-Income)", is_inv, "0.00–1.00 Only")
-            dti_ratio = st.number_input(
-                "DTI Ratio (Debt-to-Income)",
-                value=None,
-                step=0.01,
-                format="%.2f",
-                placeholder="Enter DTI ratio",
-                key="dti_ratio",
-                label_visibility="collapsed"
+            curr_val = st.session_state.get("savings")
+            is_inv = curr_val is not None and curr_val < 0
+            render_field_header("💰", "Savings (₹)", is_inv, "Must be ≥ 0")
+            savings = clearable_number_input(
+                "Savings (₹)",
+                key="savings",
+                step=500.0,
+                placeholder="Enter savings",
+                fmt="%.2f",
             )
-            render_range_footer("0.00 – 1.00 &bull; E.g. 0.30", is_inv, "Allowed: 0.00 – 1.00")
+            render_range_footer("≥ ₹0", is_inv, "Must be ≥ ₹0")
 
-        # Row 2: Age (In Years) | Credit Score | Savings
+        # Row 2: Loan Amount | Credit Score | DTI Ratio
         r2c1, r2c2, r2c3 = st.columns(3)
         with r2c1:
-            curr_val = st.session_state.get("age")
-            is_inv = curr_val is not None and (curr_val < 21 or curr_val > 59)
-            render_field_header("Age (In Years)", is_inv, "21–59 Yrs Only")
-            age = st.number_input(
-                "Age (In Years)",
-                value=None,
-                step=1,
-                placeholder="Enter age",
-                key="age",
-                label_visibility="collapsed"
+            curr_val = st.session_state.get("loan_amount")
+            is_inv = curr_val is not None and curr_val <= 0
+            render_field_header("💵", "Loan Amount (₹)", is_inv, "Must be > 0")
+            loan_amount = clearable_number_input(
+                "Loan Amount (₹)",
+                key="loan_amount",
+                step=500.0,
+                placeholder="Enter loan amount",
+                fmt="%.2f",
             )
-            render_range_footer("21 – 59 Years", is_inv, "Allowed: 21 – 59 Years")
+            render_range_footer("> ₹0", is_inv, "Must be > ₹0")
 
         with r2c2:
             curr_val = st.session_state.get("credit_score")
             is_inv = curr_val is not None and (curr_val < 550.0 or curr_val > 799.0)
-            render_field_header("Credit Score", is_inv, "550–799 Only")
-            credit_score = st.number_input(
+            render_field_header("🎯", "Credit Score", is_inv, "550–799 Only")
+            credit_score = clearable_number_input(
                 "Credit Score",
-                value=None,
-                step=1.0,
-                placeholder="Enter credit score",
                 key="credit_score",
-                label_visibility="collapsed"
+                step=1.0,
+                placeholder="550 – 799",
+                fmt="%.0f",
             )
             render_range_footer("550 – 799", is_inv, "Allowed: 550 – 799")
 
         with r2c3:
-            curr_val = st.session_state.get("savings")
-            is_inv = curr_val is not None and curr_val < 0
-            render_field_header("Savings (₹)", is_inv, "Must be ≥ 0")
-            savings = st.number_input(
-                "Savings (₹)",
-                value=None,
-                step=500.0,
-                placeholder="Enter savings",
-                key="savings",
-                label_visibility="collapsed"
+            curr_val = st.session_state.get("dti_ratio")
+            is_inv = curr_val is not None and (curr_val < 0.0 or curr_val > 1.0)
+            render_field_header("📊", "DTI Ratio (Debt-to-Income)", is_inv, "0.00–1.00 Only")
+            dti_ratio = clearable_number_input(
+                "DTI Ratio (Debt-to-Income)",
+                key="dti_ratio",
+                step=0.01,
+                placeholder="E.g. 0.30",
+                fmt="%.2f",
             )
-            render_range_footer("≥ ₹0", is_inv, "Must be ≥ ₹0")
+            render_range_footer("0.00 – 1.00 • E.g. 0.30", is_inv, "Allowed: 0.00 – 1.00")
 
-        # Row 3: Dependents | Existing Loans | Collateral Value
-        r3c1, r3c2, r3c3 = st.columns(3)
+        # Row 3: Loan Term | Employment Status
+        r3c1, r3c2 = st.columns(2)
         with r3c1:
-            curr_val = st.session_state.get("dependents")
-            is_inv = curr_val is not None and (curr_val < 0 or curr_val > 3)
-            render_field_header("Dependents", is_inv, "0–3 Only")
-            dependents = st.number_input(
-                "Dependents",
-                value=None,
-                step=1,
-                placeholder="Enter dependents",
-                key="dependents",
-                label_visibility="collapsed"
-            )
-            render_range_footer("0 – 3 Dependents", is_inv, "Allowed: 0 – 3")
-
-        with r3c2:
-            curr_val = st.session_state.get("existing_loans")
-            is_inv = curr_val is not None and (curr_val < 0 or curr_val > 4)
-            render_field_header("Existing Loans", is_inv, "0–4 Only")
-            existing_loans = st.number_input(
-                "Existing Loans",
-                value=None,
-                step=1,
-                placeholder="Enter number of loans",
-                key="existing_loans",
-                label_visibility="collapsed"
-            )
-            render_range_footer("0 – 4 Active Loans", is_inv, "Allowed: 0 – 4")
-
-        with r3c3:
-            curr_val = st.session_state.get("collateral_value")
-            is_inv = curr_val is not None and curr_val < 0
-            render_field_header("Collateral Value (₹)", is_inv, "Must be ≥ 0")
-            collateral_value = st.number_input(
-                "Collateral Value (₹)",
-                value=None,
-                step=500.0,
-                placeholder="Enter collateral value",
-                key="collateral_value",
-                label_visibility="collapsed"
-            )
-            render_range_footer("≥ ₹0", is_inv, "Must be ≥ ₹0")
-
-        # Row 4: Loan Amount | Loan Term | Gender
-        r4c1, r4c2, r4c3 = st.columns(3)
-        with r4c1:
-            curr_val = st.session_state.get("loan_amount")
-            is_inv = curr_val is not None and curr_val < 0
-            render_field_header("Loan Amount (₹)", is_inv, "Must be ≥ 0")
-            loan_amount = st.number_input(
-                "Loan Amount (₹)",
-                value=None,
-                step=500.0,
-                placeholder="Enter loan amount",
-                key="loan_amount",
-                label_visibility="collapsed"
-            )
-            render_range_footer("≥ ₹0", is_inv, "Must be ≥ ₹0")
-
-        with r4c2:
-            curr_val = st.session_state.get("loan_term")
-            is_inv = curr_val is not None and (curr_val < 12 or curr_val > 84 or curr_val % 12 != 0)
-            render_field_header("Loan Term (Months)", is_inv, "12–84 (Steps of 12)")
-            loan_term = st.number_input(
+            render_field_header("📅", "Loan Term (Months)")
+            loan_term = st.selectbox(
                 "Loan Term (Months)",
-                value=None,
-                step=12,
-                placeholder="Enter loan term",
+                [12, 24, 36, 48, 60, 72, 84],
+                index=None,
+                placeholder="Select loan term (months)",
                 key="loan_term",
                 label_visibility="collapsed"
             )
-            render_range_footer("12 – 84 Months (Steps of 12)", is_inv, "Allowed: 12, 24, 36... 84")
+            render_options_footer("12 / 24 / 36 / 48 / 60 / 72 / 84 Months")
 
-        with r4c3:
-            render_field_header("Gender")
-            gender = st.selectbox(
-                "Gender",
-                ["Female", "Male"],
-                index=None,
-                placeholder="Select gender",
-                key="gender",
-                label_visibility="collapsed"
-            )
-            render_options_footer("Female / Male")
-
-        # Row 5: Marital Status | Employment Status | Education Level
-        r5c1, r5c2, r5c3 = st.columns(3)
-        with r5c1:
-            render_field_header("Marital Status")
-            marital_status = st.selectbox(
-                "Marital Status",
-                ["Married", "Single"],
-                index=None,
-                placeholder="Select marital status",
-                key="marital_status",
-                label_visibility="collapsed"
-            )
-            render_options_footer("Married / Single")
-
-        with r5c2:
-            render_field_header("Employment Status")
+        with r3c2:
+            render_field_header("💼", "Employment Status")
             employment_status = st.selectbox(
                 "Employment Status",
-                ["Contract", "Salaried", "Self-employed", "Unemployed"],
+                ["Salaried", "Self-employed", "Contract", "Unemployed"],
                 index=None,
                 placeholder="Select employment status",
                 key="employment_status",
                 label_visibility="collapsed"
             )
-            render_options_footer("Contract / Salaried / Self-emp. / Unemp.")
+            render_options_footer("Salaried / Self-emp. / Contract / Unemp.")
 
-        with r5c3:
-            render_field_header("Education Level")
-            education_level = st.selectbox(
-                "Education Level",
-                ["Graduate", "Not Graduate"],
-                index=None,
-                placeholder="Select education level",
-                key="education_level",
-                label_visibility="collapsed"
-            )
-            render_options_footer("Graduate / Not Graduate")
+        # Optional Profile Details Expander (Pre-filled with SimpleImputer defaults)
+        with st.expander("⚙️ Optional Profile Details (Pre-filled with Dataset Defaults)", expanded=False):
+            o1, o2, o3 = st.columns(3)
+            with o1:
+                curr_val = st.session_state.get("age", DEFAULTS["Age"])
+                is_inv = curr_val is not None and (curr_val < 21 or curr_val > 59)
+                render_field_header("🎂", "Age (In Years)", is_inv, "21–59 Yrs Only")
+                age = st.number_input(
+                    "Age (In Years)",
+                    value=DEFAULTS["Age"],
+                    step=1,
+                    key="age",
+                    label_visibility="collapsed"
+                )
+                render_range_footer("21 – 59 Years", is_inv, "Allowed: 21 – 59 Years")
 
-        # Section: Loan Information
-        st.markdown(
-            '<div class="section-headline loan-info">💼 Loan Information</div>',
-            unsafe_allow_html=True
-        )
+            with o2:
+                curr_val = st.session_state.get("dependents", DEFAULTS["Dependents"])
+                is_inv = curr_val is not None and (curr_val < 0 or curr_val > 3)
+                render_field_header("👨‍👩‍👧", "Dependents", is_inv, "0–3 Only")
+                dependents = st.number_input(
+                    "Dependents",
+                    value=DEFAULTS["Dependents"],
+                    step=1,
+                    key="dependents",
+                    label_visibility="collapsed"
+                )
+                render_range_footer("0 – 3 Dependents", is_inv, "Allowed: 0 – 3")
 
-        lr1, lr2, lr3 = st.columns(3)
-        with lr1:
-            render_field_header("Loan Purpose")
-            loan_purpose = st.selectbox(
-                "Loan Purpose",
-                ["Business", "Car", "Education", "Home", "Personal"],
-                index=None,
-                placeholder="Select loan purpose",
-                key="loan_purpose",
-                label_visibility="collapsed"
-            )
-            render_options_footer("Business / Car / Education / Home / Personal")
+            with o3:
+                curr_val = st.session_state.get("existing_loans", DEFAULTS["Existing_Loans"])
+                is_inv = curr_val is not None and (curr_val < 0 or curr_val > 4)
+                render_field_header("📄", "Existing Loans", is_inv, "0–4 Only")
+                existing_loans = st.number_input(
+                    "Existing Loans",
+                    value=DEFAULTS["Existing_Loans"],
+                    step=1,
+                    key="existing_loans",
+                    label_visibility="collapsed"
+                )
+                render_range_footer("0 – 4 Active Loans", is_inv, "Allowed: 0 – 4")
 
-        with lr2:
-            render_field_header("Property Area")
-            property_area = st.selectbox(
-                "Property Area",
-                ["Rural", "Semiurban", "Urban"],
-                index=None,
-                placeholder="Select property area",
-                key="property_area",
-                label_visibility="collapsed"
-            )
-            render_options_footer("Rural / Semiurban / Urban")
+            o4, o5, o6 = st.columns(3)
+            with o4:
+                curr_val = st.session_state.get("collateral_value", DEFAULTS["Collateral_Value"])
+                is_inv = curr_val is not None and curr_val < 0
+                render_field_header("🏠", "Collateral Value (₹)", is_inv, "Must be ≥ 0")
+                collateral_value = st.number_input(
+                    "Collateral Value (₹)",
+                    value=DEFAULTS["Collateral_Value"],
+                    step=500.0,
+                    key="collateral_value",
+                    label_visibility="collapsed"
+                )
+                render_range_footer("≥ ₹0", is_inv, "Must be ≥ ₹0")
 
-        with lr3:
-            render_field_header("Employer Category")
+            with o5:
+                gender_opts = ["Female", "Male"]
+                gender_idx = gender_opts.index(DEFAULTS["Gender"]) if DEFAULTS["Gender"] in gender_opts else 1
+                render_field_header("⚧", "Gender")
+                gender = st.selectbox(
+                    "Gender",
+                    gender_opts,
+                    index=gender_idx,
+                    key="gender",
+                    label_visibility="collapsed"
+                )
+                render_options_footer("Female / Male")
+
+            with o6:
+                marital_opts = ["Married", "Single"]
+                marital_idx = marital_opts.index(DEFAULTS["Marital_Status"]) if DEFAULTS["Marital_Status"] in marital_opts else 0
+                render_field_header("💍", "Marital Status")
+                marital_status = st.selectbox(
+                    "Marital Status",
+                    marital_opts,
+                    index=marital_idx,
+                    key="marital_status",
+                    label_visibility="collapsed"
+                )
+                render_options_footer("Married / Single")
+
+            o7, o8, o9 = st.columns(3)
+            with o7:
+                edu_opts = ["Graduate", "Not Graduate"]
+                edu_idx = edu_opts.index(DEFAULTS["Education_Level"]) if DEFAULTS["Education_Level"] in edu_opts else 0
+                render_field_header("🎓", "Education Level")
+                education_level = st.selectbox(
+                    "Education Level",
+                    edu_opts,
+                    index=edu_idx,
+                    key="education_level",
+                    label_visibility="collapsed"
+                )
+                render_options_footer("Graduate / Not Graduate")
+
+            with o8:
+                purpose_opts = ["Business", "Car", "Education", "Home", "Personal"]
+                purpose_idx = purpose_opts.index(DEFAULTS["Loan_Purpose"]) if DEFAULTS["Loan_Purpose"] in purpose_opts else 0
+                render_field_header("🎯", "Loan Purpose")
+                loan_purpose = st.selectbox(
+                    "Loan Purpose",
+                    purpose_opts,
+                    index=purpose_idx,
+                    key="loan_purpose",
+                    label_visibility="collapsed"
+                )
+                render_options_footer("Business / Car / Edu. / Home / Personal")
+
+            with o9:
+                area_opts = ["Rural", "Semiurban", "Urban"]
+                area_idx = area_opts.index(DEFAULTS["Property_Area"]) if DEFAULTS["Property_Area"] in area_opts else 2
+                render_field_header("📍", "Property Area")
+                property_area = st.selectbox(
+                    "Property Area",
+                    area_opts,
+                    index=area_idx,
+                    key="property_area",
+                    label_visibility="collapsed"
+                )
+                render_options_footer("Rural / Semiurban / Urban")
+
+            emp_cat_opts = ["Business", "Government", "MNC", "Private", "Unemployed"]
+            emp_cat_idx = emp_cat_opts.index(DEFAULTS["Employer_Category"]) if DEFAULTS["Employer_Category"] in emp_cat_opts else 3
+            render_field_header("🏢", "Employer Category")
             employer_category = st.selectbox(
                 "Employer Category",
-                ["Government", "MNC", "Private", "Unemployed"],
-                index=None,
-                placeholder="Select employer category",
+                emp_cat_opts,
+                index=emp_cat_idx,
                 key="employer_category",
                 label_visibility="collapsed"
             )
-            render_options_footer("Government / MNC / Private / Unemployed")
+            render_options_footer("Business / Government / MNC / Private / Unemployed")
 
-        # Primary Action Button
         predict_button = st.button(
-            "✨ Predict Loan Approval",
+            "✨  Predict Loan Approval  →",
             type="primary",
             use_container_width=True
         )
 
 
 # =========================================================
-# RIGHT COLUMN: PREDICTION RESULT CARD (BESIDE FORM)
+# LIVE SNAPSHOT CALCULATIONS FOR RIGHT COLUMN
+# =========================================================
+
+core_inputs = [
+    applicant_income,
+    coapplicant_income,
+    savings,
+    loan_amount,
+    credit_score,
+    dti_ratio,
+    loan_term,
+    employment_status,
+]
+filled_count = sum(1 for v in core_inputs if v is not None)
+completion_pct = (filled_count / 8.0) * 100.0
+
+if applicant_income is not None or coapplicant_income is not None:
+    tot_income_val = max(0.0, (applicant_income or 0.0)) + max(0.0, (coapplicant_income or 0.0))
+    tot_income_str = f"₹{tot_income_val:,.0f}"
+else:
+    tot_income_val = 0.0
+    tot_income_str = "—"
+
+if loan_amount is not None and loan_amount > 0 and tot_income_val > 0:
+    lti_str = f"{(loan_amount / tot_income_val):.2f}x"
+else:
+    lti_str = "—"
+
+if credit_score is not None and 550 <= credit_score <= 799:
+    if credit_score >= 720:
+        cs_str = f"{credit_score:.0f} • Prime"
+    elif credit_score >= 650:
+        cs_str = f"{credit_score:.0f} • Fair"
+    else:
+        cs_str = f"{credit_score:.0f} • Low"
+else:
+    cs_str = "—"
+
+
+# =========================================================
+# RIGHT COLUMN: PREDICTION RESULT CARD (PRECISION FOCUSED)
 # =========================================================
 
 with result_col:
     with st.container(border=True):
         if not predict_button:
-            # Idle / Ready State
             render_html(
-                """
+                f"""
                 <div class="result-header-box">
-                    <div class="result-title-text">📊 Prediction Result</div>
-                    <span class="badge-status ready">● Ready</span>
+                    <span class="result-title-text">📊 Prediction Result</span>
+                    <span class="status-pill status-ready">● Ready</span>
                 </div>
-                <div class="empty-state-card">
-                    <div class="empty-icon">🏛️</div>
-                    <div style="font-weight: 800; color: var(--app-text-title); font-size: 0.98rem; margin-bottom: 0.35rem;">Ready for Prediction</div>
-                    <div style="font-size: 0.78rem; color: var(--app-text-muted); line-height: 1.45;">Enter the applicant details on the left and click predict to calculate the ML loan assessment.</div>
-                </div>
-                <div class="mini-metrics-row">
-                    <div class="mini-metric-box">
-                        <div class="mini-metric-tag">Prediction</div>
-                        <div class="mini-metric-value" style="color: var(--app-text-subtle);">—</div>
-                    </div>
-                    <div class="mini-metric-box">
-                        <div class="mini-metric-tag">Risk Level</div>
-                        <div class="mini-metric-value" style="color: var(--app-text-subtle);">—</div>
+
+                <div class="hero-score-box ready">
+                    <div class="hero-badge-circle" style="background: linear-gradient(135deg, #3b82f6, #7c3aed);">⚡</div>
+                    <div class="big-pct" style="color: var(--ready-text);">{filled_count}/8</div>
+                    <div class="pct-caption">Core Inputs Completed • Click Predict When Ready</div>
+                    <div class="track">
+                        <div class="fill" style="width: {max(6.0, completion_pct):.1f}%; background: var(--cta-bg);"></div>
                     </div>
                 </div>
-                <div class="summary-note-card" style="text-align: center; color: var(--app-text-subtle); font-size: 0.74rem;">
-                    No prediction calculated yet. Fill form and click predict.
+
+                <div class="key-details-heading">📋 Key Details</div>
+                <div class="mini-grid">
+                    <div class="mini-tile income">
+                        <div class="mini-k">💳 Total Monthly Income</div>
+                        <div class="mini-v">{tot_income_str}</div>
+                    </div>
+                    <div class="mini-tile risk-mod">
+                        <div class="mini-k">🛡️ Risk Level</div>
+                        <div class="mini-v" style="color: var(--text-subtle);">PENDING</div>
+                    </div>
+                    <div class="mini-tile lti">
+                        <div class="mini-k">％ Loan-to-Income</div>
+                        <div class="mini-v">{lti_str}</div>
+                    </div>
+                    <div class="mini-tile cs">
+                        <div class="mini-k">🏦 Credit Standing</div>
+                        <div class="mini-v">{cs_str}</div>
+                    </div>
+                </div>
+
+                <div class="model-footer">
+                    <span class="insight-icon">💡</span>
+                    <div>
+                        <strong>Model Ready:</strong> Optimized for high <strong>Precision (81.13%)</strong> to minimize risky false approvals using your 8 core inputs &amp; dataset defaults. <em>GaussianNB</em>
+                    </div>
                 </div>
                 """
             )
         else:
             # Validation Check
             missing = []
-            if applicant_income is None: missing.append("Applicant Income (Monthly)")
-            if coapplicant_income is None: missing.append("Coapplicant Income (Monthly)")
-            if dti_ratio is None: missing.append("DTI Ratio")
-            if age is None: missing.append("Age")
-            if credit_score is None: missing.append("Credit Score")
+            if applicant_income is None: missing.append("Applicant Income")
+            if coapplicant_income is None: missing.append("Coapplicant Income")
             if savings is None: missing.append("Savings")
-            if dependents is None: missing.append("Dependents")
-            if existing_loans is None: missing.append("Existing Loans")
-            if collateral_value is None: missing.append("Collateral Value")
             if loan_amount is None: missing.append("Loan Amount")
+            if credit_score is None: missing.append("Credit Score")
+            if dti_ratio is None: missing.append("DTI Ratio")
             if loan_term is None: missing.append("Loan Term")
-            if gender is None: missing.append("Gender")
-            if marital_status is None: missing.append("Marital Status")
             if employment_status is None: missing.append("Employment Status")
-            if education_level is None: missing.append("Education Level")
-            if loan_purpose is None: missing.append("Loan Purpose")
-            if property_area is None: missing.append("Property Area")
-            if employer_category is None: missing.append("Employer Category")
 
             out_of_range = []
             if applicant_income is not None and applicant_income < 0:
-                out_of_range.append("Applicant Income (Monthly) (≥ ₹0)")
+                out_of_range.append("Applicant Income (≥ ₹0)")
             if coapplicant_income is not None and coapplicant_income < 0:
-                out_of_range.append("Coapplicant Income (Monthly) (≥ ₹0)")
+                out_of_range.append("Coapplicant Income (≥ ₹0)")
+            if savings is not None and savings < 0:
+                out_of_range.append("Savings (≥ ₹0)")
+            if loan_amount is not None and loan_amount <= 0:
+                out_of_range.append("Loan Amount (> ₹0)")
+            if credit_score is not None and (credit_score < 550.0 or credit_score > 799.0):
+                out_of_range.append("Credit Score (550 – 799)")
             if dti_ratio is not None and (dti_ratio < 0.0 or dti_ratio > 1.0):
                 out_of_range.append("DTI Ratio (0.00 – 1.00)")
             if age is not None and (age < 21 or age > 59):
-                out_of_range.append("Age (21 – 59 Years)")
-            if credit_score is not None and (credit_score < 550.0 or credit_score > 799.0):
-                out_of_range.append("Credit Score (550 – 799)")
-            if savings is not None and savings < 0:
-                out_of_range.append("Savings (≥ ₹0)")
+                out_of_range.append("Age (21 – 59)")
             if dependents is not None and (dependents < 0 or dependents > 3):
                 out_of_range.append("Dependents (0 – 3)")
             if existing_loans is not None and (existing_loans < 0 or existing_loans > 4):
                 out_of_range.append("Existing Loans (0 – 4)")
             if collateral_value is not None and collateral_value < 0:
                 out_of_range.append("Collateral Value (≥ ₹0)")
-            if loan_amount is not None and loan_amount <= 0:
-                out_of_range.append("Loan Amount (Must be > 0)")
-            if loan_term is not None and (loan_term < 12 or loan_term > 84 or loan_term % 12 != 0):
-                out_of_range.append("Loan Term (12 – 84 in steps of 12)")
 
             if missing or out_of_range:
-                missing_pills = "".join([f'<span style="display:inline-block; background:var(--notice-bg); color:var(--notice-text); border:1.5px solid var(--notice-border); border-radius:4px; padding:2px 8px; font-size:0.72rem; font-weight:700; margin:2px 4px 2px 0;">{field}</span>' for field in missing])
-                range_pills = "".join([f'<span style="display:inline-block; background:#fee2e2; color:#b91c1c; border:1.5px solid #fca5a5; border-radius:4px; padding:2px 8px; font-size:0.72rem; font-weight:700; margin:2px 4px 2px 0;">{field}</span>' for field in out_of_range])
-                
-                notice_items = ""
+                issue_count = len(missing) + len(out_of_range)
+                missing_pills = "".join(
+                    [
+                        f'<span style="display:inline-block; background:var(--warn-bg); color:var(--warn-text); border:1px solid var(--warn-border); border-radius:999px; padding:2px 9px; font-size:0.71rem; font-weight:700; margin:2px 4px 2px 0;">{f}</span>'
+                        for f in missing
+                    ]
+                )
+                range_pills = "".join(
+                    [
+                        f'<span style="display:inline-block; background:var(--rejected-bg); color:var(--rejected-text); border:1px solid var(--rejected-border); border-radius:999px; padding:2px 9px; font-size:0.71rem; font-weight:700; margin:2px 4px 2px 0;">{f}</span>'
+                        for f in out_of_range
+                    ]
+                )
+                details_html = ""
                 if missing:
-                    notice_items += f"""
-                    <div style="color: var(--notice-text); font-size: 0.78rem; line-height: 1.45; font-weight: 600; margin-bottom: 0.35rem;">
-                        Missing <strong>{len(missing)} required field(s)</strong>:
-                    </div>
-                    <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom: 0.55rem;">
-                        {missing_pills}
-                    </div>
-                    """
+                    details_html += f'<div style="font-size:0.74rem; font-weight:700; color:var(--warn-text); margin-bottom:4px;">Missing ({len(missing)}):</div><div style="margin-bottom:8px;">{missing_pills}</div>'
                 if out_of_range:
-                    notice_items += f"""
-                    <div style="color: #dc2626; font-size: 0.78rem; line-height: 1.45; font-weight: 700; margin-bottom: 0.35rem;">
-                        Values out of allowed range (<strong>{len(out_of_range)}</strong>):
-                    </div>
-                    <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom: 0.35rem;">
-                        {range_pills}
-                    </div>
-                    """
+                    details_html += f'<div style="font-size:0.74rem; font-weight:700; color:var(--rejected-text); margin-bottom:4px;">Out of Range ({len(out_of_range)}):</div><div>{range_pills}</div>'
 
                 render_html(
                     f"""
                     <div class="result-header-box">
-                        <div class="result-title-text">📊 Prediction Result</div>
-                        <span class="badge-status rejected">⚠️ Attention Needed</span>
+                        <span class="result-title-text">📊 Prediction Result</span>
+                        <span class="status-pill status-warn">⚠️ Check Inputs</span>
                     </div>
-                    <div style="background: var(--notice-bg); border: 1.5px solid var(--notice-border); border-left: 5px solid var(--notice-accent); border-radius: 10px; padding: 0.9rem 1.05rem; margin-bottom: 0.75rem; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.08);">
-                        <div style="color: var(--notice-strong); font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem;">
-                            <span>⚠️</span> Form Validation Check
-                        </div>
-                        {notice_items}
+
+                    <div class="hero-score-box warn">
+                        <div class="hero-badge-circle" style="background: #f59e0b;">!</div>
+                        <div class="big-pct" style="color: var(--warn-text);">{issue_count} Issue{"s" if issue_count > 1 else ""}</div>
+                        <div class="pct-caption">Form Validation Required</div>
                     </div>
-                    <div class="mini-metrics-row">
-                        <div class="mini-metric-box">
-                            <div class="mini-metric-tag">Status</div>
-                            <div class="mini-metric-value" style="color: #d97706; font-size: 0.92rem;">INCOMPLETE</div>
-                        </div>
-                        <div class="mini-metric-box">
-                            <div class="mini-metric-tag">Total Issues</div>
-                            <div class="mini-metric-value" style="color: #ef4444; font-size: 0.92rem;">{len(missing) + len(out_of_range)} Issues</div>
-                        </div>
+
+                    <div style="background:var(--card-inner); border:1px solid var(--warn-border); border-radius:14px; padding:0.85rem; margin-bottom:0.85rem;">
+                        {details_html}
                     </div>
-                    <div class="summary-note-card" style="text-align: center; font-weight: 600;">
-                        Correct the highlighted fields on the left and click Predict again.
+
+                    <div class="model-footer">
+                        <span class="insight-icon">💡</span>
+                        <div>
+                            <strong>Validation Check:</strong> Correct the highlighted fields on the left and click <em>Predict Loan Approval</em> again.
+                        </div>
                     </div>
                     """
                 )
             else:
-                # Run ML Pipeline
+                # Run Exact Training ML Pipeline
                 input_df = pd.DataFrame({
-                    "Applicant_Income": [applicant_income],
-                    "Coapplicant_Income": [coapplicant_income],
+                    "Applicant_Income": [float(applicant_income)],
+                    "Coapplicant_Income": [float(coapplicant_income)],
                     "Employment_Status": [employment_status],
-                    "Age": [age],
+                    "Age": [float(age)],
                     "Marital_Status": [marital_status],
-                    "Dependents": [dependents],
-                    "Credit_Score": [credit_score],
-                    "Existing_Loans": [existing_loans],
-                    "DTI_Ratio": [dti_ratio],
-                    "Savings": [savings],
-                    "Collateral_Value": [collateral_value],
-                    "Loan_Amount": [loan_amount],
-                    "Loan_Term": [loan_term],
+                    "Dependents": [float(dependents)],
+                    "Credit_Score": [float(credit_score)],
+                    "Existing_Loans": [float(existing_loans)],
+                    "DTI_Ratio": [float(dti_ratio)],
+                    "Savings": [float(savings)],
+                    "Collateral_Value": [float(collateral_value)],
+                    "Loan_Amount": [float(loan_amount)],
+                    "Loan_Term": [float(loan_term)],
                     "Loan_Purpose": [loan_purpose],
                     "Property_Area": [property_area],
                     "Education_Level": [education_level],
                     "Gender": [gender],
-                    "Employer_Category": [employer_category]
+                    "Employer_Category": [employer_category],
                 })
 
-                # Education Level Encoding
+                # Encode Education_Level
                 input_df["Education_Level"] = education_encoder.transform(
                     input_df["Education_Level"]
                 )
 
-                # Categorical One-Hot Encoding
+                # One-Hot Encoding
                 categorical_columns = [
                     "Employment_Status",
                     "Marital_Status",
                     "Loan_Purpose",
                     "Property_Area",
                     "Gender",
-                    "Employer_Category"
+                    "Employer_Category",
                 ]
-
                 encoded = ohe.transform(input_df[categorical_columns])
                 encoded_df = pd.DataFrame(
                     encoded,
                     columns=ohe.get_feature_names_out(categorical_columns),
-                    index=input_df.index
+                    index=input_df.index,
                 )
-
                 input_df = pd.concat(
                     [input_df.drop(columns=categorical_columns), encoded_df],
-                    axis=1
+                    axis=1,
                 )
 
-                # Feature Engineering
+                # Feature Engineering (compatible with both train_model.py & code.ipynb)
                 input_df["DTI_Ratio_sq"] = input_df["DTI_Ratio"] ** 2
                 input_df["Credit_Score_sq"] = input_df["Credit_Score"] ** 2
+                input_df["Applicant_Income_log"] = np.log1p(input_df["Applicant_Income"])
 
-                # Exact Training Feature Order
                 if hasattr(scaler, "feature_names_in_"):
                     expected_features = list(scaler.feature_names_in_)
                     missing_features = [
                         f for f in expected_features if f not in input_df.columns
                     ]
-
                     if missing_features:
                         st.error("Model input mismatch detected.")
                         st.caption("Missing: " + ", ".join(missing_features))
                         st.stop()
-
                     input_df = input_df[expected_features]
 
-                # Scaling
+                # Scale & Predict
                 input_scaled = scaler.transform(input_df)
-
-                # Prediction
                 prediction = model.predict(input_scaled)[0]
                 probabilities = model.predict_proba(input_scaled)[0]
 
@@ -1963,40 +1919,51 @@ with result_col:
                     approval_prob = probabilities[approval_index] * 100
 
                     if approval_prob >= 80:
-                        risk_label = "LOW"
-                        risk_class = "risk-low"
+                        risk_label, risk_color, risk_tile = "Low Risk", "var(--approved-text)", "risk-low"
                     elif approval_prob >= 60:
-                        risk_label = "MODERATE"
-                        risk_class = "risk-moderate"
+                        risk_label, risk_color, risk_tile = "Moderate", "var(--warn-text)", "risk-mod"
                     else:
-                        risk_label = "HIGHER"
-                        risk_class = "risk-high"
+                        risk_label, risk_color, risk_tile = "Higher Risk", "var(--rejected-text)", "risk-high"
 
                     render_html(
                         f"""
                         <div class="result-header-box">
-                            <div class="result-title-text">📊 Prediction Result</div>
-                            <span class="badge-status approved">✓ APPROVED</span>
+                            <span class="result-title-text">📊 Prediction Result</span>
+                            <span class="status-pill status-approved">✓ Approved</span>
                         </div>
-                        <div class="prob-metric-card">
-                            <div class="prob-metric-number approved">{approval_prob:.2f}%</div>
-                            <div class="prob-metric-label">Estimated Approval Probability</div>
-                            <div class="prob-track">
-                                <div class="prob-fill approved" style="width: {min(100.0, max(5.0, approval_prob))}%;"></div>
+
+                        <div class="hero-score-box approved">
+                            <div class="hero-badge-circle" style="background: linear-gradient(135deg, #10b981, #059669);">✓</div>
+                            <div class="big-pct" style="color: var(--approved-text);">{approval_prob:.2f}%</div>
+                            <div class="pct-caption">Estimated Approval Probability</div>
+                            <span class="status-pill status-approved">✓ {risk_label}</span>
+                        </div>
+
+                        <div class="key-details-heading">📋 Key Details</div>
+                        <div class="mini-grid">
+                            <div class="mini-tile income">
+                                <div class="mini-k">💳 Total Monthly Income</div>
+                                <div class="mini-v">{tot_income_str}</div>
+                            </div>
+                            <div class="mini-tile {risk_tile}">
+                                <div class="mini-k">🛡️ Risk Level</div>
+                                <div class="mini-v" style="color: {risk_color};">{risk_label}</div>
+                            </div>
+                            <div class="mini-tile lti">
+                                <div class="mini-k">％ Loan-to-Income</div>
+                                <div class="mini-v">{lti_str}</div>
+                            </div>
+                            <div class="mini-tile cs">
+                                <div class="mini-k">🏦 Credit Standing</div>
+                                <div class="mini-v">{cs_str}</div>
                             </div>
                         </div>
-                        <div class="mini-metrics-row">
-                            <div class="mini-metric-box">
-                                <div class="mini-metric-tag">Prediction</div>
-                                <div class="mini-metric-value" style="color: #10b981;">APPROVED</div>
+
+                        <div class="model-footer">
+                            <span class="insight-icon">💡</span>
+                            <div>
+                                <strong>Model Insight:</strong> Strong financial parameters and creditworthiness indicate a favorable approval outcome. <em>GaussianNB &bull; 81.13% Precision</em>
                             </div>
-                            <div class="mini-metric-box">
-                                <div class="mini-metric-tag">Risk Level</div>
-                                <div class="mini-metric-value"><span class="risk-pill {risk_class}">{risk_label}</span></div>
-                            </div>
-                        </div>
-                        <div class="summary-note-card">
-                            The model predicts a <strong>favorable approval outcome</strong> based on submitted financial parameters and creditworthiness.
                         </div>
                         """
                     )
@@ -2005,75 +1972,82 @@ with result_col:
                     rejection_prob = probabilities[rejection_index] * 100
 
                     if rejection_prob >= 80:
-                        risk_label = "HIGH"
-                        risk_class = "risk-high"
+                        risk_label, risk_color, risk_tile = "High Risk", "var(--rejected-text)", "risk-high"
                     elif rejection_prob >= 60:
-                        risk_label = "MODERATE"
-                        risk_class = "risk-moderate"
+                        risk_label, risk_color, risk_tile = "Moderate", "var(--warn-text)", "risk-mod"
                     else:
-                        risk_label = "LOWER"
-                        risk_class = "risk-low"
+                        risk_label, risk_color, risk_tile = "Lower Risk", "var(--approved-text)", "risk-low"
 
                     render_html(
                         f"""
                         <div class="result-header-box">
-                            <div class="result-title-text">📊 Prediction Result</div>
-                            <span class="badge-status rejected">✕ NOT APPROVED</span>
+                            <span class="result-title-text">📊 Prediction Result</span>
+                            <span class="status-pill status-rejected">✕ Not Approved</span>
                         </div>
-                        <div class="prob-metric-card">
-                            <div class="prob-metric-number rejected">{rejection_prob:.2f}%</div>
-                            <div class="prob-metric-label">Estimated Non-Approval Probability</div>
-                            <div class="prob-track">
-                                <div class="prob-fill rejected" style="width: {min(100.0, max(5.0, rejection_prob))}%;"></div>
+
+                        <div class="hero-score-box rejected">
+                            <div class="hero-badge-circle" style="background: linear-gradient(135deg, #f87171, #dc2626);">✕</div>
+                            <div class="big-pct" style="color: var(--rejected-text);">{rejection_prob:.2f}%</div>
+                            <div class="pct-caption">Estimated Non-Approval Probability</div>
+                            <span class="status-pill status-rejected">⚠️ {risk_label}</span>
+                        </div>
+
+                        <div class="key-details-heading">📋 Key Details</div>
+                        <div class="mini-grid">
+                            <div class="mini-tile income">
+                                <div class="mini-k">💳 Total Monthly Income</div>
+                                <div class="mini-v">{tot_income_str}</div>
+                            </div>
+                            <div class="mini-tile {risk_tile}">
+                                <div class="mini-k">⚠️ Risk Level</div>
+                                <div class="mini-v" style="color: {risk_color};">{risk_label}</div>
+                            </div>
+                            <div class="mini-tile lti">
+                                <div class="mini-k">％ Loan-to-Income</div>
+                                <div class="mini-v">{lti_str}</div>
+                            </div>
+                            <div class="mini-tile cs">
+                                <div class="mini-k">🏦 Credit Standing</div>
+                                <div class="mini-v">{cs_str}</div>
                             </div>
                         </div>
-                        <div class="mini-metrics-row">
-                            <div class="mini-metric-box">
-                                <div class="mini-metric-tag">Prediction</div>
-                                <div class="mini-metric-value" style="color: #ef4444;">NOT APPROVED</div>
+
+                        <div class="model-footer">
+                            <span class="insight-icon">💡</span>
+                            <div>
+                                <strong>Risk Insight:</strong> Higher debt-to-income ratio, loan burden, or credit profile increases non-approval likelihood. <em>GaussianNB &bull; 81.13% Precision</em>
                             </div>
-                            <div class="mini-metric-box">
-                                <div class="mini-metric-tag">Risk Level</div>
-                                <div class="mini-metric-value"><span class="risk-pill {risk_class}">{risk_label}</span></div>
-                            </div>
-                        </div>
-                        <div class="summary-note-card">
-                            The model estimates a <strong>higher risk profile</strong> based on debt ratio, credit score, or collateral coverage.
                         </div>
                         """
                     )
 
-                # Collapsed Expander for Submitted Information
                 with st.expander("👁 View Submitted Information", expanded=False):
                     render_html(
                         f"""
                         <div class="table-responsive-box">
                             <table class="adaptive-custom-table">
                                 <thead>
-                                    <tr>
-                                        <th>Field</th>
-                                        <th>Submitted Value</th>
-                                    </tr>
+                                    <tr><th>Field</th><th>Value</th></tr>
                                 </thead>
                                 <tbody>
                                     <tr><td>Applicant Income (Monthly)</td><td>₹{applicant_income:,.2f}</td></tr>
                                     <tr><td>Coapplicant Income (Monthly)</td><td>₹{coapplicant_income:,.2f}</td></tr>
-                                    <tr><td>DTI Ratio</td><td>{dti_ratio * 100:.1f}% ({dti_ratio:.2f})</td></tr>
-                                    <tr><td>Age</td><td>{age} Years</td></tr>
-                                    <tr><td>Credit Score</td><td>{credit_score:.0f}</td></tr>
                                     <tr><td>Savings</td><td>₹{savings:,.2f}</td></tr>
-                                    <tr><td>Dependents</td><td>{dependents}</td></tr>
-                                    <tr><td>Existing Loans</td><td>{existing_loans}</td></tr>
-                                    <tr><td>Collateral Value</td><td>₹{collateral_value:,.2f}</td></tr>
                                     <tr><td>Loan Amount</td><td>₹{loan_amount:,.2f}</td></tr>
+                                    <tr><td>Credit Score</td><td>{credit_score:.0f}</td></tr>
+                                    <tr><td>DTI Ratio</td><td>{dti_ratio * 100:.1f}% ({dti_ratio:.2f})</td></tr>
                                     <tr><td>Loan Term</td><td>{loan_term} Months</td></tr>
-                                    <tr><td>Gender</td><td>{gender}</td></tr>
-                                    <tr><td>Marital Status</td><td>{marital_status}</td></tr>
                                     <tr><td>Employment Status</td><td>{employment_status}</td></tr>
-                                    <tr><td>Education Level</td><td>{education_level}</td></tr>
-                                    <tr><td>Loan Purpose</td><td>{loan_purpose}</td></tr>
-                                    <tr><td>Property Area</td><td>{property_area}</td></tr>
-                                    <tr><td>Employer Category</td><td>{employer_category}</td></tr>
+                                    <tr><td>Age (Optional)</td><td>{age} Years</td></tr>
+                                    <tr><td>Dependents (Optional)</td><td>{dependents}</td></tr>
+                                    <tr><td>Existing Loans (Optional)</td><td>{existing_loans}</td></tr>
+                                    <tr><td>Collateral Value (Optional)</td><td>₹{collateral_value:,.2f}</td></tr>
+                                    <tr><td>Gender (Optional)</td><td>{gender}</td></tr>
+                                    <tr><td>Marital Status (Optional)</td><td>{marital_status}</td></tr>
+                                    <tr><td>Education Level (Optional)</td><td>{education_level}</td></tr>
+                                    <tr><td>Loan Purpose (Optional)</td><td>{loan_purpose}</td></tr>
+                                    <tr><td>Property Area (Optional)</td><td>{property_area}</td></tr>
+                                    <tr><td>Employer Category (Optional)</td><td>{employer_category}</td></tr>
                                 </tbody>
                             </table>
                         </div>
