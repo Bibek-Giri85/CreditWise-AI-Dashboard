@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
   /* =====================================================
-     LIGHT MODE TOKENS (DEFAULT — CLEAN LAVENDER-INDIGO)
+     LIGHT MODE TOKENS (FOLLOWING LIGHT REFERENCE IMAGE)
      ===================================================== */
   :root {
     --bg-base: #f4f5fb;
@@ -16,42 +16,52 @@
       radial-gradient(ellipse 70% 45% at 88% 6%, rgba(196, 181, 253, 0.24) 0%, transparent 56%),
       linear-gradient(180deg, #f3f4fc 0%, #f7f8fc 100%);
 
-    --card-bg: rgba(255, 255, 255, 0.96);
+    --card-bg: #ffffff;
     --card-inner: #f8f9fd;
     --card-border: #e5e7f3;
-    --card-border-hover: #c7d2fe;
+    --card-border-hover: #c4b5fd;
     --card-shadow: 0 8px 28px -6px rgba(30, 27, 75, 0.07), 0 1px 4px rgba(30, 27, 75, 0.03);
 
     --wave-color-1: #c7d2fe;
     --wave-color-2: #ddd6fe;
     --wave-opacity: 0.45;
 
-    --text-title: #111827;
+    --text-title: #172033;
     --text-body: #1f2937;
-    --text-muted: #6b7280;
-    --text-subtle: #9ca3af;
+    --text-muted: #64748b;
+    --text-subtle: #94a3b8;
 
-    --accent: #4f46e5;
-    --accent-hover: #4338ca;
-    --accent-soft: #eef2ff;
-    --accent-border: #c7d2fe;
+    --accent: #6045e8;
+    --accent-hover: #5035d8;
+    --accent-soft: #f1edff;
+    --accent-border: #c4b5fd;
 
-    --logo-bg: #eef2ff;
-    --logo-border: #dbeafe;
-    --logo-color: #4338ca;
+    --icon-tile-bg: #f1edff;
+    --icon-tile-border: #ddd6fe;
+    --icon-tile-color: #6045e8;
+
+    --dti-helper-bg: #f1edff;
+    --dti-helper-border: #c4b5fd;
+    --dti-helper-divider: rgba(96, 69, 232, 0.25);
+    --dti-helper-text: #1e1b4b;
+    --dti-helper-highlight: #6045e8;
+    --dti-helper-icon-bg: #6045e8;
+
+    --logo-bg: #f1edff;
+    --logo-border: #ddd6fe;
+    --logo-color: #6045e8;
 
     --input-bg: #ffffff;
-    --input-prefix-bg: #f3f4f8;
     --input-border: #e2e5f0;
     --input-border-hover: #a5b4fc;
-    --input-text: #111827;
+    --input-text: #172033;
     --input-option-bg: #ffffff;
-    --input-placeholder: #9ca3af;
-    --input-focus-ring: rgba(79, 70, 229, 0.14);
+    --input-placeholder: #94a3b8;
+    --input-focus-ring: rgba(96, 69, 232, 0.16);
 
     --btn-sec-bg: #ffffff;
     --btn-sec-border: #e2e5f0;
-    --btn-sec-text: #1f2937;
+    --btn-sec-text: #172033;
     --btn-sec-hover: #f3f4fc;
 
     --toggle-bg: #eef0f8;
@@ -66,9 +76,9 @@
     --notice-badge-text: #ffffff;
     --notice-shadow: 0 4px 14px rgba(245, 158, 11, 0.12);
 
-    --cta-bg: linear-gradient(90deg, #4f46e5 0%, #4338ca 100%);
-    --cta-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
-    --cta-hover-shadow: 0 12px 26px rgba(79, 70, 229, 0.38);
+    --cta-bg: linear-gradient(90deg, #6045e8 0%, #4f46e5 100%);
+    --cta-shadow: 0 8px 20px rgba(96, 69, 232, 0.28);
+    --cta-hover-shadow: 0 12px 26px rgba(96, 69, 232, 0.38);
 
     --hero-ready-bg: #f8f9fd;
     --hero-approved-bg: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
@@ -92,57 +102,67 @@
   }
 
   /* =====================================================
-     DARK MODE TOKENS (ROYAL INDIGO TO MIDNIGHT VIOLET)
+     DARK MODE TOKENS (FOLLOWING DARK REFERENCE IMAGE)
      ===================================================== */
   [data-theme="dark"] {
-    --bg-base: #0d0f21;
+    --bg-base: #0d1025;
     --bg-gradient:
-      radial-gradient(ellipse 90% 55% at 50% 0%, rgba(45, 58, 155, 0.42) 0%, transparent 65%),
-      linear-gradient(180deg, #1b2260 0%, #121536 46%, #0c0d1c 100%);
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(112, 71, 255, 0.16) 0%, transparent 62%),
+      linear-gradient(180deg, #0d1025 0%, #0b0e20 100%);
 
-    --card-bg: rgba(24, 26, 52, 0.82);
-    --card-inner: rgba(34, 36, 72, 0.76);
-    --card-border: rgba(124, 110, 230, 0.34);
-    --card-border-hover: rgba(139, 110, 255, 0.68);
-    --card-shadow: 0 16px 38px -8px rgba(4, 5, 18, 0.62), 0 0 24px rgba(84, 72, 200, 0.10);
+    --card-bg: #151831;
+    --card-inner: #1d203d;
+    --card-border: rgba(112, 71, 255, 0.26);
+    --card-border-hover: rgba(139, 108, 255, 0.55);
+    --card-shadow: 0 16px 38px -8px rgba(4, 5, 18, 0.65), 0 0 24px rgba(112, 71, 255, 0.08);
 
-    --wave-color-1: #4f46e5;
-    --wave-color-2: #8b6eff;
-    --wave-opacity: 0.16;
+    --wave-color-1: #5b3df5;
+    --wave-color-2: #7047ff;
+    --wave-opacity: 0.14;
 
     --text-title: #ffffff;
-    --text-body: #e8eaff;
-    --text-muted: #a3a8d0;
-    --text-subtle: #787ea8;
+    --text-body: #eef0ff;
+    --text-muted: #a5add6;
+    --text-subtle: #7c84ad;
 
-    --accent: #8b6eff;
-    --accent-hover: #a48dff;
-    --accent-soft: rgba(139, 110, 255, 0.16);
-    --accent-border: rgba(139, 110, 255, 0.44);
+    --accent: #7047ff;
+    --accent-hover: #8b6eff;
+    --accent-soft: rgba(112, 71, 255, 0.16);
+    --accent-border: rgba(112, 71, 255, 0.42);
 
-    --logo-bg: rgba(139, 110, 255, 0.18);
-    --logo-border: rgba(139, 110, 255, 0.45);
+    --icon-tile-bg: #222542;
+    --icon-tile-border: rgba(139, 108, 255, 0.28);
+    --icon-tile-color: #9e8cff;
+
+    --dti-helper-bg: #211c42;
+    --dti-helper-border: #7047ff;
+    --dti-helper-divider: rgba(165, 173, 214, 0.28);
+    --dti-helper-text: #e0dcff;
+    --dti-helper-highlight: #fde68a;
+    --dti-helper-icon-bg: #7047ff;
+
+    --logo-bg: #222542;
+    --logo-border: rgba(112, 71, 255, 0.42);
     --logo-color: #c4b5fd;
 
-    --input-bg: rgba(255, 255, 255, 0.08);
-    --input-prefix-bg: rgba(255, 255, 255, 0.06);
-    --input-border: rgba(124, 110, 230, 0.36);
+    --input-bg: #222542;
+    --input-border: rgba(112, 71, 255, 0.30);
     --input-border-hover: #8b6eff;
     --input-text: #ffffff;
-    --input-option-bg: #181a34;
-    --input-placeholder: #9096be;
-    --input-focus-ring: rgba(139, 110, 255, 0.28);
+    --input-option-bg: #151831;
+    --input-placeholder: #8d95bf;
+    --input-focus-ring: rgba(112, 71, 255, 0.28);
 
-    --btn-sec-bg: rgba(255, 255, 255, 0.10);
-    --btn-sec-border: rgba(148, 155, 220, 0.28);
+    --btn-sec-bg: #222542;
+    --btn-sec-border: rgba(139, 108, 255, 0.30);
     --btn-sec-text: #ffffff;
-    --btn-sec-hover: rgba(139, 110, 255, 0.24);
+    --btn-sec-hover: rgba(112, 71, 255, 0.26);
 
-    --toggle-bg: rgba(16, 18, 40, 0.86);
-    --toggle-active-bg: linear-gradient(90deg, #7d5fff 0%, #9b7dff 100%);
-    --toggle-active-shadow: 0 2px 12px rgba(132, 102, 255, 0.42);
+    --toggle-bg: #10132b;
+    --toggle-active-bg: linear-gradient(90deg, #7047ff 0%, #8c6bff 100%);
+    --toggle-active-shadow: 0 2px 12px rgba(112, 71, 255, 0.42);
 
-    --notice-bg: linear-gradient(90deg, rgba(245, 158, 11, 0.18) 0%, rgba(28, 30, 62, 0.88) 100%);
+    --notice-bg: linear-gradient(90deg, rgba(245, 158, 11, 0.16) 0%, #1d203d 100%);
     --notice-border: rgba(251, 191, 36, 0.56);
     --notice-text: #eef0ff;
     --notice-strong: #fde68a;
@@ -150,14 +170,14 @@
     --notice-badge-text: #ffffff;
     --notice-shadow: 0 6px 18px rgba(4, 5, 18, 0.36);
 
-    --cta-bg: linear-gradient(90deg, #7d5fff 0%, #9b7dff 100%);
-    --cta-shadow: 0 8px 24px rgba(132, 102, 255, 0.38);
-    --cta-hover-shadow: 0 12px 28px rgba(139, 110, 255, 0.52);
+    --cta-bg: linear-gradient(90deg, #7047ff 0%, #8b6eff 100%);
+    --cta-shadow: 0 8px 24px rgba(112, 71, 255, 0.40);
+    --cta-hover-shadow: 0 12px 28px rgba(139, 110, 255, 0.54);
 
-    --hero-ready-bg: radial-gradient(circle at 50% 45%, rgba(64, 72, 175, 0.35) 0%, rgba(16, 18, 38, 0.88) 74%);
-    --hero-approved-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.20), rgba(16, 18, 40, 0.88));
-    --hero-rejected-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.20), rgba(16, 18, 40, 0.88));
-    --hero-warn-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.20), rgba(16, 18, 40, 0.88));
+    --hero-ready-bg: radial-gradient(circle at 50% 45%, rgba(112, 71, 255, 0.18) 0%, #11142b 76%);
+    --hero-approved-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.18), #11142b);
+    --hero-rejected-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.18), #11142b);
+    --hero-warn-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.18), #11142b);
 
     --approved-bg: rgba(34, 197, 94, 0.20);
     --approved-border: rgba(34, 229, 90, 0.45);
@@ -169,10 +189,10 @@
 
     --warn-bg: rgba(245, 158, 11, 0.20);
     --warn-border: rgba(251, 191, 36, 0.48);
-    --warn-text: #fcd34d;
+    --warn-text: #fde68a;
 
-    --tile-bg: rgba(34, 36, 72, 0.72);
-    --tile-border: rgba(124, 110, 230, 0.34);
+    --tile-bg: #1d203d;
+    --tile-border: rgba(112, 71, 255, 0.26);
   }
 
   * {
@@ -182,6 +202,10 @@
     font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
+  html, body {
+    overflow-x: hidden;
+  }
+
   body {
     min-height: 100vh;
     background-color: var(--bg-base);
@@ -189,8 +213,7 @@
     background-attachment: fixed;
     color: var(--text-body);
     position: relative;
-    overflow-x: hidden;
-    padding: 16px 28px 22px;
+    padding: 16px 24px 24px;
     display: flex;
     flex-direction: column;
     transition: background 0.25s ease, color 0.25s ease;
@@ -211,7 +234,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1640px;
+    max-width: 1480px;
     margin: 0 auto;
     flex: 1;
     display: flex;
@@ -244,7 +267,6 @@
     background: var(--logo-bg);
     border: 1.5px solid var(--logo-border);
     color: var(--logo-color);
-    font-size: 1.4rem;
     flex-shrink: 0;
     transition: transform 0.22s ease;
   }
@@ -257,6 +279,7 @@
     line-height: 1.08;
   }
   .brand-ai { color: var(--accent); }
+  [data-theme="dark"] .brand-ai { color: #a78bfa; }
   .brand-sub {
     font-size: 0.78rem;
     font-weight: 400;
@@ -291,7 +314,7 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     transition: all 0.2s ease;
     white-space: nowrap;
   }
@@ -340,8 +363,6 @@
     line-height: 1.45;
     color: var(--notice-text);
     box-shadow: var(--notice-shadow);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     flex-shrink: 0;
   }
   .notice-badge {
@@ -365,43 +386,29 @@
     font-weight: 700;
   }
 
-  .info-dot {
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    display: inline-grid;
-    place-items: center;
-    font-size: 0.72rem;
-    font-weight: 900;
-    flex-shrink: 0;
-  }
-
   /* =====================================================
      MAIN 2-COLUMN LAYOUT
      ===================================================== */
   .main-grid {
     flex: 1;
     display: grid;
-    grid-template-columns: 1.65fr 1fr;
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
     gap: 16px;
     align-items: stretch;
   }
 
   .card {
     background: var(--card-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--card-border);
     border-radius: 18px;
-    padding: 18px 22px;
+    padding: 20px 22px;
     box-shadow: var(--card-shadow);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.25s ease;
     min-width: 0;
+    width: 100%;
   }
   .card:hover { border-color: var(--card-border-hover); }
 
@@ -410,6 +417,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
   }
 
   .card-head {
@@ -437,6 +445,7 @@
     border-radius: 999px;
     white-space: nowrap;
   }
+  [data-theme="dark"] .badge-pill { color: #c4b5fd; }
 
   .form-progress-meta {
     font-size: 0.73rem;
@@ -450,7 +459,7 @@
     background: var(--input-border);
     border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   .form-fill {
     height: 100%;
@@ -464,35 +473,85 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
-    gap: 12px;
-    padding-bottom: 12px;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    min-width: 0;
   }
+  .sections-stack > div { min-width: 0; }
+
   .sec-group-title {
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     font-weight: 700;
     color: var(--text-title);
-    padding-left: 9px;
-    border-left: 3px solid var(--accent);
-    margin-bottom: 9px;
+    padding-left: 10px;
+    border-left: 3.5px solid var(--accent);
+    margin-bottom: 11px;
     line-height: 1.15;
   }
 
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
-  .field-wrap { display: flex; flex-direction: column; min-width: 0; }
+  /* Credit profile grid: keeps DTI helper strictly below DTI Ratio */
+  .credit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .credit-score-item { grid-column: 1; grid-row: 1; }
+  .credit-emp-item   { grid-column: 1; grid-row: 2; }
+  .credit-dti-item   { grid-column: 2; grid-row: 1 / span 2; }
+
+  /* =====================================================
+     FIELD WITH LEFT ICON CONTAINER (REFERENCE STYLE)
+     ===================================================== */
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .field-row-icon {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    min-width: 0;
+  }
+  .field-icon-box {
+    width: 40px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--icon-tile-bg);
+    border: 1px solid var(--icon-tile-border);
+    color: var(--icon-tile-color);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .field-row-icon:focus-within .field-icon-box {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--input-focus-ring);
+  }
+  .field-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
   .lbl-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 6px;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
   .lbl {
-    font-size: 0.76rem;
-    font-weight: 500;
-    color: var(--text-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-title);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -516,9 +575,9 @@
     background: var(--input-bg);
     border: 1px solid var(--input-border);
     border-radius: 10px;
-    height: 41px;
+    height: 42px;
     overflow: hidden;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   }
   .input-box:hover { border-color: var(--input-border-hover); }
   .input-box:focus-within {
@@ -530,21 +589,6 @@
     box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
   }
 
-  .prefix-tag {
-    height: 100%;
-    min-width: 36px;
-    padding: 0 9px;
-    background: var(--input-prefix-bg);
-    border-right: 1px solid var(--input-border);
-    color: var(--text-muted);
-    font-size: 0.82rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
   .box-input, .box-select {
     flex: 1;
     min-width: 0;
@@ -552,9 +596,9 @@
     border: none;
     background: transparent;
     color: var(--input-text);
-    font-size: 0.86rem;
+    font-size: 0.87rem;
     font-weight: 500;
-    padding: 0 10px;
+    padding: 0 12px;
     outline: none;
   }
   .box-input::placeholder {
@@ -575,8 +619,8 @@
   }
 
   .clr-inline {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     margin-right: 6px;
     border-radius: 50%;
     border: none;
@@ -589,7 +633,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    opacity: 0.65;
+    opacity: 0.72;
     transition: all 0.15s ease;
   }
   .clr-inline:hover {
@@ -604,15 +648,62 @@
     justify-content: center;
     color: var(--text-muted);
     pointer-events: none;
-    padding-right: 10px;
+    padding-right: 11px;
     flex-shrink: 0;
   }
 
+  /* =====================================================
+     DTI RATIO HELPER INFO BOX (ONLY UNDER DTI RATIO)
+     ===================================================== */
+  .dti-helper-box {
+    background: var(--dti-helper-bg);
+    border: 1px solid var(--dti-helper-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+  .dti-helper-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--dti-helper-icon-bg);
+    color: #ffffff;
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .dti-helper-divider {
+    width: 1px;
+    align-self: stretch;
+    min-height: 24px;
+    background: var(--dti-helper-divider);
+    flex-shrink: 0;
+  }
+  .dti-helper-text {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--dti-helper-text);
+    word-break: break-word;
+  }
+  .dti-hl {
+    font-weight: 700;
+    color: var(--dti-helper-highlight);
+  }
+
+  /* =====================================================
+     ACCORDION & CTA BUTTON
+     ===================================================== */
   .accordion {
     background: var(--card-inner);
     border: 1px solid var(--card-border);
     border-radius: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     overflow: hidden;
     flex-shrink: 0;
   }
@@ -620,31 +711,44 @@
     width: 100%;
     background: transparent;
     border: none;
-    padding: 10px 14px;
+    padding: 11px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     cursor: pointer;
     text-align: left;
   }
   .acc-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
+    min-width: 0;
+  }
+  .acc-icon-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--icon-tile-bg);
+    border: 1px solid var(--icon-tile-border);
+    color: var(--icon-tile-color);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
   }
   .acc-title {
-    font-size: 0.82rem;
+    font-size: 0.83rem;
     font-weight: 700;
     color: var(--text-title);
   }
   .acc-sub {
-    font-size: 0.71rem;
+    font-size: 0.72rem;
     color: var(--text-muted);
-    margin-top: 1px;
+    margin-top: 2px;
   }
   .acc-body {
     display: none;
-    padding: 10px 14px 14px;
+    padding: 12px 14px 14px;
     border-top: 1px dashed var(--card-border);
     overflow-x: auto;
   }
@@ -652,17 +756,19 @@
   .acc-arrow {
     color: var(--text-muted);
     transition: transform 0.2s ease;
+    display: inline-flex;
+    flex-shrink: 0;
   }
   .accordion.open .acc-arrow { transform: rotate(180deg); }
 
   .cta-btn {
     width: 100%;
-    height: 45px;
+    height: 46px;
     border: none;
     border-radius: 12px;
     background: var(--cta-bg);
     color: #fff;
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     font-weight: 700;
     cursor: pointer;
     position: relative;
@@ -691,7 +797,7 @@
   .cta-btn:hover::after { left: 135%; }
 
   /* =====================================================
-     RIGHT PANEL: PREDICTION OVERVIEW
+     RIGHT PANEL: PREDICTION OVERVIEW (BALANCED & JUSTIFIED)
      ===================================================== */
   .status-pill {
     padding: 4px 11px;
@@ -703,56 +809,57 @@
     white-space: nowrap;
   }
   .status-ready { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+  [data-theme="dark"] .status-ready { color: #c4b5fd; }
   .status-approved { background: var(--approved-bg); color: var(--approved-text); border: 1px solid var(--approved-border); }
   .status-rejected { background: var(--rejected-bg); color: var(--rejected-text); border: 1px solid var(--rejected-border); }
   .status-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
 
   .hero-box {
     border-radius: 14px;
-    padding: 22px 16px;
+    padding: 24px 18px;
     text-align: center;
     border: 1px solid var(--card-border);
-    margin: 8px 0 14px;
+    margin: 10px 0 16px;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 200px;
+    min-height: 220px;
   }
   .hero-box.ready { background: var(--hero-ready-bg); }
   .hero-box.approved { background: var(--hero-approved-bg); border-color: var(--approved-border); }
   .hero-box.rejected { background: var(--hero-rejected-bg); border-color: var(--rejected-border); }
   .hero-box.warn { background: var(--hero-warn-bg); border-color: var(--warn-border); }
 
-  .hero-icon-doc { margin-bottom: 10px; }
+  .hero-icon-doc { margin-bottom: 12px; }
   .hero-circle {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     display: inline-grid;
     place-items: center;
     color: #fff;
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     font-weight: 900;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
   }
   .hero-heading {
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--text-title);
   }
   .hero-num {
-    font-size: 2.35rem;
+    font-size: 2.45rem;
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: -0.02em;
   }
   .hero-cap {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
-    margin: 5px 0 12px;
+    margin: 6px 0 14px;
   }
   .hero-track {
     width: 82%;
@@ -760,7 +867,7 @@
     background: var(--input-border);
     border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
   }
   .hero-fill {
     height: 100%;
@@ -770,80 +877,71 @@
     transition: width 0.35s ease;
   }
   .hero-sub-count {
-    font-size: 0.73rem;
+    font-size: 0.74rem;
     font-weight: 700;
     color: var(--text-title);
   }
 
+  .kd-section {
+    flex-shrink: 0;
+  }
   .kd-title {
-    font-size: 0.82rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: var(--text-title);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    padding-left: 10px;
+    border-left: 3.5px solid var(--accent);
+    margin-bottom: 10px;
+    line-height: 1.15;
   }
   .kd-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
   .kd-tile {
     background: var(--tile-bg);
     border: 1px solid var(--tile-border);
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 13px 14px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    transition: transform 0.2s ease;
+    gap: 11px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
     min-width: 0;
   }
-  .kd-tile:hover { transform: translateY(-1px); }
+  .kd-tile:hover {
+    transform: translateY(-1px);
+    border-color: var(--card-border-hover);
+  }
   .kd-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--icon-tile-bg);
+    border: 1px solid var(--icon-tile-border);
+    color: var(--icon-tile-color);
     display: grid;
     place-items: center;
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     font-weight: 700;
     flex-shrink: 0;
   }
-  .kd-k { font-size: 0.69rem; color: var(--text-muted); }
+  .kd-k { font-size: 0.71rem; color: var(--text-muted); }
   .kd-v {
-    font-size: 0.94rem;
+    font-size: 0.98rem;
     font-weight: 700;
     color: var(--text-title);
     margin-top: 2px;
     word-break: break-word;
   }
 
-  .insight-card {
-    background: var(--card-inner);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    line-height: 1.4;
-    flex-shrink: 0;
-  }
-  .insight-card strong { color: var(--text-title); }
-
   .issue-box {
     background: var(--card-inner);
     border: 1px solid var(--warn-border);
     border-radius: 12px;
-    padding: 10px;
-    margin-bottom: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
     font-size: 0.73rem;
   }
   .issue-pill {
@@ -867,19 +965,20 @@
   }
 
   /* =====================================================
-     RESPONSIVE BREAKPOINTS (ALL DEVICES)
+     RESPONSIVE BREAKPOINTS (DESKTOP, TABLET, MOBILE)
      ===================================================== */
-  @media (max-width: 1180px) {
+  @media (max-width: 1240px) {
     body { padding: 14px 18px 20px; }
-    .main-grid { grid-template-columns: 1.4fr 1fr; gap: 14px; }
+    .main-grid { grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); gap: 14px; }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (max-width: 960px) {
     body { display: block; padding: 14px 16px 24px; }
     .container { flex: unset; }
-    .main-grid { flex: unset; grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: 1fr 1fr; }
-    .hero-box { min-height: 170px; }
+    .main-grid { flex: unset; grid-template-columns: minmax(0, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-box { min-height: 185px; }
   }
 
   @media (max-width: 720px) {
@@ -892,18 +991,29 @@
     .card { padding: 16px; border-radius: 16px; }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     body { padding: 12px 12px 24px; }
-    .grid-3, .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+    .grid-3, .grid-2, .credit-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 11px;
+    }
+    .credit-score-item, .credit-dti-item, .credit-emp-item {
+      grid-column: auto;
+      grid-row: auto;
+    }
     .header { flex-wrap: wrap; gap: 10px; }
     .header-actions { width: 100%; justify-content: space-between; }
     .brand-title { font-size: 1.3rem; }
     .hero-num { font-size: 2rem; }
-    .reset-btn { padding: 7px 14px; }
+    .reset-btn { padding: 8px 14px; }
+    .input-box { height: 44px; }
+    .field-icon-box { width: 42px; height: 44px; }
+    .dti-helper-box { padding: 10px 12px; gap: 10px; }
+    .dti-helper-text { font-size: 0.79rem; }
   }
 
   @media (max-width: 420px) {
-    .kd-grid { grid-template-columns: 1fr; }
+    .kd-grid { grid-template-columns: minmax(0, 1fr); }
     .card-head { flex-wrap: wrap; }
     .theme-btn { padding: 5px 10px; font-size: 0.73rem; }
   }
@@ -920,7 +1030,18 @@
     <!-- Header: Clear All on left, Theme Switcher on right -->
     <div class="header">
       <div class="brand">
-        <div class="logo-box">🏦</div>
+        <div class="logo-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M3 10h18"/>
+            <path d="M5 6l7-3 7 3"/>
+            <path d="M4 10v11"/>
+            <path d="M20 10v11"/>
+            <path d="M8 14v3"/>
+            <path d="M12 14v3"/>
+            <path d="M16 14v3"/>
+          </svg>
+        </div>
         <div>
           <h1 class="brand-title">CreditWise <span class="brand-ai">AI</span></h1>
           <div class="brand-sub">Data-Driven Loan Approval Prediction</div>
@@ -928,17 +1049,29 @@
       </div>
 
       <div class="header-actions">
-        <button class="reset-btn" onclick="clearAll()">↻ Clear All</button>
+        <button class="reset-btn" type="button" onclick="clearAll()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Clear All
+        </button>
         <div class="theme-switch" role="group" aria-label="Theme switcher">
-          <button type="button" class="theme-btn" id="btnLight" onclick="setTheme('light')">☀️ Light</button>
-          <button type="button" class="theme-btn" id="btnDark" onclick="setTheme('dark')">🌙 Dark</button>
+          <button type="button" class="theme-btn" id="btnLight" onclick="setTheme('light')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            Light
+          </button>
+          <button type="button" class="theme-btn" id="btnDark" onclick="setTheme('dark')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            Dark
+          </button>
         </div>
       </div>
     </div>
 
     <!-- Prominent Warning / Important Notice Banner -->
     <div class="notice-bar" role="alert">
-      <span class="notice-badge">⚠️ IMPORTANT NOTICE</span>
+      <span class="notice-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        IMPORTANT NOTICE
+      </span>
       <div class="notice-text">
         This is a <strong>machine-learning estimate</strong> based on historical data. It is for educational purposes only and <strong>does not guarantee</strong> actual loan approval or rejection. Final decisions are made by the relevant financial institution.
       </div>
@@ -951,7 +1084,10 @@
         <div class="card-body-fill">
           <div>
             <div class="card-head">
-              <span class="card-title">👤 Applicant details</span>
+              <span class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-4.14 0-7.5 2.02-7.5 4.5V20a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-1.25c0-2.48-3.36-4.5-7.5-4.5Z"/></svg>
+                Applicant details
+              </span>
               <span class="badge-pill">8 required fields</span>
             </div>
             <div class="form-progress-meta" id="formProgText">0 of 8 completed</div>
@@ -963,39 +1099,60 @@
             <div>
               <div class="sec-group-title">Income &amp; savings</div>
               <div class="grid-3">
+                <!-- Applicant Income (Solid User icon matching reference) -->
                 <div class="field-wrap">
-                  <div class="lbl-row">
-                    <label class="lbl">Applicant income (monthly) (₹)</label>
-                    <span class="micro-alert" id="al_applicant_income">⚠️ ≥ 0</span>
-                  </div>
-                  <div class="input-box" id="box_applicant_income">
-                    <span class="prefix-tag">₹</span>
-                    <input class="box-input" id="applicant_income" type="text" inputmode="decimal" placeholder="Enter amount" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('applicant_income')">✕</button>
+                  <div class="field-row-icon">
+                    <div class="field-icon-box" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-4.14 0-7.5 2.02-7.5 4.5V20a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-1.25c0-2.48-3.36-4.5-7.5-4.5Z"/></svg>
+                    </div>
+                    <div class="field-main">
+                      <div class="lbl-row">
+                        <label class="lbl" for="applicant_income">Applicant income (monthly) (₹)</label>
+                        <span class="micro-alert" id="al_applicant_income">≥ 0</span>
+                      </div>
+                      <div class="input-box" id="box_applicant_income">
+                        <input class="box-input" id="applicant_income" type="text" inputmode="decimal" placeholder="Enter amount" oninput="onInputChange()" />
+                        <button class="clr-inline" type="button" title="Clear" onclick="clearOne('applicant_income')">✕</button>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
+                <!-- Co-applicant Income (Solid Users icon matching reference) -->
                 <div class="field-wrap">
-                  <div class="lbl-row">
-                    <label class="lbl">Co-applicant income (monthly) (₹)</label>
-                    <span class="micro-alert" id="al_coapplicant_income">⚠️ ≥ 0</span>
-                  </div>
-                  <div class="input-box" id="box_coapplicant_income">
-                    <span class="prefix-tag">₹</span>
-                    <input class="box-input" id="coapplicant_income" type="text" inputmode="decimal" placeholder="Enter 0 if none" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('coapplicant_income')">✕</button>
+                  <div class="field-row-icon">
+                    <div class="field-icon-box" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 11.5a3.5 3.5 0 1 0-3.5-3.5 3.5 3.5 0 0 0 3.5 3.5Zm6.5 0a2.75 2.75 0 1 0-2.75-2.75A2.75 2.75 0 0 0 16 11.5ZM9.5 13.5c-3.33 0-6 1.57-6 3.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2c0-1.93-2.67-3.5-6-3.5Zm6.5.5c-.62 0-1.2.07-1.74.19 1.38.75 2.24 1.82 2.24 3.06V20h3.5a1 1 0 0 0 1-1v-1.5c0-1.93-2.24-3.5-5-3.5Z"/></svg>
+                    </div>
+                    <div class="field-main">
+                      <div class="lbl-row">
+                        <label class="lbl" for="coapplicant_income">Co-applicant income (monthly) (₹)</label>
+                        <span class="micro-alert" id="al_coapplicant_income">≥ 0</span>
+                      </div>
+                      <div class="input-box" id="box_coapplicant_income">
+                        <input class="box-input" id="coapplicant_income" type="text" inputmode="decimal" placeholder="Enter 0 if none" oninput="onInputChange()" />
+                        <button class="clr-inline" type="button" title="Clear" onclick="clearOne('coapplicant_income')">✕</button>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
+                <!-- Savings (Solid Piggy Bank icon matching reference) -->
                 <div class="field-wrap">
-                  <div class="lbl-row">
-                    <label class="lbl">Savings (₹)</label>
-                    <span class="micro-alert" id="al_savings">⚠️ ≥ 0</span>
-                  </div>
-                  <div class="input-box" id="box_savings">
-                    <span class="prefix-tag">₹</span>
-                    <input class="box-input" id="savings" type="text" inputmode="decimal" placeholder="Enter amount" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('savings')">✕</button>
+                  <div class="field-row-icon">
+                    <div class="field-icon-box" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 10.5h-.92A6.5 6.5 0 0 0 16 6.72V4.5a.75.75 0 0 0-1.18-.62L12.6 5.4A7.6 7.6 0 0 0 11 5.25c-3.9 0-7 2.6-7 6 0 1.98 1.04 3.74 2.65 4.84L6 19.25a.75.75 0 0 0 .74.75h2.02a.75.75 0 0 0 .72-.55l.46-1.6c.35.04.7.06 1.06.06.62 0 1.22-.07 1.8-.2l.48 1.74a.75.75 0 0 0 .72.55h2a.75.75 0 0 0 .74-.88l-.36-2.16A5.6 5.6 0 0 0 18.6 14.5h.9a1.5 1.5 0 0 0 1.5-1.5v-1a1.5 1.5 0 0 0-1.5-1.5Zm-4.25.25a1 1 0 1 1 1-1 1 1 0 0 1-1 1Z"/></svg>
+                    </div>
+                    <div class="field-main">
+                      <div class="lbl-row">
+                        <label class="lbl" for="savings">Savings (₹)</label>
+                        <span class="micro-alert" id="al_savings">≥ 0</span>
+                      </div>
+                      <div class="input-box" id="box_savings">
+                        <input class="box-input" id="savings" type="text" inputmode="decimal" placeholder="Enter amount" oninput="onInputChange()" />
+                        <button class="clr-inline" type="button" title="Clear" onclick="clearOne('savings')">✕</button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1005,139 +1162,217 @@
             <div>
               <div class="sec-group-title">Loan details</div>
               <div class="grid-2">
+                <!-- Loan Amount (Golden Money Bag icon matching reference) -->
                 <div class="field-wrap">
-                  <div class="lbl-row">
-                    <label class="lbl">Loan amount (₹)</label>
-                    <span class="micro-alert" id="al_loan_amount">⚠️ &gt; 0</span>
-                  </div>
-                  <div class="input-box" id="box_loan_amount">
-                    <span class="prefix-tag">₹</span>
-                    <input class="box-input" id="loan_amount" type="text" inputmode="decimal" placeholder="Enter loan amount" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('loan_amount')">✕</button>
+                  <div class="field-row-icon">
+                    <div class="field-icon-box" aria-hidden="true">
+                      <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                        <path d="M9.4 3.5h5.2L13.3 6h-2.6L9.4 3.5Z" fill="#f59e0b"/>
+                        <rect x="9.6" y="5.6" width="4.8" height="1.6" rx="0.8" fill="#d97706"/>
+                        <path d="M9.8 7C6.6 8.8 5 11.9 5 15.3 5 18.9 7.8 21 12 21s7-2.1 7-5.7c0-3.4-1.6-6.5-4.8-8.3H9.8Z" fill="#fbbf24"/>
+                        <path d="M12 10.6v7.1" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/>
+                        <path d="M13.8 12.1c-.5-.35-1.15-.55-1.8-.55-1 0-1.75.5-1.75 1.2 0 .75.75 1.1 1.75 1.3 1 .2 1.8.55 1.8 1.35 0 .8-.8 1.3-1.8 1.3-.75 0-1.4-.2-1.9-.55" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <div class="field-main">
+                      <div class="lbl-row">
+                        <label class="lbl" for="loan_amount">Loan amount (₹)</label>
+                        <span class="micro-alert" id="al_loan_amount">&gt; 0</span>
+                      </div>
+                      <div class="input-box" id="box_loan_amount">
+                        <input class="box-input" id="loan_amount" type="text" inputmode="decimal" placeholder="Enter loan amount" oninput="onInputChange()" />
+                        <button class="clr-inline" type="button" title="Clear" onclick="clearOne('loan_amount')">✕</button>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
+                <!-- Loan Term (Filled Calendar icon matching reference) -->
                 <div class="field-wrap">
-                  <div class="lbl-row"><label class="lbl">Loan term (months)</label></div>
-                  <div class="input-box">
-                    <select class="box-select" id="loan_term" onchange="onInputChange()">
-                      <option value="">Select loan term</option>
-                      <option value="12">12 months</option>
-                      <option value="24">24 months</option>
-                      <option value="36">36 months</option>
-                      <option value="48">48 months</option>
-                      <option value="60">60 months</option>
-                      <option value="72">72 months</option>
-                      <option value="84">84 months</option>
-                    </select>
-                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('loan_term')">✕</button>
-                    <span class="select-chevron">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </span>
+                  <div class="field-row-icon">
+                    <div class="field-icon-box" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <path d="M8 3v2.5M16 3v2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                        <rect x="3.5" y="5.5" width="17" height="15" rx="3" fill="currentColor"/>
+                        <path d="M3.5 9.5h17" stroke="var(--icon-tile-bg)" stroke-width="1.5"/>
+                        <circle cx="8" cy="13" r="1.15" fill="var(--icon-tile-bg)"/>
+                        <circle cx="12" cy="13" r="1.15" fill="var(--icon-tile-bg)"/>
+                        <circle cx="16" cy="13" r="1.15" fill="var(--icon-tile-bg)"/>
+                        <circle cx="8" cy="16.8" r="1.15" fill="var(--icon-tile-bg)"/>
+                        <circle cx="12" cy="16.8" r="1.15" fill="var(--icon-tile-bg)"/>
+                        <circle cx="16" cy="16.8" r="1.15" fill="var(--icon-tile-bg)"/>
+                      </svg>
+                    </div>
+                    <div class="field-main">
+                      <div class="lbl-row"><label class="lbl" for="loan_term">Loan term (months)</label></div>
+                      <div class="input-box">
+                        <select class="box-select" id="loan_term" onchange="onInputChange()">
+                          <option value="">Select loan term</option>
+                          <option value="12">12 months</option>
+                          <option value="24">24 months</option>
+                          <option value="36">36 months</option>
+                          <option value="48">48 months</option>
+                          <option value="60">60 months</option>
+                          <option value="72">72 months</option>
+                          <option value="84">84 months</option>
+                        </select>
+                        <button class="clr-inline" type="button" title="Clear" onclick="clearOne('loan_term')">✕</button>
+                        <span class="select-chevron">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Section 3: Credit Profile -->
+            <!-- Section 3: Credit Profile (DTI helper strictly below DTI Ratio) -->
             <div>
               <div class="sec-group-title">Credit profile</div>
-              <div class="grid-2" style="margin-bottom:10px;">
-                <div class="field-wrap">
-                  <div class="lbl-row">
-                    <label class="lbl">Credit score</label>
-                    <span class="micro-alert" id="al_credit_score">⚠️ 550–799</span>
-                  </div>
-                  <div class="input-box" id="box_credit_score">
-                    <span class="prefix-tag">💳</span>
-                    <input class="box-input" id="credit_score" type="text" inputmode="numeric" placeholder="550 – 799" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('credit_score')">✕</button>
+              <div class="credit-grid">
+                <!-- Credit Score (Multi-color Speedometer Gauge matching reference) -->
+                <div class="field-wrap credit-score-item">
+                  <div class="field-row-icon">
+                    <div class="field-icon-box" aria-hidden="true">
+                      <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                        <path d="M4.2 16.2A8.5 8.5 0 0 1 8.4 5.8" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M8.4 5.8A8.5 8.5 0 0 1 15.6 5.8" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M15.6 5.8A8.5 8.5 0 0 1 19.8 16.2" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M12 15.2l3.6-4.2" stroke="var(--text-title)" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="12" cy="15.2" r="2" fill="var(--text-title)"/>
+                      </svg>
+                    </div>
+                    <div class="field-main">
+                      <div class="lbl-row">
+                        <label class="lbl" for="credit_score">Credit score</label>
+                        <span class="micro-alert" id="al_credit_score">550–799</span>
+                      </div>
+                      <div class="input-box" id="box_credit_score">
+                        <input class="box-input" id="credit_score" type="text" inputmode="numeric" placeholder="550 – 799" oninput="onInputChange()" />
+                        <button class="clr-inline" type="button" title="Clear" onclick="clearOne('credit_score')">✕</button>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="field-wrap">
-                  <div class="lbl-row">
-                    <label class="lbl">DTI ratio (Debt-to-Income)</label>
-                    <span class="micro-alert" id="al_dti_ratio">⚠️ 0.00–1.00</span>
+                <!-- DTI Ratio + Helper Info Box strictly underneath it -->
+                <div class="field-wrap credit-dti-item">
+                  <div class="field-row-icon">
+                    <div class="field-icon-box" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="5" x2="5" y2="19"/>
+                        <circle cx="6.5" cy="6.5" r="2.4"/>
+                        <circle cx="17.5" cy="17.5" r="2.4"/>
+                      </svg>
+                    </div>
+                    <div class="field-main">
+                      <div class="lbl-row">
+                        <label class="lbl" for="dti_ratio">DTI ratio (Debt-to-Income)</label>
+                        <span class="micro-alert" id="al_dti_ratio">0.00–1.00</span>
+                      </div>
+                      <div class="input-box" id="box_dti_ratio">
+                        <input class="box-input" id="dti_ratio" type="text" inputmode="decimal" placeholder="e.g. 0.30 (decimal 0.00–1.00)" oninput="onInputChange()" />
+                        <button class="clr-inline" type="button" title="Clear" onclick="clearOne('dti_ratio')">✕</button>
+                      </div>
+                    </div>
                   </div>
-                  <div class="input-box" id="box_dti_ratio">
-                    <span class="prefix-tag">%</span>
-                    <input class="box-input" id="dti_ratio" type="text" inputmode="decimal" placeholder="e.g. 0.30 (0.00–1.00)" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('dti_ratio')">✕</button>
-                  </div>
-                </div>
-              </div>
 
-              <div class="grid-2">
-                <div class="field-wrap">
-                  <div class="lbl-row"><label class="lbl">Employment status</label></div>
-                  <div class="input-box">
-                    <span class="prefix-tag">💼</span>
-                    <select class="box-select" id="employment_status" onchange="onInputChange()">
-                      <option value="">Select employment status</option>
-                      <option value="Salaried">Salaried</option>
-                      <option value="Self-employed">Self-employed</option>
-                      <option value="Contract">Contract</option>
-                      <option value="Unemployed">Unemployed</option>
-                    </select>
-                    <button class="clr-inline" type="button" title="Clear" onclick="clearOne('employment_status')">✕</button>
-                    <span class="select-chevron">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </span>
+                  <!-- DTI Ratio Helper Information Box (strictly limited below DTI Ratio) -->
+                  <div class="dti-helper-box" role="note" aria-label="DTI ratio calculation example">
+                    <span class="dti-helper-icon" aria-hidden="true">i</span>
+                    <span class="dti-helper-divider" aria-hidden="true"></span>
+                    <div class="dti-helper-text">
+                      <span class="dti-hl">Example:</span> If your monthly income is <span class="dti-hl">₹100</span> and your total debt is <span class="dti-hl">₹20</span>, your DTI ratio is <span class="dti-hl">0.2</span>.
+                    </div>
                   </div>
                 </div>
-                <div></div>
+
+                <!-- Employment Status (Styled Briefcase icon matching reference) -->
+                <div class="field-wrap credit-emp-item">
+                  <div class="field-row-icon">
+                    <div class="field-icon-box" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6V4.8A1.8 1.8 0 0 1 10.8 3h2.4A1.8 1.8 0 0 1 15 4.8V6" stroke="#b45309" stroke-width="2"/>
+                        <rect x="3" y="6" width="18" height="14" rx="3" fill="#d97706"/>
+                        <path d="M3 10.5c3 1.35 6 2 9 2s6-.65 9-2" stroke="#92400e" stroke-width="1.4"/>
+                        <rect x="10.2" y="10.8" width="3.6" height="2.6" rx="0.8" fill="#fde68a"/>
+                      </svg>
+                    </div>
+                    <div class="field-main">
+                      <div class="lbl-row"><label class="lbl" for="employment_status">Employment status</label></div>
+                      <div class="input-box">
+                        <select class="box-select" id="employment_status" onchange="onInputChange()">
+                          <option value="">Select employment status</option>
+                          <option value="Salaried">Salaried</option>
+                          <option value="Self-employed">Self-employed</option>
+                          <option value="Contract">Contract</option>
+                          <option value="Unemployed">Unemployed</option>
+                        </select>
+                        <button class="clr-inline" type="button" title="Clear" onclick="clearOne('employment_status')">✕</button>
+                        <span class="select-chevron">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Optional Profile Details -->
+          <!-- Optional Profile Details (3-bar Sliders icon matching reference) -->
           <div class="accordion" id="optAccordion">
             <button type="button" class="acc-head" onclick="toggleAccordion('optAccordion')">
               <div class="acc-left">
-                <span style="font-size:1rem; color:var(--accent);">🎛️</span>
+                <span class="acc-icon-tile" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="4" y1="6" x2="20" y2="6"/><circle cx="15" cy="6" r="2" fill="currentColor"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/><circle cx="9" cy="12" r="2" fill="currentColor"/>
+                    <line x1="4" y1="18" x2="20" y2="18"/><circle cx="15" cy="18" r="2" fill="currentColor"/>
+                  </svg>
+                </span>
                 <div>
                   <div class="acc-title">Optional profile details</div>
                   <div class="acc-sub">Additional information · Dataset defaults used when blank</div>
                 </div>
               </div>
-              <span class="acc-arrow">▾</span>
+              <span class="acc-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
             </button>
             <div class="acc-body">
               <div class="grid-3" style="margin-bottom:10px;">
                 <div class="field-wrap">
                   <div class="lbl-row">
-                    <label class="lbl">Age (years)</label>
-                    <span class="micro-alert" id="al_age">⚠️ 21–59</span>
+                    <label class="lbl" for="age">Age (years)</label>
+                    <span class="micro-alert" id="al_age">21–59</span>
                   </div>
                   <div class="input-box" id="box_age">
-                    <span class="prefix-tag">🎂</span>
                     <input class="box-input" id="age" type="text" inputmode="numeric" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" onclick="resetDefault('age', 'Age')">✕</button>
+                    <button class="clr-inline" type="button" title="Reset default" onclick="resetDefault('age', 'Age')">✕</button>
                   </div>
                 </div>
 
                 <div class="field-wrap">
                   <div class="lbl-row">
-                    <label class="lbl">Dependents</label>
-                    <span class="micro-alert" id="al_dependents">⚠️ 0–3</span>
+                    <label class="lbl" for="dependents">Dependents</label>
+                    <span class="micro-alert" id="al_dependents">0–3</span>
                   </div>
                   <div class="input-box" id="box_dependents">
-                    <span class="prefix-tag">👥</span>
                     <input class="box-input" id="dependents" type="text" inputmode="numeric" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" onclick="resetDefault('dependents', 'Dependents')">✕</button>
+                    <button class="clr-inline" type="button" title="Reset default" onclick="resetDefault('dependents', 'Dependents')">✕</button>
                   </div>
                 </div>
 
                 <div class="field-wrap">
                   <div class="lbl-row">
-                    <label class="lbl">Existing loans</label>
-                    <span class="micro-alert" id="al_existing_loans">⚠️ 0–4</span>
+                    <label class="lbl" for="existing_loans">Existing loans</label>
+                    <span class="micro-alert" id="al_existing_loans">0–4</span>
                   </div>
                   <div class="input-box" id="box_existing_loans">
-                    <span class="prefix-tag">📄</span>
                     <input class="box-input" id="existing_loans" type="text" inputmode="numeric" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" onclick="resetDefault('existing_loans', 'Existing_Loans')">✕</button>
+                    <button class="clr-inline" type="button" title="Reset default" onclick="resetDefault('existing_loans', 'Existing_Loans')">✕</button>
                   </div>
                 </div>
               </div>
@@ -1145,18 +1380,17 @@
               <div class="grid-3" style="margin-bottom:10px;">
                 <div class="field-wrap">
                   <div class="lbl-row">
-                    <label class="lbl">Collateral value (₹)</label>
-                    <span class="micro-alert" id="al_collateral_value">⚠️ ≥ 0</span>
+                    <label class="lbl" for="collateral_value">Collateral value (₹)</label>
+                    <span class="micro-alert" id="al_collateral_value">≥ 0</span>
                   </div>
                   <div class="input-box" id="box_collateral_value">
-                    <span class="prefix-tag">₹</span>
                     <input class="box-input" id="collateral_value" type="text" inputmode="decimal" oninput="onInputChange()" />
-                    <button class="clr-inline" type="button" onclick="resetDefault('collateral_value', 'Collateral_Value')">✕</button>
+                    <button class="clr-inline" type="button" title="Reset default" onclick="resetDefault('collateral_value', 'Collateral_Value')">✕</button>
                   </div>
                 </div>
 
                 <div class="field-wrap">
-                  <div class="lbl-row"><label class="lbl">Gender</label></div>
+                  <div class="lbl-row"><label class="lbl" for="gender">Gender</label></div>
                   <div class="input-box">
                     <select class="box-select" id="gender">
                       <option value="Female">Female</option>
@@ -1169,7 +1403,7 @@
                 </div>
 
                 <div class="field-wrap">
-                  <div class="lbl-row"><label class="lbl">Marital status</label></div>
+                  <div class="lbl-row"><label class="lbl" for="marital_status">Marital status</label></div>
                   <div class="input-box">
                     <select class="box-select" id="marital_status">
                       <option value="Married">Married</option>
@@ -1184,7 +1418,7 @@
 
               <div class="grid-2" style="margin-bottom:10px;">
                 <div class="field-wrap">
-                  <div class="lbl-row"><label class="lbl">Education level</label></div>
+                  <div class="lbl-row"><label class="lbl" for="education_level">Education level</label></div>
                   <div class="input-box">
                     <select class="box-select" id="education_level">
                       <option value="Graduate">Graduate</option>
@@ -1197,7 +1431,7 @@
                 </div>
 
                 <div class="field-wrap">
-                  <div class="lbl-row"><label class="lbl">Loan purpose</label></div>
+                  <div class="lbl-row"><label class="lbl" for="loan_purpose">Loan purpose</label></div>
                   <div class="input-box">
                     <select class="box-select" id="loan_purpose">
                       <option value="Business">Business</option>
@@ -1215,7 +1449,7 @@
 
               <div class="grid-2" style="margin-bottom:0;">
                 <div class="field-wrap">
-                  <div class="lbl-row"><label class="lbl">Property area</label></div>
+                  <div class="lbl-row"><label class="lbl" for="property_area">Property area</label></div>
                   <div class="input-box">
                     <select class="box-select" id="property_area">
                       <option value="Rural">Rural</option>
@@ -1229,7 +1463,7 @@
                 </div>
 
                 <div class="field-wrap">
-                  <div class="lbl-row"><label class="lbl">Employer category</label></div>
+                  <div class="lbl-row"><label class="lbl" for="employer_category">Employer category</label></div>
                   <div class="input-box">
                     <select class="box-select" id="employer_category">
                       <option value="Business">Business</option>
@@ -1249,7 +1483,12 @@
         </div>
 
         <button class="cta-btn" type="button" onclick="runPredict()">
-          <span>✨</span> Predict loan approval <span>→</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fde047">
+            <path d="M12 2l1.6 5.2L19 9l-5.4 1.8L12 16l-1.6-5.2L5 9l5.4-1.8L12 2Z"/>
+            <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>
+          </svg>
+          <span>Predict loan approval</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
       </div>
 
@@ -1257,13 +1496,16 @@
       <div class="card">
         <div class="card-body-fill">
           <div class="card-head">
-            <span class="card-title">📊 Prediction overview</span>
-            <span class="status-pill status-ready" id="statusPill">🕒 Awaiting input</span>
+            <span class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              Prediction overview
+            </span>
+            <span class="status-pill status-ready" id="statusPill">Awaiting input</span>
           </div>
 
           <div class="hero-box ready" id="heroBox">
             <div id="heroIconSlot" class="hero-icon-doc">
-              <svg width="54" height="54" viewBox="0 0 56 56" fill="none">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
                 <rect x="10" y="6" width="32" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
                 <rect x="17" y="25" width="4" height="12" rx="1.5" fill="var(--accent)"/>
                 <rect x="24" y="19" width="4" height="18" rx="1.5" fill="var(--accent)"/>
@@ -1284,32 +1526,36 @@
 
           <div id="issuesContainer" style="display:none;"></div>
 
-          <div>
-            <div class="kd-title">🎛️ Key details</div>
+          <div class="kd-section">
+            <div class="kd-title">Key details</div>
             <div class="kd-grid">
               <div class="kd-tile">
-                <div class="kd-icon">💰</div>
+                <div class="kd-icon">₹</div>
                 <div>
                   <div class="kd-k">Total monthly income</div>
                   <div class="kd-v" id="kdIncome">—</div>
                 </div>
               </div>
               <div class="kd-tile" id="kdRiskTile">
-                <div class="kd-icon" id="kdRiskIcon">🛡️</div>
+                <div class="kd-icon" id="kdRiskIcon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                </div>
                 <div>
                   <div class="kd-k">Risk level</div>
                   <div class="kd-v" id="kdRisk" style="color: var(--accent);">Pending</div>
                 </div>
               </div>
               <div class="kd-tile">
-                <div class="kd-icon">%</div>
+                <div class="kd-icon">x</div>
                 <div>
                   <div class="kd-k">Loan-to-income</div>
                   <div class="kd-v" id="kdLti">—</div>
                 </div>
               </div>
               <div class="kd-tile">
-                <div class="kd-icon">★</div>
+                <div class="kd-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                </div>
                 <div>
                   <div class="kd-k">Credit standing</div>
                   <div class="kd-v" id="kdCs">—</div>
@@ -1318,19 +1564,14 @@
             </div>
           </div>
 
-          <div class="accordion" id="subAccordion" style="display:none; margin-bottom:10px;">
+          <div class="accordion" id="subAccordion" style="display:none; margin-top:14px; margin-bottom:0;">
             <button type="button" class="acc-head" onclick="toggleAccordion('subAccordion')">
-              <span class="acc-title">👁 View submitted information</span>
-              <span class="acc-arrow">▾</span>
+              <span class="acc-title">View submitted information</span>
+              <span class="acc-arrow" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
             </button>
             <div class="acc-body" id="subTableBody"></div>
-          </div>
-        </div>
-
-        <div class="insight-card" id="insightCard">
-          <span class="info-dot">i</span>
-          <div>
-            <strong>Model: Gaussian Naive Bayes</strong> · Precision: <strong>81.13%</strong> · Educational estimate
           </div>
         </div>
       </div>
@@ -1433,10 +1674,10 @@
 
   function setReadyState() {
     document.getElementById('statusPill').className = 'status-pill status-ready';
-    document.getElementById('statusPill').textContent = '🕒 Awaiting input';
+    document.getElementById('statusPill').textContent = 'Awaiting input';
     document.getElementById('heroBox').className = 'hero-box ready';
     document.getElementById('heroIconSlot').innerHTML = `
-      <svg width="54" height="54" viewBox="0 0 56 56" fill="none">
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
         <rect x="10" y="6" width="32" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
         <rect x="17" y="25" width="4" height="12" rx="1.5" fill="var(--accent)"/>
         <rect x="24" y="19" width="4" height="18" rx="1.5" fill="var(--accent)"/>
@@ -1454,10 +1695,6 @@
     document.getElementById('heroSubCount').style.display = 'block';
     document.getElementById('kdRisk').style.color = 'var(--accent)';
     document.getElementById('kdRisk').textContent = 'Pending';
-    document.getElementById('insightCard').innerHTML = `
-      <span class="info-dot">i</span>
-      <div><strong>Model: Gaussian Naive Bayes</strong> · Precision: <strong>81.13%</strong> · Educational estimate</div>
-    `;
   }
 
   function onInputChange() {
@@ -1552,7 +1789,7 @@
     if (missing.length || bad.length) {
       const count = missing.length + bad.length;
       document.getElementById('statusPill').className = 'status-pill status-warn';
-      document.getElementById('statusPill').textContent = '⚠️ Check inputs';
+      document.getElementById('statusPill').textContent = 'Check inputs';
       document.getElementById('heroBox').className = 'hero-box warn';
       document.getElementById('heroIconSlot').innerHTML = `<div class="hero-circle" style="background:#f59e0b;">!</div>`;
       document.getElementById('heroHeading').style.display = 'none';
@@ -1620,27 +1857,19 @@
     hn.textContent = out.probability.toFixed(2) + '%';
 
     if (out.approved) {
-      sp.className = 'status-pill status-approved'; sp.textContent = '✓ Approved';
+      sp.className = 'status-pill status-approved'; sp.textContent = 'Approved';
       hb.className = 'hero-box approved';
       his.innerHTML = `<div class="hero-circle" style="background:linear-gradient(135deg,#22c55e,#16a34a);">✓</div>`;
       hn.style.color = 'var(--approved-text)';
       hcap.textContent = 'Estimated Approval Probability';
-      hbadge.innerHTML = `<span class="status-pill status-approved">✓ ${out.risk_label}</span>`;
-      document.getElementById('insightCard').innerHTML = `
-        <span class="info-dot">i</span>
-        <div><strong>Model insight:</strong> Strong financial profile supports approval · <strong>GaussianNB (81.13% Precision)</strong></div>
-      `;
+      hbadge.innerHTML = `<span class="status-pill status-approved">${out.risk_label}</span>`;
     } else {
-      sp.className = 'status-pill status-rejected'; sp.textContent = '✕ Not approved';
+      sp.className = 'status-pill status-rejected'; sp.textContent = 'Not approved';
       hb.className = 'hero-box rejected';
       his.innerHTML = `<div class="hero-circle" style="background:linear-gradient(135deg,#f87171,#dc2626);">✕</div>`;
       hn.style.color = 'var(--rejected-text)';
       hcap.textContent = 'Estimated Non-Approval Probability';
-      hbadge.innerHTML = `<span class="status-pill status-rejected">⚠️ ${out.risk_label}</span>`;
-      document.getElementById('insightCard').innerHTML = `
-        <span class="info-dot">i</span>
-        <div><strong>Risk insight:</strong> Higher DTI, loan burden, or credit profile increases risk · <strong>GaussianNB (81.13% Precision)</strong></div>
-      `;
+      hbadge.innerHTML = `<span class="status-pill status-rejected">${out.risk_label}</span>`;
     }
 
     kr.style.color = out.risk_tier === 'low' ? 'var(--approved-text)' : (out.risk_tier === 'mod' ? 'var(--warn-text)' : 'var(--rejected-text)');
