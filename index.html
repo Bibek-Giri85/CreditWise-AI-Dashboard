@@ -1017,6 +1017,96 @@
     .card-head { flex-wrap: wrap; }
     .theme-btn { padding: 5px 10px; font-size: 0.73rem; }
   }
+
+  /* Dynamic credit-score classification badge */
+  .credit-score-label-row { gap: 8px; }
+  .credit-score-label-row .lbl { flex: 1; min-width: 0; }
+  .credit-score-badge {
+    display: none;
+    flex: 0 0 auto;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    line-height: 1.25;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .credit-score-badge.show { display: inline-flex; }
+  .credit-score-badge.range-warning {
+    color: #b91c1c;
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  [data-theme="dark"] .credit-score-badge.range-warning {
+    color: #fecaca;
+    background: rgba(185,28,28,.22);
+    border-color: rgba(248,113,113,.5);
+  }
+  .credit-score-badge.low { color: #b91c1c; background: #fee2e2; border-color: #fca5a5; }
+  .credit-score-badge.average { color: #be185d; background: #fce7f3; border-color: #f9a8d4; }
+  .credit-score-badge.fair { color: #c2410c; background: #ffedd5; border-color: #fdba74; }
+  .credit-score-badge.good { color: #4d7c0f; background: #ecfccb; border-color: #bef264; }
+  .credit-score-badge.excellent { color: #15803d; background: #dcfce7; border-color: #86efac; }
+  [data-theme="dark"] .credit-score-badge.low { color: #fecaca; background: rgba(185,28,28,.22); border-color: rgba(248,113,113,.5); }
+  [data-theme="dark"] .credit-score-badge.average { color: #fbcfe8; background: rgba(190,24,93,.2); border-color: rgba(244,114,182,.45); }
+  [data-theme="dark"] .credit-score-badge.fair { color: #fed7aa; background: rgba(194,65,12,.2); border-color: rgba(251,146,60,.45); }
+  [data-theme="dark"] .credit-score-badge.good { color: #d9f99d; background: rgba(77,124,15,.2); border-color: rgba(163,230,53,.4); }
+  [data-theme="dark"] .credit-score-badge.excellent { color: #bbf7d0; background: rgba(21,128,61,.2); border-color: rgba(74,222,128,.45); }
+
+  /* Desktop-site mode on phones often reports a tablet-sized CSS viewport.
+     Stack at a wider breakpoint while preserving the two-column desktop view. */
+  @media (max-width: 1100px) {
+    body { display: block; padding: 14px 16px 24px; }
+    .container { flex: unset; }
+    .main-grid { flex: unset; grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .card { min-width: 0; }
+    .card-body-fill { gap: 18px; }
+    .sections-stack { justify-content: flex-start; }
+    .hero-box { min-height: 260px; }
+  }
+  @media (max-width: 640px) {
+    .grid-3, .grid-2, .credit-grid { grid-template-columns: minmax(0, 1fr); }
+    .credit-score-item, .credit-dti-item, .credit-emp-item { grid-column: auto; grid-row: auto; }
+    .field-main, .field-row-icon { min-width: 0; }
+    .lbl { white-space: normal; }
+    .card { padding: 15px; }
+    .kd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sub-table { min-width: 0; table-layout: fixed; overflow-wrap: anywhere; }
+    .sub-table th, .sub-table td { padding: 7px 5px; overflow-wrap: anywhere; }
+    .acc-body { overflow-x: auto; }
+  }
+  @media (max-width: 380px) {
+    body { padding: 10px 8px 20px; }
+    .card { padding: 12px; }
+    .header-actions { gap: 7px; }
+    .reset-btn { padding: 7px 10px; }
+    .theme-btn { padding: 5px 8px; }
+    .kd-grid { grid-template-columns: minmax(0, 1fr); }
+    .credit-score-label-row { align-items: center; }
+    .credit-score-badge { padding: 3px 7px; }
+  }
+
+
+  /* Final narrow-screen safeguards */
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .main-grid, .card, .field, .field-main, .field-row-icon,
+  .sections-stack, .section-block { min-width: 0; }
+  input, select, button, textarea { max-width: 100%; }
+  @media (max-width: 1100px) {
+    .main-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .main-grid > * { width: 100%; max-width: 100%; }
+  }
+  @media (max-width: 520px) {
+    body { padding-left: 10px; padding-right: 10px; }
+    .header { flex-wrap: wrap; align-items: flex-start; }
+    .header-actions { max-width: 100%; flex-wrap: wrap; }
+    .lbl-row { min-width: 0; }
+    .credit-score-label-row { display: flex; flex-wrap: nowrap; }
+    .credit-score-label-row .lbl { min-width: 0; }
+    .credit-score-badge { font-size: 0.62rem; padding: 3px 6px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1244,12 +1334,12 @@
                       </svg>
                     </div>
                     <div class="field-main">
-                      <div class="lbl-row">
+                      <div class="lbl-row credit-score-label-row">
                         <label class="lbl" for="credit_score">Credit score</label>
-                        <span class="micro-alert" id="al_credit_score">550–799</span>
+                        <span class="credit-score-badge" id="creditScoreBadge" aria-live="polite"></span>
                       </div>
                       <div class="input-box" id="box_credit_score">
-                        <input class="box-input" id="credit_score" type="text" inputmode="numeric" placeholder="550 – 799" oninput="onInputChange()" />
+                        <input class="box-input" id="credit_score" type="text" inputmode="numeric" autocomplete="off" placeholder="550 – 799" oninput="onInputChange()" />
                         <button class="clr-inline" type="button" title="Clear" onclick="clearOne('credit_score')">✕</button>
                       </div>
                     </div>
@@ -1672,6 +1762,42 @@
     if (al) al.classList.toggle('show', isBad);
   }
 
+  function updateCreditScoreBadge(score) {
+    const badge = document.getElementById('creditScoreBadge');
+
+    // Keep the label row empty until the user enters a value.
+    if (score === null) {
+      badge.textContent = '';
+      badge.className = 'credit-score-badge';
+      return;
+    }
+
+    // Invalid values show only this red range note on the label row.
+    const valid = Number.isInteger(score) && score >= 550 && score <= 799;
+    if (!valid) {
+      badge.textContent = 'Range: 550–799';
+      badge.className = 'credit-score-badge show range-warning';
+      return;
+    }
+
+    let classification;
+    let colorClass;
+    if (score < 681) {
+      classification = 'Low'; colorClass = 'low';
+    } else if (score <= 730) {
+      classification = 'Average'; colorClass = 'average';
+    } else if (score <= 770) {
+      classification = 'Fair'; colorClass = 'fair';
+    } else if (score <= 790) {
+      classification = 'Good'; colorClass = 'good';
+    } else {
+      classification = 'Excellent'; colorClass = 'excellent';
+    }
+
+    badge.textContent = classification;
+    badge.className = 'credit-score-badge show ' + colorClass;
+  }
+
   function setReadyState() {
     document.getElementById('statusPill').className = 'status-pill status-ready';
     document.getElementById('statusPill').textContent = 'Awaiting input';
@@ -1716,7 +1842,9 @@
     setFieldAlert('coapplicant_income', inc2 !== null && (isNaN(inc2) || inc2 < 0));
     setFieldAlert('savings', sav !== null && (isNaN(sav) || sav < 0));
     setFieldAlert('loan_amount', loan !== null && (isNaN(loan) || loan <= 0));
-    setFieldAlert('credit_score', cs !== null && (isNaN(cs) || cs < 550 || cs > 799));
+    const creditScoreInvalid = cs !== null && (!Number.isInteger(cs) || cs < 550 || cs > 799);
+    setFieldAlert('credit_score', creditScoreInvalid);
+    updateCreditScoreBadge(cs);
     setFieldAlert('dti_ratio', dti !== null && (isNaN(dti) || dti < 0 || dti > 1));
     setFieldAlert('age', age !== null && (isNaN(age) || age < 21 || age > 59));
     setFieldAlert('dependents', dep !== null && (isNaN(dep) || dep < 0 || dep > 3));
@@ -1740,9 +1868,9 @@
     document.getElementById('kdIncome').textContent = (inc1 !== null || inc2 !== null) ? '₹' + Math.round(totalInc).toLocaleString('en-IN') : '—';
     document.getElementById('kdLti').textContent = (loan && loan > 0 && totalInc > 0) ? (loan / totalInc).toFixed(2) + 'x' : '—';
 
-    if (cs !== null && !isNaN(cs) && cs >= 550 && cs <= 799) {
-      const tier = cs >= 720 ? 'Prime' : (cs >= 650 ? 'Fair' : 'Low');
-      document.getElementById('kdCs').textContent = `${Math.round(cs)} • ${tier}`;
+    if (cs !== null && Number.isInteger(cs) && cs >= 550 && cs <= 799) {
+      const tier = cs < 681 ? 'Low' : (cs <= 730 ? 'Average' : (cs <= 770 ? 'Fair' : (cs <= 790 ? 'Good' : 'Excellent')));
+      document.getElementById('kdCs').textContent = `${cs} • ${tier}`;
     } else {
       document.getElementById('kdCs').textContent = '—';
     }
@@ -1763,6 +1891,15 @@
     const exl = numVal('existing_loans');
     const col = numVal('collateral_value');
 
+    const creditScoreInput = document.getElementById('credit_score');
+    const creditScoreIsInvalid = cs !== null && (!Number.isInteger(cs) || cs < 550 || cs > 799);
+    if (creditScoreIsInvalid) {
+      setFieldAlert('credit_score', true);
+      updateCreditScoreBadge(cs);
+      creditScoreInput.focus();
+      return;
+    }
+
     const missing = [];
     if (inc1 === null) missing.push('Applicant Income');
     if (inc2 === null) missing.push('Co-applicant Income');
@@ -1778,7 +1915,7 @@
     if (inc2 !== null && (isNaN(inc2) || inc2 < 0)) bad.push('Co-applicant Income (≥ ₹0)');
     if (sav !== null && (isNaN(sav) || sav < 0)) bad.push('Savings (≥ ₹0)');
     if (loan !== null && (isNaN(loan) || loan <= 0)) bad.push('Loan Amount (> ₹0)');
-    if (cs !== null && (isNaN(cs) || cs < 550 || cs > 799)) bad.push('Credit Score (550–799)');
+
     if (dti !== null && (isNaN(dti) || dti < 0 || dti > 1)) bad.push('DTI Ratio (0.00–1.00)');
     if (age === null || isNaN(age) || age < 21 || age > 59) bad.push('Age (21–59)');
     if (dep === null || isNaN(dep) || dep < 0 || dep > 3) bad.push('Dependents (0–3)');
